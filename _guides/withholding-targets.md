@@ -13,6 +13,7 @@ sister_box:
   primary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
   secondary_label: 無料のプロンプト一覧
   secondary_url: https://matsujp.github.io/jitan-lab/prompts/
+template: true
 ---
 同じフリーランスでも、仕事の内容によって源泉徴収される報酬と、されない報酬があります。請求書に源泉徴収税を書くかどうかを決めるために、まず全体像をつかんでおきましょう。計算方法は[源泉徴収税の計算方法]({{ '/guides/withholding-basics/' | relative_url }})で解説しています。
 

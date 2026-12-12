@@ -5,6 +5,7 @@ description: 納品書の書き方を、個人事業主・フリーランス向�
 updated: 2026-12-12
 tool: /tools/invoice/?type=delivery
 sister: true
+template: true
 ---
 納品書は「この品物・成果物をお届けしました」と相手に知らせる書類です。法律で発行が義務づけられているわけではありませんが、相手が受け取った内容を確かめたり、社内で検収したりするときに使われます。
 

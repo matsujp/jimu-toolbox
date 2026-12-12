@@ -13,6 +13,7 @@ sister_box:
   primary_url: https://matsujp.github.io/jitan-lab/prompts/
   secondary_label: メール返信を速くするコツ
   secondary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
+template: true
 ---
 見積書は、仕事を受ける前に「何を・いくらで・いつまでに」を相手と確かめるための書類です。法律で決まった書式はありませんが、項目がそろっていると発注までの話が早く進み、あとからの食い違いも防げます。
 
