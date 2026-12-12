@@ -1,0 +1,51 @@
+---
+image: /assets/og/rate.png
+layout: tool
+title: フリーランスの単価計算ツール（目標年収から時給・日単価・月単価を逆算）
+short: 単価の計算
+h1: 目標から単価を逆算する
+lead: 手元に残したい金額と経費、働ける時間から、必要な売上と時給・日単価・月単価を逆算します。見積や値上げの相談の前に、根拠となる数字を出しておきましょう。
+description: フリーランス・個人事業主の単価計算ツール。目標の手取り年収・経費・税と社会保険の割合・稼働日数と時間から、必要な年間売上と時給・日単価・月単価を逆算。請求できない作業時間（営業・事務）も考慮できます。
+script: /assets/js/rate.js
+faq:
+  - q: 税金と社会保険の割合は何%にすればいいですか？
+    a: 所得税・住民税・国民健康保険・国民年金などの合計で、所得や住んでいる市区町村、家族構成によって大きく変わります。前年の確定申告と納付額から「売上から経費を引いた額に対して何%払ったか」を出して入れるのが確実です。
+  - q: 「請求できる時間の割合」とは？
+    a: 働いた時間のうち、お客さまに請求できる作業の割合です。営業、見積、請求書づくり、勉強などは請求できないことが多いので、実際は60〜80%ほどになる人もいます。自分の記録に合わせて入れてください。
+  - q: 計算した単価は、そのまま見積に使えますか？
+    a: 生活に必要な最低ラインの目安です。実際の見積では、仕事の難しさや相場、修正の回数、納期の短さなども考えて上乗せします。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><label for="r-net">手元に残したい金額（年・円）</label><input type="text" inputmode="numeric" id="r-net" value="4000000"><span class="hint">税金と社会保険を払ったあとに使えるお金</span></div>
+    <div class="field"><label for="r-exp">経費（年・円）</label><input type="text" inputmode="numeric" id="r-exp" value="600000"><span class="hint">通信費、ソフト代、機材、交通費など</span></div>
+    <div class="field"><label for="r-tax">税金と社会保険の割合（%）</label><input type="text" inputmode="decimal" id="r-tax" value="25"><span class="hint">売上から経費を引いた額に対する割合。前年の実績から入れると正確です</span></div>
+    <div class="row">
+      <div class="field"><label for="r-days">稼働日数（月）</label><input type="text" inputmode="numeric" id="r-days" value="20"></div>
+      <div class="field"><label for="r-hours">稼働時間（日）</label><input type="text" inputmode="decimal" id="r-hours" value="8"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="r-bill">請求できる時間の割合（%）</label><input type="text" inputmode="numeric" id="r-bill" value="70"></div>
+      <div class="field"><label for="r-months">稼働する月数（年）</label><input type="text" inputmode="numeric" id="r-months" value="12"></div>
+    </div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label">必要な時給単価</div>
+    <div class="result-main" id="r-main">0<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>計算の流れ</h2>
+  <ol>
+    <li><b>必要な売上</b> ＝ 手元に残したい金額 ÷（1 − 税金と社会保険の割合）＋ 経費</li>
+    <li><b>請求できる時間</b> ＝ 稼働日数 × 稼働時間 × 請求できる時間の割合 × 稼働する月数</li>
+    <li><b>時給単価</b> ＝ 必要な売上 ÷ 請求できる時間</li>
+  </ol>
+  <p>たとえば手元に400万円残したい、経費60万円、税と社会保険25%、月20日×8時間、請求できる時間70%、12か月なら、必要な売上は約593万円、時給単価は約4,400円です。</p>
+  <h2>単価を決めたあとに</h2>
+  <p>出した単価をもとに<a href="{{ '/guides/estimate-howto/' | relative_url }}">見積書</a>を作り、作業の範囲や修正回数を書いておくと、単価を守りやすくなります。報酬から源泉徴収される場合は、振込額が減る点も<a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算</a>で確かめておきましょう。</p>
+</section>
