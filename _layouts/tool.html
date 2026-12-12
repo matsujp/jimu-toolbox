@@ -20,6 +20,13 @@ layout: default
   {% endfor %}
 </section>
 {% endif %}
+{% assign related = "" | split: "" %}{% for g in site.guides %}{% assign gt = g.tool | split: "?" | first %}{% if gt == page.url %}{% assign related = related | push: g %}{% endif %}{% endfor %}
+{% if related.size > 0 %}
+<section class="wrap narrow prose no-print related-guides">
+  <h2>このツールに関する解説</h2>
+  <ul class="guide-list">{% for g in related %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
 {% if page.sister %}<div class="wrap narrow">{% include sister-box.html %}</div>{% endif %}
 {% if page.partner %}<div class="wrap narrow">{% include partner-box.html group=page.partner %}</div>{% endif %}
 <section class="wrap narrow no-print">
