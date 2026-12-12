@@ -7,5 +7,6 @@ layout: default
   {% if page.updated %}<p class="muted">更新日：{{ page.updated | date: '%Y年%-m月%-d日' }}</p>{% endif %}
   {{ content }}
   {% if page.tool %}<p class="cta-line"><a class="btn btn-primary" href="{{ page.tool | relative_url }}">ツールを開く</a></p>{% endif %}
+  {% if page.sister %}{% include sister-box.html %}{% endif %}
   {% if page.partner %}{% include partner-box.html group=page.partner %}{% endif %}
 </article>

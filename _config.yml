@@ -30,3 +30,20 @@ exclude:
   - node_modules/
 sister_site_name: 時短ラボ
 sister_site_url: https://matsujp.github.io/jitan-lab/
+
+# --- 計測・検索登録（値を入れるだけで有効になる。空のあいだは何も出力しない） ---
+# Google Search Console の「HTMLタグ」の content の値（けいさんの所有確認後に記入）
+search_console_verification: ""
+# Bing Webmaster Tools の msvalidate.01 の content の値
+bing_verification: ""
+# GoatCounter（無料・Cookieなし）のサイトコード。例：jimu-toolbox → https://jimu-toolbox.goatcounter.com
+goatcounter_code: ""
+
+# 姉妹サイト「時短ラボ」への案内（_includes/sister-box.html。front matter に sister: true のページに出る）
+sister_box:
+  heading: 請求書を送ったあとのメールも、型で速く
+  text: 送付の添え状や、入金が遅れたときの催促メールは文面に迷いやすい仕事です。姉妹サイト「時短ラボ」で、ChatGPTなどで催促メールを段階別に書き分けるためのプロンプト（指示文）を無料で公開しています。
+  primary_label: 無料のプロンプトを見る
+  primary_url: https://matsujp.github.io/jitan-lab/products/#free-samples
+  secondary_label: メール返信を速くするコツ
+  secondary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
