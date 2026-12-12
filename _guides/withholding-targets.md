@@ -5,6 +5,14 @@ description: フリーランス・個人事業主の報酬のうち、源泉徴�
 updated: 2026-12-12
 tool: /tools/withholding/
 partner: billing
+sister: true
+sister_box:
+  heading: 源泉徴収の確認メールも、型で速く
+  text: 「源泉徴収は税込・税抜のどちらにかけるか」「この報酬は源泉徴収の対象か」を取引先に確かめるメールは、聞き方に迷いやすいものです。姉妹サイト「時短ラボ」で、ビジネスメールの返信や確認の文面をChatGPTなどで下書きするプロンプトを無料で公開しています。
+  primary_label: メールのプロンプトを見る
+  primary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
+  secondary_label: 無料のプロンプト一覧
+  secondary_url: https://matsujp.github.io/jitan-lab/prompts/
 ---
 同じフリーランスでも、仕事の内容によって源泉徴収される報酬と、されない報酬があります。請求書に源泉徴収税を書くかどうかを決めるために、まず全体像をつかんでおきましょう。計算方法は[源泉徴収税の計算方法]({{ '/guides/withholding-basics/' | relative_url }})で解説しています。
 
