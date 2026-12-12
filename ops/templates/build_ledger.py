@@ -70,6 +70,7 @@ rows = [
     ("4. 入金の記録", "入金があったら「入金日」と「入金額」を入れます。期日を過ぎた未入金は赤、入金済みは灰色になります。"),
     ("5. 経費帳", "経費を払ったら1行追加します。勘定科目は一覧から選べます（迷ったら「勘定科目の目安」シート）。"),
     ("6. 月次集計", "売上・経費・差引・未入金が月ごとに自動で集計され、グラフになります。確定申告の準備にも使えます。"),
+    ("7. 取引先別", "取引先ごとの請求件数・売上・未入金が1年分まとまります。"),
     ("色の意味", None),
     ("白いセル", "入力するところです。"),
     ("灰色のセル", "計算式が入っています。上書きしないでください（消してしまったら、上の行をコピーすると戻ります）。"),
@@ -223,6 +224,22 @@ ch.height, ch.width = 8, 22; ch.y_axis.numFmt = "#,##0"; ch.y_axis.majorGridline
 m.add_chart(ch, "A20")
 m.freeze_panes = "B5"
 
+# ---------- 取引先別 ----------
+c = wb.create_sheet("取引先別")
+title(c, "取引先別", "「設定」の年度の、取引先ごとの売上と未入金です。取引先シートに入れた順に並びます。入力は不要です。", 5)
+header(c, 4, ["取引先", "請求件数", "売上（税抜）", "請求額の合計", "未入金"], [30, 10, 16, 16, 16])
+body(c, 5, 104, 5, set(range(1, 6)), {3: YEN, 4: YEN, 5: YEN})
+for i in range(100):
+    r = 5 + i; src = f"取引先!$A${r}"
+    yr = f'{R},">="&DATE({YEAR_REF},1,1),{R},"<"&DATE({YEAR_REF}+1,1,1)'
+    cc = f'請求台帳!$C$5:$C${4+N},$A{r}'
+    c[f"A{r}"] = f'=IF({src}="","",{src})'
+    c[f"B{r}"] = f'=IF(A{r}="","",COUNTIFS({cc},{yr}))'
+    c[f"C{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$E$5:$E${4+N},{cc},{yr})+SUMIFS(請求台帳!$F$5:$F${4+N},{cc},{yr}))'
+    c[f"D{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$I$5:$I${4+N},{cc},{yr}))'
+    c[f"E{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$M$5:$M${4+N},{cc},{yr}))'
+c.freeze_panes = "A5"
+
 # ---------- 勘定科目の目安 ----------
 g = wb.create_sheet("勘定科目の目安")
 title(g, "勘定科目の目安", "迷いやすい支出の例です。毎年同じ科目に入れることが大切です（一般的な例。判断に迷うときは税理士などにご確認ください）。", 2)
@@ -243,13 +260,13 @@ for sh in wb.worksheets:
     sh.page_setup.orientation = "landscape"; sh.page_setup.fitToWidth = 1; sh.page_setup.fitToHeight = 0
     sh.sheet_properties.pageSetUpPr.fitToPage = True
 if FREE:
-    for name in ["経費帳", "月次集計", "勘定科目の目安"]:
+    for name in ["経費帳", "月次集計", "取引先別", "勘定科目の目安"]:
         del wb[name]
     h = wb["はじめに"]
     h["B2"] = "請求台帳（無料版）"
     h["B3"] = "請求と入金の管理を1つの表で。経費帳・月次集計・グラフ付きの完全版「ひとり事業の事務台帳」もあります。"
     for row in h.iter_rows(min_row=6, max_row=h.max_row, min_col=2, max_col=2):
-        if row[0].value in ("5. 経費帳", "6. 月次集計"):
+        if row[0].value in ("5. 経費帳", "6. 月次集計", "7. 取引先別"):
             row[0].offset(column=1).value = "（完全版のみ）" + row[0].offset(column=1).value
 wb.save(OUT)
 print("saved", OUT)
