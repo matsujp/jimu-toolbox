@@ -67,6 +67,9 @@ template_page: true
       {%- if tp.daicho_url != "" -%}
         <a class="btn btn-primary" href="{{ tp.daicho_url }}" rel="noopener">購入する</a>
         <p class="tpl-buy-note">お支払いはクレジットカード（Stripe）。購入後すぐにダウンロードできます。{% if tp.tokushoho_url != "" %}<a href="{{ tp.tokushoho_url }}">特定商取引法に基づく表記</a>{% endif %}</p>
+      {%- elsif tp.daicho_note_url and tp.daicho_note_url != "" -%}
+        <a class="btn btn-primary" href="{{ tp.daicho_note_url }}" rel="noopener">noteで購入する</a>
+        <p class="tpl-buy-note">お支払いと受け取りは note で行います。購入するとすぐ、記事の中で Excel ファイル（zip）をダウンロードできます。</p>
       {%- else -%}
         <span class="btn btn-ghost is-disabled" aria-disabled="true">準備中（近日販売）</span>
         <p class="tpl-buy-note">販売開始までは、無料版をお使いください。</p>
