@@ -1,4 +1,5 @@
-{%- assign sb = site.sister_box -%}
+{%- comment -%}ページの front matter に sister_box: があればそちらを優先（項目は _config.yml の sister_box と同じ）{%- endcomment -%}
+{%- assign sb = page.sister_box | default: site.sister_box -%}
 {%- if sb -%}
 <aside class="sister-box no-print" aria-label="姉妹サイトのご案内">
   <p class="sister-label">姉妹サイト「{{ site.sister_site_name }}」</p>
