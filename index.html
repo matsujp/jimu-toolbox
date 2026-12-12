@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 事務の道具箱｜請求書作成と税の計算が無料・登録不要
-description: 請求書・見積書の作成（インボイス対応）、源泉徴収税・消費税・日割り・支払期日の計算が、登録なし・無料でできる事務ツール集。入力内容はブラウザの外に送信しません。
+description: 請求書・見積書・領収書の作成（インボイス対応）、源泉徴収税・消費税・日割り・支払期日・営業日の計算、収入印紙の判定、和暦変換が、登録なし・無料でできる事務ツール集。入力内容はブラウザの外に送信しません。
 schema:
   "@context": https://schema.org
   "@type": WebSite
@@ -51,7 +51,7 @@ schema:
     <h2 class="section-h">使い方・解説</h2>
     <ul class="guide-list">
     {% assign gs = site.guides | sort: 'updated' | reverse %}
-    {% for g in gs limit: 6 %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
+    {% for g in gs limit: 8 %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
     </ul>
   </div>
 </section>

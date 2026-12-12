@@ -10,11 +10,7 @@
     <div>
       <p class="footer-h">ツール</p>
       <ul class="footer-links">
-        <li><a href="{{ '/tools/invoice/' | relative_url }}">請求書・見積書の作成</a></li>
-        <li><a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算</a></li>
-        <li><a href="{{ '/tools/consumption-tax/' | relative_url }}">消費税の計算</a></li>
-        <li><a href="{{ '/tools/prorate/' | relative_url }}">日割り計算</a></li>
-        <li><a href="{{ '/tools/due-date/' | relative_url }}">支払期日の計算</a></li>
+        {% for t in site.data.tools %}<li><a href="{{ t.url | relative_url }}">{{ t.name }}</a></li>{% endfor %}
       </ul>
     </div>
     <div>
