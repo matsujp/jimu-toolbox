@@ -1,0 +1,43 @@
+---
+image: /assets/og/prorate.png
+layout: tool
+title: 日割り計算ツール（家賃・報酬・月額料金）
+short: 日割り計算
+h1: 日割り計算をする
+lead: 月額の家賃・報酬・利用料を、使った日数で按分します。その月の日数で割るか、1年365日で割るかを選べます。
+description: 家賃・業務委託の報酬・サブスクなど月額料金の日割り計算ツール。開始日と終了日を選ぶだけで、その月の暦日数または365日基準で日割り額を計算。月をまたぐ期間にも対応。
+script: /assets/js/prorate.js
+faq:
+  - q: 日割りは「その月の日数」と「365日」のどちらで割るのですか？
+    a: 決まりはなく、契約書の定めによります。家賃では「その月の日数で割る」方法がよく使われます。1年分の金額 ÷ 365日で計算する契約もあるので、契約書を確認してください。
+  - q: 月をまたぐ期間も計算できますか？
+    a: できます。月ごとに日数を数えて、それぞれの月額を日割りして合計します。
+  - q: 開始日と終了日は日数に含まれますか？
+    a: このツールでは両方を含めて数えます（例：12月10日〜12月31日は22日）。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><label for="p-amount">月額（円）</label><input type="text" inputmode="numeric" id="p-amount" value="80000"></div>
+    <div class="row">
+      <div class="field"><label for="p-start">開始日</label><input type="date" id="p-start"></div>
+      <div class="field"><label for="p-end">終了日</label><input type="date" id="p-end"></div>
+    </div>
+    <div class="field"><span class="label">1日あたりの計算</span>
+      <div class="seg"><label><input type="radio" name="basis" value="month" checked> その月の日数で割る</label><label><input type="radio" name="basis" value="year"> 365日で割る</label></div>
+    </div>
+    <div class="field"><label for="p-round">端数</label><select id="p-round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label">日割り額</div>
+    <div class="result-main" id="r-main">0<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+<section class="wrap narrow prose prose-after no-print">
+  <h2>日割り計算の方法</h2>
+  <p><b>その月の日数で割る：</b>月額 ÷ その月の日数 × 使った日数。12月（31日）に月額80,000円で22日使った場合、80,000 ÷ 31 × 22 ＝ 56,774円（切り捨て）です。</p>
+  <p><b>365日で割る：</b>月額 × 12 ÷ 365 × 使った日数。同じ例では 80,000 × 12 ÷ 365 × 22 ＝ 57,863円です。</p>
+  <p>月の途中で始まった業務委託の報酬を請求するときは、計算した金額を<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>にそのまま入れられます。</p>
+</section>

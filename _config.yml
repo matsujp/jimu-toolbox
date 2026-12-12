@@ -1,0 +1,32 @@
+title: 事務の道具箱
+tagline: 請求書と税の計算を、ブラウザだけで。
+description: 請求書・見積書の作成、源泉徴収税・消費税・日割り・支払期日の計算が、登録なし・無料でできる事務ツール集。入力内容はブラウザの外に送信しません。
+lang: ja
+timezone: Asia/Tokyo
+baseurl: "/jimu-toolbox"
+url: "https://matsujp.github.io"
+permalink: pretty
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+collections:
+  guides:
+    output: true
+    permalink: /guides/:name/
+defaults:
+  - scope: { path: "" }
+    values:
+      layout: page
+      image: /assets/img/og-default.png
+  - scope: { path: "", type: guides }
+    values:
+      layout: guide
+exclude:
+  - README.md
+  - ops/
+  - scripts/
+  - package.json
+  - package-lock.json
+  - node_modules/
+sister_site_name: 時短ラボ
+sister_site_url: https://matsujp.github.io/jitan-lab/

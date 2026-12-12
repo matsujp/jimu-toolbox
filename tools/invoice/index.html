@@ -1,0 +1,113 @@
+---
+image: /assets/og/invoice.png
+layout: tool
+title: 請求書・見積書作成ツール（無料・登録不要・インボイス対応）
+short: 請求書・見積書の作成
+h1: 請求書・見積書を作る
+lead: 入力するだけで、インボイス制度（適格請求書）の記載事項がそろった請求書・見積書・納品書・領収書ができます。PDFで保存・印刷できます。
+description: 無料・登録不要の請求書作成ツール。インボイス制度の登録番号・税率ごとの消費税に対応。見積書・納品書・領収書も作成でき、源泉徴収の計算も自動。入力内容はブラウザの外に送信しません。
+script: /assets/js/invoice.js
+body_class: page-invoice
+schema:
+  "@context": https://schema.org
+  "@type": WebApplication
+  name: 請求書・見積書作成ツール
+  applicationCategory: BusinessApplication
+  operatingSystem: Any
+  offers: { "@type": Offer, price: "0", priceCurrency: JPY }
+faq:
+  - q: 本当に無料ですか？登録は必要ですか？
+    a: 無料で、会員登録もいりません。作った請求書の枚数にも制限はありません。
+  - q: 入力した取引先や金額はどこかに保存・送信されますか？
+    a: 送信はしません。計算と表示はすべてお使いのブラウザの中で行います。続きから作れるように、入力内容はこの端末のブラウザ（ローカルストレージ）にだけ保存されます。「入力を消す」で削除できます。
+  - q: インボイス制度（適格請求書）に対応していますか？
+    a: 適格請求書に必要な記載事項（発行者の氏名・名称と登録番号、取引年月日、取引内容と軽減税率の対象である旨、税率ごとに区分した合計額と適用税率、税率ごとの消費税額、受け取る人の氏名・名称）を入力・表示できます。消費税の端数処理は、税率ごとに1回行います。
+  - q: PDFで保存するにはどうすればいいですか？
+    a: 「PDFで保存・印刷」を押すと印刷画面が開きます。送信先（プリンター）で「PDFに保存」を選ぶと、A4のPDFになります。スマートフォンでは共有メニューからPDFとして保存できます。
+  - q: 源泉徴収が必要な請求書も作れますか？
+    a: 「源泉徴収をする」にチェックを入れると、税抜の報酬額から源泉徴収税額（100万円以下の部分は10.21%、超える部分は20.42%）を計算し、差し引いた請求金額を表示します。
+---
+<div class="inv-layout">
+  <form class="inv-form" id="inv-form" autocomplete="off" onsubmit="return false">
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-print">PDFで保存・印刷</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-sample">見本を入れる</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">入力を消す</button>
+    </div>
+    <div class="panel">
+      <h2>書類</h2>
+      <div class="field"><span class="label">種類</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="docType" value="invoice" checked> 請求書</label>
+          <label><input type="radio" name="docType" value="estimate"> 見積書</label>
+          <label><input type="radio" name="docType" value="delivery"> 納品書</label>
+          <label><input type="radio" name="docType" value="receipt"> 領収書</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="f-no">番号</label><input type="text" id="f-no" name="no" placeholder="2026-001"></div>
+        <div class="field"><label for="f-date" id="l-date">請求日</label><input type="date" id="f-date" name="date"></div>
+      </div>
+      <div class="field" id="w-due"><label for="f-due" id="l-due">お支払期限</label><input type="date" id="f-due" name="due"></div>
+      <div class="field"><label for="f-subject" id="l-subject">件名</label><input type="text" id="f-subject" name="subject" placeholder="ウェブサイト制作費として"></div>
+    </div>
+    <div class="panel">
+      <h2>宛先</h2>
+      <div class="row">
+        <div class="field"><label for="f-to">会社名・氏名</label><input type="text" id="f-to" name="to" placeholder="株式会社サンプル"></div>
+        <div class="field"><label for="f-honor">敬称</label><select id="f-honor" name="honor"><option>御中</option><option>様</option><option value="">なし</option></select></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>発行者（あなた）</h2>
+      <div class="field"><label for="f-from">屋号・氏名</label><input type="text" id="f-from" name="from" placeholder="山田デザイン事務所　山田 太郎"></div>
+      <div class="field"><label for="f-reg">登録番号（インボイス）</label><input type="text" id="f-reg" name="reg" placeholder="T1234567890123" inputmode="latin"><span class="hint" id="reg-hint">適格請求書発行事業者の場合は「T＋13桁」を入力。未登録なら空欄のままでかまいません。</span></div>
+      <div class="field"><label for="f-addr">住所</label><textarea id="f-addr" name="addr" placeholder="〒000-0000&#10;東京都〇〇区〇〇 1-2-3"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="f-tel">電話</label><input type="tel" id="f-tel" name="tel"></div>
+        <div class="field"><label for="f-mail">メール</label><input type="email" id="f-mail" name="mail"></div>
+      </div>
+      <div class="field"><label for="f-stamp">印影の画像（任意）</label><input type="file" id="f-stamp" accept="image/*"><span class="hint">画像は端末の中だけで使い、送信しません。</span></div>
+    </div>
+    <div class="panel">
+      <h2>明細</h2>
+      <div class="field"><span class="label">単価の入力</span>
+        <div class="seg"><label><input type="radio" name="priceMode" value="excl" checked> 税抜</label><label><input type="radio" name="priceMode" value="incl"> 税込</label></div>
+      </div>
+      <div id="items"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-add">＋ 行を追加</button>
+      <h3>計算</h3>
+      <div class="field"><label for="f-round">消費税の端数</label><select id="f-round" name="round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+      <label class="check" id="w-wh"><input type="checkbox" id="f-wh" name="wh"> 源泉徴収をする（報酬・料金）</label>
+    </div>
+    <div class="panel">
+      <h2>振込先・備考</h2>
+      <div class="field" id="w-bank"><label for="f-bank">振込先</label><textarea id="f-bank" name="bank" placeholder="〇〇銀行 〇〇支店 普通 1234567&#10;ヤマダ タロウ"></textarea></div>
+      <div class="field"><label for="f-notes">備考</label><textarea id="f-notes" name="notes" placeholder="恐れ入りますが、振込手数料はご負担ください。"></textarea></div>
+    </div>
+    <p class="note">入力内容は、この端末のブラウザにだけ保存されます（送信しません）。</p>
+  </form>
+
+  <div class="preview-wrap">
+    <div class="preview-scroll" id="preview-scroll">
+      <div class="sheet" id="sheet" aria-label="プレビュー"></div>
+    </div>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>インボイス制度で請求書に必要なこと</h2>
+  <p>適格請求書発行事業者が発行する請求書（適格請求書）には、次の6つが必要です。このツールの入力欄はこの順にそろっています。</p>
+  <ol>
+    <li>発行する人の氏名または名称と、登録番号（T＋13桁）</li>
+    <li>取引の年月日</li>
+    <li>取引の内容（軽減税率の対象なら、その旨）</li>
+    <li>税率ごとに分けた合計金額と、適用した税率</li>
+    <li>税率ごとに分けた消費税額</li>
+    <li>受け取る人の氏名または名称</li>
+  </ol>
+  <p>消費税の端数処理（切り捨て・四捨五入・切り上げ）は、1枚の請求書につき税率ごとに1回だけ行います。品目ごとに端数処理して合計する方法は認められていないため、このツールも税率ごとの合計で計算します。</p>
+  <p>くわしくは国税庁の<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_about.htm" rel="noopener">インボイス制度の解説</a>をご確認ください。</p>
+  <h2>源泉徴収が必要な報酬</h2>
+  <p>個人に支払う原稿料・デザイン料・講演料などは、支払う側が源泉徴収をします。請求する側も、差し引かれる額を書いておくと入金額の確認がしやすくなります。計算だけしたいときは<a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算ツール</a>が便利です。</p>
+</section>

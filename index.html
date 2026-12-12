@@ -1,0 +1,58 @@
+---
+layout: default
+title: 事務の道具箱｜請求書作成と税の計算が無料・登録不要
+description: 請求書・見積書の作成（インボイス対応）、源泉徴収税・消費税・日割り・支払期日の計算が、登録なし・無料でできる事務ツール集。入力内容はブラウザの外に送信しません。
+schema:
+  "@context": https://schema.org
+  "@type": WebSite
+  name: 事務の道具箱
+  url: https://matsujp.github.io/jimu-toolbox/
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>請求書と税の計算を、<br><em>ブラウザだけで。</em></h1>
+    <p>個人事業主・フリーランス・小さな会社のための、無料の事務ツール集です。会員登録もインストールもいりません。入力した内容は、あなたのブラウザの外に送信しません。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ '/tools/invoice/' | relative_url }}">請求書を作る</a>
+      <a class="btn btn-ghost" href="#tools">計算ツールを見る</a>
+    </div>
+    <ul class="hero-points"><li>完全無料</li><li>登録不要</li><li>インボイス制度に対応</li><li>スマホでも使える</li></ul>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="wrap">
+    <h2 class="section-h">ツール一覧</h2>
+    <div class="tool-grid">
+    {% for t in site.data.tools %}
+      <a class="tool-card{% if forloop.first %} featured{% endif %}" href="{{ t.url | relative_url }}">
+        <span class="tool-icon" aria-hidden="true">{{ t.icon }}</span>
+        <span><span class="tool-name">{{ t.name }}</span><br><span class="tool-desc">{{ t.desc }}</span></span>
+      </a>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-h">安心して使えるように</h2>
+    <div class="feature-list">
+      <div class="feature"><b>入力内容は送信しません</b><span>計算はすべてブラウザの中で行います。取引先名や金額がサーバーに届くことはありません。</span></div>
+      <div class="feature"><b>計算式をそのまま表示</b><span>結果の下に計算式を出すので、どう計算したかを確かめられます。</span></div>
+      <div class="feature"><b>制度の変更に合わせて更新</b><span>インボイス制度や取適法など、事務に関わるルールの変更に合わせて見直しています。</span></div>
+    </div>
+  </div>
+</section>
+
+{% if site.guides.size > 0 %}
+<section class="section">
+  <div class="wrap narrow">
+    <h2 class="section-h">使い方・解説</h2>
+    <ul class="guide-list">
+    {% assign gs = site.guides | sort: 'updated' | reverse %}
+    {% for g in gs limit: 6 %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
