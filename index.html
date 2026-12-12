@@ -34,6 +34,19 @@ schema:
   </div>
 </section>
 
+{% assign ymd = site.time | date: '%Y%m%d' | plus: 0 %}{% if ymd < 20270116 %}
+<section class="section section-tight" id="nenmatsu">
+  <div class="wrap narrow">
+    <h2 class="section-h">年末年始の事務（2026〜2027年）</h2>
+    <ul class="guide-list">
+      <li><a href="{{ '/tools/business-days/#nenmatsu' | relative_url }}">仕事納めは12月28日（月）、仕事始めは1月4日（月）：年末年始の営業日</a></li>
+      <li><a href="{{ '/tools/due-date/#nenmatsu' | relative_url }}">2027年1月31日は日曜日：年末年始をまたぐ支払日の表</a></li>
+      <li><a href="{{ '/tools/wareki/' | relative_url }}">2027年は令和9年：和暦・西暦の早見表</a></li>
+      <li><a href="{{ '/guides/invoice-email/#nenmatsu' | relative_url }}">請求書のメールに添える、年末・年始のあいさつの一文</a></li>
+    </ul>
+  </div>
+</section>
+{% endif %}
 <section class="section section-tight">
   <div class="wrap narrow">{% include template-box.html %}</div>
 </section>
