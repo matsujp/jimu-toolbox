@@ -62,3 +62,13 @@ window.JT = (function () {
   });
   return { yen, num, round, $, $$, copy, holidays, holidayName, fmtDate, isoDate, parseDate };
 })();
+// 解説記事の文例にコピーボタンを付ける
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.prose pre').forEach(pre => {
+    const wrap = document.createElement('div'); wrap.className = 'pre-copy no-print';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-navy btn-sm'; b.textContent = '文例をコピー';
+    b.addEventListener('click', () => window.JT.copy(pre.innerText.trim(), b));
+    wrap.appendChild(b);
+    (pre.closest('.highlighter-rouge') || pre).insertAdjacentElement('afterend', wrap);
+  });
+});

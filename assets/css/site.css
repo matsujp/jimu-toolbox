@@ -232,3 +232,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .sister-actions .btn{min-height:44px}
 .sister-sub{font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 .prose .sister-box .sister-h,.prose .partner-box .partner-h{margin-top:0;border-bottom:0;padding-bottom:0}
+
+/* 解説記事の文例（コードブロック）。折り返して表示し、コピーボタンを付ける */
+.prose pre{position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px 14px 16px;margin:14px 0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.85;color:var(--text)}
+.prose pre code{background:none;padding:0;color:inherit;font-size:inherit;font-family:inherit}
+.prose .pre-copy{display:flex;justify-content:flex-end;margin:-6px 0 18px}
