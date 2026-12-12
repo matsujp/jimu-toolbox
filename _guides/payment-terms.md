@@ -6,6 +6,7 @@ updated: 2026-12-12
 tool: /tools/due-date/
 partner: billing
 sister: true
+template: true
 ---
 取引先から「うちは月末締め翌月末払いです」と言われたとき、いつお金が入るのかを正確に言えるでしょうか。支払条件の読み方と、期日の数え方を整理します。
 

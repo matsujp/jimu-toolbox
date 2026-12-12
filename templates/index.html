@@ -1,0 +1,85 @@
+---
+layout: default
+title: 請求管理・経費帳のExcelテンプレート（無料版あり）｜事務の道具箱
+description: 個人事業主・フリーランス向けの請求台帳と経費帳のExcelテンプレート。消費税・源泉徴収税・支払期日・入金状況を自動計算。Googleスプレッドシートでも使えます。請求台帳の無料版をダウンロードできます。
+image: /assets/og/templates.png
+template_page: true
+---
+{%- assign tp = site.templates -%}
+<section class="tool-hero tpl-hero">
+  <div class="wrap">
+    <p class="tpl-kicker">Excel・Googleスプレッドシート用テンプレート</p>
+    <h1>請求と入金と経費を、<br><em>1つのファイルで。</em></h1>
+    <p>請求書を出したら1行、経費を払ったら1行。消費税・源泉徴収税・支払期日・入金状況・月ごとの集計は、表が自動で計算します。会計ソフトを入れるほどではない、ひとり事業の事務に。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ '/assets/files/seikyu-daicho-free.xlsx' | relative_url }}" download>無料版をダウンロード</a>
+      <a class="btn btn-ghost" href="#full">完全版を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-h">請求台帳：白いセルに入れるだけ</h2>
+    <p class="muted tpl-lead">発行日・取引先・件名・金額を入れると、請求番号、消費税（10%・8%）、源泉徴収税、振込予定額、支払期日が自動で出ます。期日を過ぎた未入金は赤く、入金済みは灰色になります。</p>
+    <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-invoice.webp' | relative_url }}" alt="請求台帳の画面。請求番号・発行日・取引先・件名・税抜金額・消費税・源泉徴収税・請求額・支払期日・入金日・状態の列が並ぶ" width="1430" height="225" loading="lazy"></div>
+      <figcaption>請求台帳（無料版・完全版の両方に入っています）。表示の金額はサンプルです。</figcaption></figure>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-h">無料版と完全版のちがい</h2>
+    <div class="tpl-scroll">
+    <table class="tpl-compare">
+      <thead><tr><th scope="col"></th><th scope="col">無料版<br><span>請求台帳</span></th><th scope="col" class="is-full">完全版<br><span>ひとり事業の事務台帳</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">請求台帳（消費税・源泉徴収税・支払期日・入金状況）</th><td>○</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">取引先ごとの支払条件・源泉徴収の設定</th><td>○</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">経費帳（勘定科目・支払方法・インボイスの有無）</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">月次集計（売上・経費・差引・入金・未入金）</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">勘定科目別の年間経費とグラフ</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">勘定科目の目安（迷いやすい支出の例）</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">価格</th><td>無料</td><td class="is-full"><b>{{ tp.daicho_price }}円</b>（税込）</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="full">
+  <div class="wrap">
+    <h2 class="section-h">完全版：月ごとの数字まで自動で</h2>
+    <p class="muted tpl-lead">請求台帳と経費帳から、月ごとの売上・経費・差引と、まだ入金されていない金額を集計します。年度を変えれば翌年もそのまま使えます。確定申告の前に、勘定科目ごとの1年分の経費もすぐに確認できます。</p>
+    <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-monthly.webp' | relative_url }}" alt="月次集計の画面。1月から12月の売上・消費税・源泉徴収税・経費・差引・入金額・未入金と、勘定科目別の年間経費" width="1440" height="700" loading="lazy"></div>
+      <figcaption>月次集計と勘定科目別の年間経費（完全版）。表示の金額はサンプルです。</figcaption></figure>
+    <figure class="tpl-shot tpl-shot-sm"><img src="{{ '/assets/img/templates/daicho-chart.webp' | relative_url }}" alt="月別の売上と経費の棒グラフ" width="1110" height="400" loading="lazy">
+      <figcaption>月別の売上と経費のグラフ（完全版）</figcaption></figure>
+
+    <div class="tpl-buy">
+      <div>
+        <p class="tpl-buy-name">ひとり事業の事務台帳（完全版）</p>
+        <p class="tpl-buy-meta">Excel形式（.xlsx）・Googleスプレッドシート対応・シート6枚＋使い方</p>
+        <p class="tpl-price"><b>{{ tp.daicho_price }}円</b><span>（税込）</span></p>
+      </div>
+      <div class="tpl-buy-actions">
+      {%- if tp.daicho_url != "" -%}
+        <a class="btn btn-primary" href="{{ tp.daicho_url }}" rel="noopener">購入する</a>
+        <p class="tpl-buy-note">お支払いはクレジットカード（Stripe）。購入後すぐにダウンロードできます。{% if tp.tokushoho_url != "" %}<a href="{{ tp.tokushoho_url }}">特定商取引法に基づく表記</a>{% endif %}</p>
+      {%- else -%}
+        <span class="btn btn-ghost is-disabled" aria-disabled="true">準備中（近日販売）</span>
+        <p class="tpl-buy-note">販売開始までは、無料版をお使いください。</p>
+      {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap narrow prose faq">
+  <h2>よくある質問</h2>
+  <details class="faq-item"><summary>Googleスプレッドシートでも使えますか？</summary><p>使えます。ファイルをGoogleドライブにアップロードし、「Googleスプレッドシートで開く」を選んでください。計算式・プルダウン・色分けはそのまま動きます。</p></details>
+  <details class="faq-item"><summary>Macの Numbers で使えますか？</summary><p>Numbers でも開けますが、動作の確認は Excel（Windows・Mac）と Googleスプレッドシートで行っています。Numbers では一部の表示が崩れることがあります。</p></details>
+  <details class="faq-item"><summary>源泉徴収税はどう計算していますか？</summary><p>取引先の設定で源泉徴収を「あり」にした請求だけ、税抜金額が100万円以下の部分は10.21%、100万円を超える部分は20.42%で計算します（1円未満切り捨て）。請求書で消費税を分けて書いている場合の計算です。くわしくは<a href="{{ '/guides/withholding-basics/' | relative_url }}">源泉徴収の解説</a>をご覧ください。</p></details>
+  <details class="faq-item"><summary>確定申告の帳簿として使えますか？</summary><p>売上と経費の記録・集計には使えますが、青色申告の65万円控除に必要な複式簿記の帳簿（仕訳帳・総勘定元帳）にはなりません。帳簿の付け方の判断は、税理士などの専門家にご確認ください。</p></details>
+  <details class="faq-item"><summary>請求書そのものも作れますか？</summary><p>このテンプレートは記録と集計用です。請求書は<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>（無料・登録不要）で作れます。作った請求書の内容を台帳に1行入れる使い方がおすすめです。</p></details>
+</section>

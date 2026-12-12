@@ -47,3 +47,10 @@ sister_box:
   primary_url: https://matsujp.github.io/jitan-lab/products/#free-samples
   secondary_label: メール返信を速くするコツ
   secondary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
+
+# テンプレート販売（templates/index.html）。daicho_url が空のあいだは「準備中」と表示し、購入ボタンを出さない。
+# 販売開始の条件：特定商取引法に基づく表記のページを公開し、tokushoho_url に入れること。
+templates:
+  daicho_price: "1,480"
+  daicho_url: ""
+  tokushoho_url: ""
