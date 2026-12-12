@@ -170,5 +170,8 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (saved) write(saved);
   else { write({ docType: 'invoice', date: today(), due: endOfNextMonth(), honor: '御中', priceMode: 'excl', round: 'floor', items: [] }); }
+  // ?type=estimate などで書類の種類を選んだ状態で開く（解説記事からのリンク用）
+  const qt = new URLSearchParams(location.search).get('type');
+  if (qt && LABELS[qt]) { const r = $(`input[name="docType"][value="${qt}"]`, form); if (r) r.checked = true; }
   render();
 })();
