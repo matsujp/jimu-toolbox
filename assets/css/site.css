@@ -280,3 +280,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .section-tight{padding:0 0 24px}
 @media (max-width:600px){.tpl-compare{font-size:13px}.tpl-compare thead th:not(:first-child),.tpl-compare td{width:24%}.tpl-compare td{word-break:keep-all}.tpl-compare th,.tpl-compare td{padding:10px 8px}.tpl-compare thead th{font-size:13px}.tpl-compare td{white-space:nowrap}}
 .tpl-box-h{word-break:auto-phrase}
+[id]{scroll-margin-top:76px}
