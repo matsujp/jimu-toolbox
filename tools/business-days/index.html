@@ -1,0 +1,62 @@
+---
+image: /assets/og/business-days.png
+layout: tool
+title: 営業日計算ツール（◯営業日後・営業日数・土日祝と年末年始に対応）
+short: 営業日の計算
+h1: 営業日を計算する
+lead: 「5営業日後はいつ？」「この期間に営業日は何日？」を計算します。土日・祝日・年末年始・会社独自の休業日を除いて数えます。
+description: 営業日計算の無料ツール。開始日から◯営業日後・◯営業日前の日付と、2つの日付の間の営業日数を計算。土曜・日曜・祝日・振替休日・年末年始（12/29〜1/3）を除外し、独自の休業日も追加できます。納期や支払期限の確認に。
+script: /assets/js/business-days.js
+faq:
+  - q: 「3営業日後」は当日を含めますか？
+    a: 一般的には含めず、翌営業日を1日目として数えます。このツールも当日を含めずに数えます。たとえば金曜日の「3営業日後」は、祝日がなければ翌週の水曜日です。
+  - q: 年末年始は営業日に入りますか？
+    a: 会社によって違います。銀行は12月31日〜1月3日が休みです。このツールでは「年末年始（12/29〜1/3）を休みにする」を選べるほか、休業日を1日ずつ追加できます。
+  - q: 2つの日付の間の営業日数は、両端の日を含めますか？
+    a: 開始日と終了日の両方を含めて数えます（どちらかが休日なら数えません）。勤務日数や稼働日数の確認にそのまま使えます。
+  - q: 祝日はいつまで対応していますか？
+    a: 祝日法の規定（ハッピーマンデー、春分・秋分の日、振替休日、国民の休日）からブラウザ内で計算しているため、年をまたいでも使えます。法改正で祝日が変わった場合は更新します。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><span class="label">計算すること</span>
+      <div class="seg"><label><input type="radio" name="mode" value="add" checked> 日付を出す</label><label><input type="radio" name="mode" value="count"> 日数を数える</label></div>
+    </div>
+    <div class="field"><label for="b-start">開始日</label><input type="date" id="b-start"></div>
+    <div id="b-add">
+      <div class="row">
+        <div class="field"><label for="b-n">営業日数</label><input type="text" inputmode="numeric" id="b-n" value="5"></div>
+        <div class="field"><label for="b-dir">向き</label><select id="b-dir"><option value="1">後（先の日付）</option><option value="-1">前（さかのぼる）</option></select></div>
+      </div>
+    </div>
+    <div id="b-count" hidden>
+      <div class="field"><label for="b-end">終了日</label><input type="date" id="b-end"></div>
+    </div>
+    <div class="field"><span class="label">休みにする日</span>
+      <label class="check"><input type="checkbox" id="b-sat" checked> 土曜日</label>
+      <label class="check"><input type="checkbox" id="b-sun" checked> 日曜日</label>
+      <label class="check"><input type="checkbox" id="b-hol" checked> 祝日・振替休日</label>
+      <label class="check"><input type="checkbox" id="b-ny" checked> 年末年始（12/29〜1/3）</label>
+    </div>
+    <div class="field"><label for="b-extra">休業日を追加（任意）</label><input type="text" id="b-extra" placeholder="8/13, 8/14, 8/15"><span class="hint">夏季休業など。月/日をカンマ区切りで（毎年同じ日として扱います）。</span></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label" id="r-label">5営業日後</div>
+    <div class="result-main" id="r-main">—</div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>営業日の数え方</h2>
+  <p>営業日は、会社や銀行が営業している日のことです。一般的には土曜・日曜・祝日と年末年始を除いた日を数えます。</p>
+  <table>
+    <tr><th>例</th><th>答え</th></tr>
+    <tr><td>金曜日に受注、「3営業日以内に発送」</td><td>翌週の水曜日まで（祝日がない場合）</td></tr>
+    <tr><td>2026年12月25日（金）の「5営業日後」（年末年始12/29〜1/3休み）</td><td>2027年1月7日（木）</td></tr>
+  </table>
+  <p>「◯日以内」と「◯営業日以内」は大きく違います。契約書や見積書で納期を書くときは、どちらの意味かをはっきりさせておきましょう。</p>
+  <p>締め日と支払日から期日を出すときは<a href="{{ '/tools/due-date/' | relative_url }}">支払期日の計算</a>、支払条件の意味は<a href="{{ '/guides/payment-terms/' | relative_url }}">「月末締め翌月末払い」とは？</a>で解説しています。</p>
+</section>

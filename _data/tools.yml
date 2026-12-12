@@ -22,3 +22,7 @@
   name: 収入印紙の判定
   desc: 領収書の印紙はいくら？税抜判定・PDF・カード払いに対応。
   icon: "🔖"
+- url: /tools/business-days/
+  name: 営業日の計算
+  desc: ◯営業日後の日付と期間の営業日数。土日祝・年末年始を除外。
+  icon: "🗓️"
