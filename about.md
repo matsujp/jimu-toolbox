@@ -17,4 +17,4 @@ description: 事務の道具箱の運営方針。個人事業主・フリーラ�
 
 ## 姉妹サイト
 
-ひとり社長・個人事業主の仕事を速くする文例と時短術は、[時短ラボ](https://matsujp.github.io/jitan-lab/)で発信しています。
+ひとり社長・個人事業主の仕事を速くする文例と時短術は、[時短ラボ](https://matsujp.github.io/jitan-lab/)で発信しています。請求書の送付メールや入金の催促、議事録の要約などにそのまま使える指示文（プロンプト）は、[無料のプロンプト一覧](https://matsujp.github.io/jitan-lab/prompts/)にまとめています。
