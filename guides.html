@@ -1,10 +1,38 @@
 ---
-title: 使い方・解説
+title: 事務の解説一覧
 permalink: /guides/
-description: 請求書の書き方、源泉徴収、消費税、支払条件など、個人事業主の事務の基本をやさしく解説します。
+description: 請求書・見積書・領収書の書き方、源泉徴収税の計算、収入印紙、支払条件の読み方、入金の管理まで、個人事業主・フリーランスの事務の基本を見本つきで解説。無料の計算ツールと一緒に使えます。
+guide_groups:
+  - name: 書類の作り方
+    slugs: [invoice-howto, estimate-howto, delivery-note-howto, receipt-howto, invoice-number, invoice-email]
+  - name: 税金と収入印紙
+    slugs: [withholding-basics, withholding-targets, receipt-stamp]
+  - name: 支払条件と入金の管理
+    slugs: [payment-terms, invoice-ledger]
 ---
-<p>請求書の書き方や税金の計算など、ひとりで事務をする人がつまずきやすいところを解説しています。</p>
+{%- assign grouped = "" -%}
+<p>請求書の書き方や税金の計算など、ひとりで事務をする人がつまずきやすいところを、テーマ別にまとめています。各解説から、そのまま使える無料ツールへ進めます。</p>
+{% for grp in page.guide_groups %}
+<h2>{{ grp.name }}</h2>
 <ul class="guide-list">
-{% assign gs = site.guides | sort: 'updated' | reverse %}
-{% for g in gs %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
+{%- for s in grp.slugs -%}
+{%- assign g = site.guides | where_exp: "d", "d.slug == s" | first -%}
+{%- if g %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% assign grouped = grouped | append: "|" | append: s | append: "|" %}{% endif -%}
+{%- endfor %}
 </ul>
+{% endfor %}
+{%- assign others = "" | split: "" -%}
+{%- for g in site.guides -%}{%- assign key = "|" | append: g.slug | append: "|" -%}{%- unless grouped contains key -%}{%- assign others = others | push: g -%}{%- endunless -%}{%- endfor -%}
+{%- if others.size > 0 %}
+<h2>そのほかの解説</h2>
+<ul class="guide-list">
+{%- assign others = others | sort: 'updated' | reverse -%}
+{%- for g in others %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
+</ul>
+{%- endif %}
+<h2>あわせて使えるもの</h2>
+<ul class="guide-list">
+  <li><a href="{{ '/' | relative_url }}">無料の事務ツール一覧（請求書作成・源泉徴収税・消費税・支払期日など）</a></li>
+  <li><a href="{{ '/templates/' | relative_url }}">請求管理・経費帳のExcelテンプレート（請求台帳は無料版あり）</a></li>
+</ul>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"事務の解説一覧","itemListElement":[{%- assign all = site.guides | sort: 'title' -%}{% for g in all %}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ g.url | absolute_url | jsonify }},"name":{{ g.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
