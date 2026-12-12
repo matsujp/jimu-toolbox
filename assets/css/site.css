@@ -222,3 +222,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .table-scroll{max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
 .table-scroll table{margin:0}
 .table-scroll th{position:sticky;top:0}
+
+/* 姉妹サイトの案内（_includes/sister-box.html） */
+.sister-box{background:var(--red-l);border:1px solid #f6c9bf;border-radius:var(--radius);padding:20px 22px;margin:32px 0}
+.sister-label{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--red-d)}
+.sister-h{font-size:18px;margin:0 0 6px;color:var(--text);border:0;padding:0}
+.sister-text{font-size:14px;color:#374151;margin:0 0 14px}
+.sister-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0}
+.sister-actions .btn{min-height:44px}
+.sister-sub{font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.prose .sister-box .sister-h,.prose .partner-box .partner-h{margin-top:0;border-bottom:0;padding-bottom:0}
