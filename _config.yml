@@ -54,3 +54,11 @@ templates:
   daicho_price: "1,480"
   daicho_url: ""
   tokushoho_url: ""
+# 特定商取引法に基づく表記（tokushoho.md）。時短ラボの _config.yml の seller と同じ内容にそろえる。
+seller:
+  name: "【確認待ち】販売者名"
+  manager: "【確認待ち】運営統括責任者"
+  address: "【確認待ち】所在地（または「請求があれば遅滞なく開示します」）"
+  phone: "【確認待ち】電話番号（または「請求があれば遅滞なく開示します」）"
+  email: "【確認待ち】問い合わせ用メールアドレス"
+  disclose_on_request: false
