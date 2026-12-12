@@ -1,0 +1,272 @@
+# 事務台帳（Excel / Googleスプレッドシート対応）を生成する
+import sys, datetime as dt
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.formatting.rule import FormulaRule
+from openpyxl.chart import BarChart, Reference
+from openpyxl.utils import get_column_letter as L
+
+OUT = sys.argv[1]
+FREE = len(sys.argv) > 2 and sys.argv[2] == "free"
+YEAR = 2026
+NAVY, NAVY_D, NAVY_L, NAVY_M = "1D3A6E", "132A52", "EEF3FB", "C7D4EA"
+SHU, SHU_L = "E8553D", "FDEEEA"
+INK, LINE, BG = "1F2937", "E3E8EF", "F6F8FB"
+FONT = "游ゴシック"
+thin = Side(style="thin", color=LINE)
+B = Border(left=thin, right=thin, top=thin, bottom=thin)
+F = lambda **k: Font(name=FONT, color=k.pop("color", INK), **k)
+fill = lambda c: PatternFill("solid", fgColor=c)
+INPUT = fill("FFFFFF"); CALC = fill(BG)
+YEN = '#,##0;[Red]-#,##0;"-"'
+DATE = "yyyy/mm/dd"
+N = 300  # 台帳の行数
+
+wb = Workbook()
+
+def title(ws, text, sub, width):
+    ws.sheet_view.showGridLines = False
+    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=width)
+    ws["A1"] = text; ws["A1"].font = F(size=16, bold=True, color="FFFFFF")
+    ws["A1"].fill = fill(NAVY); ws["A1"].alignment = Alignment(vertical="center", indent=1)
+    ws.row_dimensions[1].height = 34
+    ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=width)
+    ws["A2"] = sub; ws["A2"].font = F(size=10, color="4B5563")
+    ws["A2"].alignment = Alignment(vertical="center", indent=1, wrap_text=True)
+    ws.row_dimensions[2].height = 30
+
+def header(ws, row, cols, widths):
+    for i, (h, w) in enumerate(zip(cols, widths), 1):
+        c = ws.cell(row=row, column=i, value=h)
+        c.font = F(bold=True, color="FFFFFF", size=10); c.fill = fill(NAVY_D)
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True); c.border = B
+        ws.column_dimensions[L(i)].width = w
+    ws.row_dimensions[row].height = 32
+
+def body(ws, r1, r2, ncol, calc_cols, fmts):
+    for r in range(r1, r2 + 1):
+        for c in range(1, ncol + 1):
+            cell = ws.cell(row=r, column=c)
+            cell.border = B; cell.font = F(size=10)
+            cell.fill = CALC if c in calc_cols else INPUT
+            if c in fmts: cell.number_format = fmts[c]
+            cell.alignment = Alignment(vertical="center")
+
+# ---------- はじめに ----------
+ws = wb.active; ws.title = "はじめに"
+ws.sheet_view.showGridLines = False
+ws.column_dimensions["A"].width = 3; ws.column_dimensions["B"].width = 22; ws.column_dimensions["C"].width = 74
+ws.merge_cells("B2:C2"); ws["B2"] = "ひとり事業の事務台帳"
+ws["B2"].font = F(size=22, bold=True, color=NAVY); ws.row_dimensions[2].height = 40
+ws.merge_cells("B3:C3"); ws["B3"] = "請求・入金・経費・月次の数字を、1つのファイルで。（Excel／Googleスプレッドシート対応）"
+ws["B3"].font = F(size=11, color="4B5563")
+ws["B4"].fill = fill(SHU); ws["C4"].fill = fill(SHU); ws.row_dimensions[4].height = 4
+rows = [
+    ("使い方", None),
+    ("1. 設定", "「設定」シートで、年度（西暦）と屋号・お名前を入れます。年度を変えると月次集計の12か月が切り替わります。"),
+    ("2. 取引先", "「取引先」シートに、取引先ごとの支払条件（何か月後の何日払いか）と源泉徴収の有無を入れます。"),
+    ("3. 請求台帳", "請求書を出したら1行追加します。白いセルだけ入力すれば、消費税・源泉徴収税・請求額・支払期日・入金状況は自動で出ます。"),
+    ("4. 入金の記録", "入金があったら「入金日」と「入金額」を入れます。期日を過ぎた未入金は赤、入金済みは灰色になります。"),
+    ("5. 経費帳", "経費を払ったら1行追加します。勘定科目は一覧から選べます（迷ったら「勘定科目の目安」シート）。"),
+    ("6. 月次集計", "売上・経費・差引・未入金が月ごとに自動で集計され、グラフになります。確定申告の準備にも使えます。"),
+    ("7. 取引先別", "取引先ごとの請求件数・売上・未入金が1年分まとまります。"),
+    ("色の意味", None),
+    ("白いセル", "入力するところです。"),
+    ("灰色のセル", "計算式が入っています。上書きしないでください（消してしまったら、上の行をコピーすると戻ります）。"),
+    ("計算のきまり", None),
+    ("消費税", "税率ごとに、税抜金額×税率の1円未満を切り捨てています（10%と8%の欄を分けています）。"),
+    ("源泉徴収税", "税抜金額が100万円以下は10.21%、100万円を超える部分は20.42%（1円未満切り捨て）。消費税を請求書で分けて書いている場合の計算です。"),
+    ("支払期日", "発行日を締め日とみなし、取引先の「支払月」「支払日」から計算します。支払日に31と入れると月末になります。土日祝の調整はしていません。"),
+    ("請求番号", "発行日の年月＋その月の連番（例：202612-001）を自動で付けます。手入力で上書きしてもかまいません。"),
+    ("ご注意", None),
+    ("", "サンプルの行（「サンプル」と書いた取引先と、その請求・経費）は、確認が済んだら行ごと削除してください。"),
+    ("", "計算結果は目安です。税務の判断が必要なときは、国税庁の案内や税理士などの専門家にご確認ください。"),
+    ("", "Googleスプレッドシートで使うときは、Googleドライブにアップロードして「Googleスプレッドシートで開く」を選んでください。"),
+]
+r = 6
+for k, v in rows:
+    if v is None:
+        r += 1
+        ws.cell(row=r, column=2, value=k).font = F(size=12, bold=True, color=NAVY)
+        ws.cell(row=r, column=2).border = Border(bottom=Side(style="medium", color=NAVY_M))
+        ws.cell(row=r, column=3).border = Border(bottom=Side(style="medium", color=NAVY_M))
+    else:
+        ws.cell(row=r, column=2, value=k).font = F(size=10, bold=True)
+        c = ws.cell(row=r, column=3, value=v); c.font = F(size=10); c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.cell(row=r, column=2).alignment = Alignment(vertical="top")
+        ws.row_dimensions[r].height = 30 if len(v) > 40 else 18
+        if k == "灰色のセル": ws.cell(row=r, column=2).fill = CALC
+    r += 1
+
+# ---------- 設定 ----------
+s = wb.create_sheet("設定"); title(s, "設定", "年度と事業者の情報を入れます。", 3)
+s.column_dimensions["A"].width = 26; s.column_dimensions["B"].width = 34; s.column_dimensions["C"].width = 40
+items = [("年度（西暦）", YEAR, "例：2026。月次集計の1月〜12月がこの年になります。"),
+         ("屋号・お名前", "（ここに屋号またはお名前）", ""),
+         ("インボイス登録番号", "", "T＋13桁。未登録なら空欄のまま。"),
+         ("請求番号の頭につける文字", "", "例：INV-（空欄なら年月＋連番だけ）")]
+for i, (k, v, note) in enumerate(items, 4):
+    s.cell(row=i, column=1, value=k).font = F(bold=True, size=10)
+    c = s.cell(row=i, column=2, value=v); c.font = F(size=11); c.border = B; c.fill = INPUT
+    s.cell(row=i, column=3, value=note).font = F(size=9, color="6B7280")
+    s.row_dimensions[i].height = 22
+YEAR_REF = "設定!$B$4"; PREFIX_REF = "設定!$B$7"
+
+# ---------- 取引先 ----------
+t = wb.create_sheet("取引先")
+title(t, "取引先", "支払月：0＝当月、1＝翌月、2＝翌々月。支払日：1〜30の日付、または31（＝月末）。源泉徴収：個人に払ってもらう報酬で、源泉徴収される取引なら「あり」。", 5)
+header(t, 4, ["取引先名", "支払月", "支払日", "源泉徴収", "メモ"], [30, 10, 10, 12, 40])
+body(t, 5, 104, 5, set(), {})
+for r, row in enumerate([("株式会社サンプル商事", 1, 31, "なし", "月末締め翌月末払い（サンプル）"),
+                         ("サンプル出版", 2, 10, "あり", "月末締め翌々月10日払い（サンプル）"),
+                         ("合同会社サンプル", 0, 31, "なし", "当月末払い（サンプル）")], 5):
+    for c, v in enumerate(row, 1): t.cell(row=r, column=c, value=v)
+dv = DataValidation(type="list", formula1='"あり,なし"', allow_blank=True); t.add_data_validation(dv); dv.add("D5:D104")
+dv = DataValidation(type="whole", operator="between", formula1="0", formula2="12", allow_blank=True); t.add_data_validation(dv); dv.add("B5:B104")
+dv = DataValidation(type="whole", operator="between", formula1="1", formula2="31", allow_blank=True); t.add_data_validation(dv); dv.add("C5:C104")
+t.freeze_panes = "A5"
+CL = "取引先!$A$5:$D$104"
+
+# ---------- 請求台帳 ----------
+w = wb.create_sheet("請求台帳")
+title(w, "請求台帳", "白いセル（発行日・取引先・件名・税抜金額・入金日・入金額）だけ入力します。灰色のセルは自動計算です。", 14)
+cols = ["請求番号", "発行日", "取引先", "件名", "税抜金額\n(10%)", "税抜金額\n(8%)", "消費税", "源泉徴収税",
+        "請求額\n(振込予定額)", "支払期日", "入金日", "入金額", "差額\n(未入金)", "状態"]
+header(w, 4, cols, [13, 12, 24, 32, 13, 12, 11, 12, 14, 12, 12, 13, 12, 10])
+calc = {1, 7, 8, 9, 10, 13, 14}
+body(w, 5, 4 + N, 14, calc, {2: DATE, 5: YEN, 6: YEN, 7: YEN, 8: YEN, 9: YEN, 10: DATE, 11: DATE, 12: YEN, 13: YEN})
+for r in range(5, 5 + N):
+    f = lambda s_: s_.replace("{r}", str(r))
+    w[f"A{r}"] = f('=IF(B{r}="","",{P}&TEXT(B{r},"yyyymm")&"-"&TEXT(COUNTIFS($B$5:B{r},">="&DATE(YEAR(B{r}),MONTH(B{r}),1),$B$5:B{r},"<"&DATE(YEAR(B{r}),MONTH(B{r})+1,1)),"000"))').replace("{P}", PREFIX_REF)
+    w[f"G{r}"] = f('=IF(B{r}="","",ROUNDDOWN(N(E{r})*0.1,0)+ROUNDDOWN(N(F{r})*0.08,0))')
+    w[f"H{r}"] = f('=IF(B{r}="","",IF(IFERROR(VLOOKUP(C{r},' + CL + ',4,FALSE),"なし")="あり",IF(N(E{r})+N(F{r})<=1000000,ROUNDDOWN((N(E{r})+N(F{r}))*0.1021,0),ROUNDDOWN((N(E{r})+N(F{r})-1000000)*0.2042,0)+102100),0))')
+    w[f"I{r}"] = f('=IF(B{r}="","",N(E{r})+N(F{r})+G{r}-H{r})')
+    w[f"J{r}"] = f('=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(VLOOKUP(C{r},' + CL + ',3,FALSE)>=31,EOMONTH(B{r},VLOOKUP(C{r},' + CL + ',2,FALSE)),MIN(DATE(YEAR(B{r}),MONTH(B{r})+VLOOKUP(C{r},' + CL + ',2,FALSE),VLOOKUP(C{r},' + CL + ',3,FALSE)),EOMONTH(B{r},VLOOKUP(C{r},' + CL + ',2,FALSE)))),""))')
+    w[f"M{r}"] = f('=IF(B{r}="","",I{r}-N(L{r}))')
+    w[f"N{r}"] = f('=IF(B{r}="","",IF(M{r}<=0,"入金済",IF(N(L{r})>0,"一部入金",IF(AND(J{r}<>"",TODAY()>J{r}),"期日超過","未入金"))))')
+    for c in "AGHIJMN": w[f"{c}{r}"].alignment = Alignment(horizontal="center" if c in "ANJ" else "right", vertical="center")
+samples = [(dt.date(YEAR, 10, 31), "株式会社サンプル商事", "10月分 サイト更新作業（サンプル）", 150000, None, dt.date(YEAR, 11, 30), 165000),
+           (dt.date(YEAR, 11, 30), "株式会社サンプル商事", "11月分 サイト更新作業（サンプル）", 150000, None, None, None),
+           (dt.date(YEAR, 11, 30), "サンプル出版", "原稿料 12本（サンプル）", 96000, None, None, None),
+           (dt.date(YEAR, 12, 15), "合同会社サンプル", "撮影と画像加工（サンプル）", 80000, 5000, None, None)]
+for i, (d, cl, ttl, a10, a8, pd, pa) in enumerate(samples, 5):
+    w[f"B{i}"], w[f"C{i}"], w[f"D{i}"], w[f"E{i}"] = d, cl, ttl, a10
+    if a8: w[f"F{i}"] = a8
+    if pd: w[f"K{i}"], w[f"L{i}"] = pd, pa
+dv = DataValidation(type="list", formula1="=取引先!$A$5:$A$104", allow_blank=True); w.add_data_validation(dv); dv.add(f"C5:C{4+N}")
+rng = f"A5:N{4+N}"
+w.conditional_formatting.add(rng, FormulaRule(formula=['$N5="期日超過"'], fill=fill(SHU_L), font=Font(color="C8402B", bold=True)))
+w.conditional_formatting.add(rng, FormulaRule(formula=['$N5="入金済"'], font=Font(color="9CA3AF")))
+w.freeze_panes = "C5"; w.auto_filter.ref = f"A4:N{4+N}"
+
+# ---------- 経費帳 ----------
+CATS = ["旅費交通費", "通信費", "消耗品費", "接待交際費", "会議費", "広告宣伝費", "支払手数料", "外注費", "地代家賃", "水道光熱費",
+        "新聞図書費", "研修費", "租税公課", "損害保険料", "修繕費", "荷造運賃", "減価償却費", "雑費"]
+e = wb.create_sheet("経費帳")
+title(e, "経費帳", "支払った日・支払先・勘定科目・金額を入れます。家事と兼用の費用は、事業で使った割合の金額を入れてください。", 7)
+header(e, 4, ["日付", "支払先", "勘定科目", "内容", "金額（税込）", "支払方法", "インボイス"], [12, 24, 14, 34, 14, 12, 12])
+body(e, 5, 4 + N, 7, set(), {1: DATE, 5: YEN})
+for i, row in enumerate([(dt.date(YEAR, 12, 1), "サンプル通信", "通信費", "インターネット回線 12月分（サンプル）", 5280, "口座振替", "あり"),
+                         (dt.date(YEAR, 12, 3), "サンプル電鉄", "旅費交通費", "打ち合わせ 往復（サンプル）", 840, "電子マネー", "あり"),
+                         (dt.date(YEAR, 12, 8), "サンプル書店", "新聞図書費", "業務用の参考書（サンプル）", 2970, "カード", "あり")], 5):
+    for c, v in enumerate(row, 1): e.cell(row=i, column=c, value=v)
+lists = wb.create_sheet("リスト")  # 選択肢（非表示）
+for i, c in enumerate(CATS, 1): lists.cell(row=i, column=1, value=c)
+for i, c in enumerate(["現金", "カード", "振込", "口座振替", "電子マネー", "その他"], 1): lists.cell(row=i, column=2, value=c)
+lists.sheet_state = "hidden"
+dv = DataValidation(type="list", formula1=f"=リスト!$A$1:$A${len(CATS)}", allow_blank=True); e.add_data_validation(dv); dv.add(f"C5:C{4+N}")
+dv = DataValidation(type="list", formula1="=リスト!$B$1:$B$6", allow_blank=True); e.add_data_validation(dv); dv.add(f"F5:F{4+N}")
+dv = DataValidation(type="list", formula1='"あり,なし"', allow_blank=True); e.add_data_validation(dv); dv.add(f"G5:G{4+N}")
+e.freeze_panes = "B5"; e.auto_filter.ref = f"A4:G{4+N}"
+
+# ---------- 月次集計 ----------
+m = wb.create_sheet("月次集計")
+title(m, "月次集計", "「設定」の年度の1月〜12月を自動で集計します（売上は請求書の発行日、経費は支払日で計上）。入力は不要です。", 8)
+header(m, 4, ["月", "売上（税抜）", "消費税", "源泉徴収税", "経費（税込）", "差引\n（売上−経費）", "入金額", "未入金"], [10, 15, 13, 13, 15, 16, 15, 14])
+body(m, 5, 17, 8, set(range(1, 9)), {k: YEN for k in range(2, 9)})
+R = f"請求台帳!$B$5:$B${4+N}"; ER = f"経費帳!$A$5:$A${4+N}"
+for i in range(12):
+    r = 5 + i; mo = i + 1
+    st = f"DATE({YEAR_REF},{mo},1)"; en = f"DATE({YEAR_REF},{mo + 1},1)"
+    cond = f'{R},">="&{st},{R},"<"&{en}'
+    m[f"A{r}"] = f"{mo}月"
+    m[f"B{r}"] = f"=SUMIFS(請求台帳!$E$5:$E${4+N},{cond})+SUMIFS(請求台帳!$F$5:$F${4+N},{cond})"
+    m[f"C{r}"] = f"=SUMIFS(請求台帳!$G$5:$G${4+N},{cond})"
+    m[f"D{r}"] = f"=SUMIFS(請求台帳!$H$5:$H${4+N},{cond})"
+    m[f"E{r}"] = f'=SUMIFS(経費帳!$E$5:$E${4+N},{ER},">="&{st},{ER},"<"&{en})'
+    m[f"F{r}"] = f"=B{r}-E{r}"
+    m[f"G{r}"] = f"=SUMIFS(請求台帳!$L$5:$L${4+N},{cond})"
+    m[f"H{r}"] = f"=SUMIFS(請求台帳!$M$5:$M${4+N},{cond})"
+m["A17"] = "年間合計"
+for c in "BCDEFGH": m[f"{c}17"] = f"=SUM({c}5:{c}16)"
+for c in range(1, 9):
+    m.cell(row=17, column=c).font = F(bold=True, size=10); m.cell(row=17, column=c).fill = fill(NAVY_L)
+    m.cell(row=17, column=c).border = Border(top=Side(style="medium", color=NAVY), bottom=thin, left=thin, right=thin)
+# 勘定科目別
+m["J4"] = "勘定科目"; m["K4"] = "年間の経費"
+for c in ("J4", "K4"):
+    m[c].font = F(bold=True, color="FFFFFF", size=10); m[c].fill = fill(NAVY_D); m[c].border = B
+    m[c].alignment = Alignment(horizontal="center", vertical="center")
+m.column_dimensions["I"].width = 3; m.column_dimensions["J"].width = 16; m.column_dimensions["K"].width = 14
+for i, cat in enumerate(CATS, 5):
+    m[f"J{i}"] = cat
+    m[f"K{i}"] = f'=SUMIFS(経費帳!$E$5:$E${4+N},経費帳!$C$5:$C${4+N},J{i},{ER},">="&DATE({YEAR_REF},1,1),{ER},"<"&DATE({YEAR_REF}+1,1,1))'
+    for c in ("J", "K"):
+        m[f"{c}{i}"].border = B; m[f"{c}{i}"].font = F(size=10); m[f"{c}{i}"].fill = CALC
+    m[f"K{i}"].number_format = YEN
+ch = BarChart(); ch.type = "col"; ch.title = "月別の売上と経費"; ch.style = 10
+ch.add_data(Reference(m, min_col=2, min_row=4, max_row=16), titles_from_data=True)
+ch.add_data(Reference(m, min_col=5, min_row=4, max_row=16), titles_from_data=True)
+ch.set_categories(Reference(m, min_col=1, min_row=5, max_row=16))
+ch.series[0].graphicalProperties.solidFill = NAVY; ch.series[1].graphicalProperties.solidFill = SHU
+ch.height, ch.width = 8, 22; ch.y_axis.numFmt = "#,##0"; ch.y_axis.majorGridlines = None
+m.add_chart(ch, "A20")
+m.freeze_panes = "B5"
+
+# ---------- 取引先別 ----------
+c = wb.create_sheet("取引先別")
+title(c, "取引先別", "「設定」の年度の、取引先ごとの売上と未入金です。取引先シートに入れた順に並びます。入力は不要です。", 5)
+header(c, 4, ["取引先", "請求件数", "売上（税抜）", "請求額の合計", "未入金"], [30, 10, 16, 16, 16])
+body(c, 5, 104, 5, set(range(1, 6)), {3: YEN, 4: YEN, 5: YEN})
+for i in range(100):
+    r = 5 + i; src = f"取引先!$A${r}"
+    yr = f'{R},">="&DATE({YEAR_REF},1,1),{R},"<"&DATE({YEAR_REF}+1,1,1)'
+    cc = f'請求台帳!$C$5:$C${4+N},$A{r}'
+    c[f"A{r}"] = f'=IF({src}="","",{src})'
+    c[f"B{r}"] = f'=IF(A{r}="","",COUNTIFS({cc},{yr}))'
+    c[f"C{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$E$5:$E${4+N},{cc},{yr})+SUMIFS(請求台帳!$F$5:$F${4+N},{cc},{yr}))'
+    c[f"D{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$I$5:$I${4+N},{cc},{yr}))'
+    c[f"E{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$M$5:$M${4+N},{cc},{yr}))'
+c.freeze_panes = "A5"
+
+# ---------- 勘定科目の目安 ----------
+g = wb.create_sheet("勘定科目の目安")
+title(g, "勘定科目の目安", "迷いやすい支出の例です。毎年同じ科目に入れることが大切です（一般的な例。判断に迷うときは税理士などにご確認ください）。", 2)
+header(g, 4, ["勘定科目", "主な例"], [16, 80])
+ex = ["電車・バス・タクシー代、出張の宿泊費、駐車場代", "携帯電話料金、インターネット回線、切手、サーバー・ドメイン代",
+      "10万円未満の文房具・PC周辺機器・ソフト", "取引先との飲食、贈答品、慶弔費", "打ち合わせの飲食代（少人数・会議目的）",
+      "ネット広告、チラシ、名刺、ホームページ制作", "振込手数料、決済サービスの手数料、仲介手数料", "外部の人に作業を依頼した費用（デザイン・ライティング等）",
+      "事務所の家賃、レンタルオフィス（自宅兼用は事業割合）", "電気・ガス・水道（自宅兼用は事業割合）", "書籍、新聞、有料の記事・データベース",
+      "セミナー参加費、講座の受講料", "収入印紙、事業税、固定資産税（事業分）", "事業用の火災保険、賠償責任保険",
+      "事業用の機器・設備の修理代", "商品や書類の送料、梱包材", "10万円以上の備品を数年に分けて計上する分", "どれにも当てはまらない少額の支出"]
+for i, (c, x) in enumerate(zip(CATS, ex), 5):
+    g[f"A{i}"], g[f"B{i}"] = c, x
+    for col in "AB": g[f"{col}{i}"].border = B; g[f"{col}{i}"].font = F(size=10)
+    g[f"A{i}"].font = F(size=10, bold=True)
+
+for sh in wb.worksheets:
+    sh.sheet_properties.tabColor = SHU if sh.title == "はじめに" else NAVY
+    sh.page_setup.orientation = "landscape"; sh.page_setup.fitToWidth = 1; sh.page_setup.fitToHeight = 0
+    sh.sheet_properties.pageSetUpPr.fitToPage = True
+if FREE:
+    for name in ["経費帳", "月次集計", "取引先別", "勘定科目の目安"]:
+        del wb[name]
+    h = wb["はじめに"]
+    h["B2"] = "請求台帳（無料版）"
+    h["B3"] = "請求と入金の管理を1つの表で。経費帳・月次集計・グラフ付きの完全版「ひとり事業の事務台帳」もあります。"
+    for row in h.iter_rows(min_row=6, max_row=h.max_row, min_col=2, max_col=2):
+        if row[0].value in ("5. 経費帳", "6. 月次集計", "7. 取引先別"):
+            row[0].offset(column=1).value = "（完全版のみ）" + row[0].offset(column=1).value
+wb.save(OUT)
+print("saved", OUT)

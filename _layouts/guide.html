@@ -9,4 +9,5 @@ layout: default
   {% if page.tool %}<p class="cta-line"><a class="btn btn-primary" href="{{ page.tool | relative_url }}">ツールを開く</a></p>{% endif %}
   {% if page.sister %}{% include sister-box.html %}{% endif %}
   {% if page.partner %}{% include partner-box.html group=page.partner %}{% endif %}
+  {% if page.template %}{% include template-box.html %}{% endif %}
 </article>

@@ -6,6 +6,7 @@ updated: 2026-12-12
 tool: /tools/invoice/
 sister: true
 partner: billing
+template: true
 ---
 請求書をPDFで作ったら、メールで送るのがいちばん早くて確実です。紙で郵送する必要がなく、PDFなら収入印紙もいりません（[領収書の収入印紙はいくらから？]({{ '/guides/receipt-stamp/' | relative_url }})）。ここでは、そのまま使える件名と本文の例を紹介します。
 

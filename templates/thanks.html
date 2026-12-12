@@ -1,0 +1,21 @@
+---
+layout: page
+title: ご購入ありがとうございます
+permalink: /templates/thanks/
+description: ひとり事業の事務台帳のダウンロード方法
+noindex: true
+sitemap: false
+# Stripe の Payment Link の「購入完了後の移動先」にこのページを設定する。
+# ダウンロード先（Drive の共有リンクなど）は _config.yml の templates.daicho_download_url に入れる。空のあいだはビルドしない。
+published: false
+---
+<p>「ひとり事業の事務台帳（完全版）」をご購入いただき、ありがとうございます。下のボタンからファイルをダウンロードしてください。</p>
+<p><a class="btn btn-primary" href="{{ site.templates.daicho_download_url }}" rel="noopener">事務台帳（Excel）をダウンロード</a></p>
+<h2>はじめに</h2>
+<ol>
+  <li>ファイルを開き、「はじめに」シートの手順に沿って「設定」と「取引先」を入れます。</li>
+  <li>サンプルの行（「サンプル」と書いた取引先・請求・経費）は、確認が済んだら行ごと削除してください。</li>
+  <li>Googleスプレッドシートで使うときは、Googleドライブにアップロードして「Googleスプレッドシートで開く」を選びます。</li>
+</ol>
+<h2>ダウンロードできないとき</h2>
+<p>このページを閉じてしまった場合や、ファイルが開けない場合は、Stripe から届いた領収メールに返信する形でご連絡ください。確認のうえ、ファイルをお送りします。</p>
