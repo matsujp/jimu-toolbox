@@ -1,5 +1,5 @@
 - url: /tools/invoice/
-  name: 請求書・見積書の作成
+  name: 請求書・見積書・領収書の作成
   desc: インボイス制度の記載事項に対応。PDFで保存・印刷。
   icon: "📄"
 - url: /tools/withholding/
@@ -24,7 +24,7 @@
   icon: "🔖"
 - url: /tools/business-days/
   name: 営業日の計算
-  desc: ◯営業日後の日付と期間の営業日数。土日祝・年末年始を除外。
+  desc: 「5営業日後」の日付や期間の営業日数。土日祝・年末年始を除外。
   icon: "🗓️"
 - url: /tools/wareki/
   name: 和暦・西暦の変換
