@@ -1,0 +1,17 @@
+{%- assign pg = site.data.partners.groups[include.group] -%}
+{%- if site.data.partners.enabled and pg -%}
+{%- assign live = pg.items | where_exp: "i", "i.url != ''" -%}
+{%- if live.size > 0 -%}
+<aside class="partner-box no-print" aria-label="広告">
+  <p class="partner-label">広告</p>
+  <h2 class="partner-h">{{ pg.heading }}</h2>
+  <p class="partner-lead">{{ pg.lead }}</p>
+  <ul class="partner-list">
+  {%- for i in live %}
+    <li><a class="partner-item" href="{{ i.url }}" rel="sponsored noopener" target="_blank"><span class="partner-name">{{ i.name }}</span><span class="partner-desc">{{ i.desc }}</span><span class="partner-go" aria-hidden="true">公式サイトへ →</span></a></li>
+  {%- endfor %}
+  </ul>
+  <p class="partner-note">このサイトは紹介プログラムに参加しています。リンクからのお申し込みで運営者が報酬を受け取ることがありますが、お客様の料金は変わりません。</p>
+</aside>
+{%- endif -%}
+{%- endif -%}
