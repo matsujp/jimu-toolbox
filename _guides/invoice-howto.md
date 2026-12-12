@@ -6,6 +6,7 @@ updated: 2026-12-12
 tool: /tools/invoice/
 partner: billing
 template: true
+sister: true
 ---
 請求書は「誰が・誰に・いつ・何を・いくらで」を相手が確認できれば、決まった書式はありません。ただし、適格請求書発行事業者（インボイス登録をした人）は、決められた項目を必ず書く必要があります。
 

@@ -5,6 +5,14 @@ description: 見積書に書く項目（宛名・見積番号・有効期限・�
 updated: 2026-12-12
 tool: /tools/invoice/?type=estimate
 partner: billing
+sister: true
+sister_box:
+  heading: 見積書の送付メールも、型で速く
+  text: 見積書に添える送付メールや、値引き・条件変更の伝え方は、毎回文面に迷いやすいところです。姉妹サイト「時短ラボ」では、ChatGPTなどにそのまま貼って使える仕事のプロンプト（指示文）を無料で公開しています。
+  primary_label: 無料のプロンプト一覧を見る
+  primary_url: https://matsujp.github.io/jitan-lab/prompts/
+  secondary_label: メール返信を速くするコツ
+  secondary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
 ---
 見積書は、仕事を受ける前に「何を・いくらで・いつまでに」を相手と確かめるための書類です。法律で決まった書式はありませんが、項目がそろっていると発注までの話が早く進み、あとからの食い違いも防げます。
 
