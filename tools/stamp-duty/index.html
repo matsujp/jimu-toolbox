@@ -1,0 +1,92 @@
+---
+image: /assets/og/stamp-duty.png
+layout: tool
+title: 領収書の収入印紙いくら？判定ツール（5万円以上・税抜判定・PDF対応）
+short: 収入印紙の判定
+h1: 領収書に貼る収入印紙を調べる
+lead: 受け取った金額と書き方を選ぶと、領収書に収入印紙が必要か、いくらの印紙を貼るかを判定します。消費税を分けて書いた場合や、PDF・カード払いの扱いにも対応。
+description: 領収書の収入印紙（印紙税）の金額を判定する無料ツール。5万円以上で200円から、消費税額を分けて書けば税抜金額で判定、PDFやメールで送る領収書・クレジットカード払いは不要。国税庁の税額表にもとづき判定理由も表示します。
+script: /assets/js/stamp-duty.js
+faq:
+  - q: 領収書の収入印紙はいくらから必要ですか？
+    a: 売上代金の領収書は、記載された受取金額が5万円以上のときに必要です。5万円以上100万円以下は200円、100万円超200万円以下は400円と、金額に応じて上がります。
+  - q: 税込55,000円の領収書に印紙は必要ですか？
+    a: 「うち消費税5,000円」のように消費税額を分けて書けば、税抜の50,000円で判定するので200円の印紙が必要です。税込52,800円（税抜48,000円＋消費税4,800円）のように税抜が5万円未満になるなら、消費税額を分けて書くと印紙は不要です。
+  - q: PDFやメールで送る領収書にも印紙は必要ですか？
+    a: 不要です。印紙税は紙の文書を作って相手に渡したときにかかる税金なので、PDFをメールで送る、画像をチャットで送るといった方法なら印紙はいりません。
+  - q: クレジットカード払いの領収書は？
+    a: クレジットカードで支払いを受けたことを書いた受取書は、金銭の受取書に当たらないため印紙は不要です。「クレジットカード利用」と領収書に書いておきます。
+  - q: 印紙を貼り忘れるとどうなりますか？
+    a: 貼るべき印紙の額とその2倍、合わせて3倍の過怠税がかかることがあります（自分から申し出た場合は1.1倍）。消印をしなかった場合も、消していない印紙の額の過怠税の対象になります。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><label for="s-amount">受け取った金額（税込・円）</label><input type="text" inputmode="numeric" id="s-amount" value="55000"></div>
+    <div class="field"><span class="label">領収書に消費税額を分けて書く？</span>
+      <div class="seg"><label><input type="radio" name="taxsep" value="yes" checked> 書く</label><label><input type="radio" name="taxsep" value="no"> 書かない</label></div>
+    </div>
+    <div id="s-taxrow">
+      <div class="field"><span class="label">税率</span>
+        <div class="seg"><label><input type="radio" name="rate" value="10" checked> 10%</label><label><input type="radio" name="rate" value="8"> 8%</label></div>
+      </div>
+      <div class="field"><label for="s-tax">うち消費税額（円）</label><input type="text" inputmode="numeric" id="s-tax"><span class="hint">空欄なら税込金額から自動計算（切り捨て）</span></div>
+    </div>
+    <div class="field"><label for="s-kind">何の受け取り？</label>
+      <select id="s-kind">
+        <option value="sales">商品・サービスの代金（売上代金）</option>
+        <option value="other">売上代金以外（借入金・保証金・預かり金など）</option>
+      </select>
+    </div>
+    <div class="field"><label for="s-pay">支払い方法</label>
+      <select id="s-pay">
+        <option value="cash">現金・振込・小切手</option>
+        <option value="card">クレジットカード</option>
+      </select>
+    </div>
+    <div class="field"><label for="s-send">領収書の渡し方</label>
+      <select id="s-send">
+        <option value="paper">紙で手渡し・郵送</option>
+        <option value="digital">PDF・画像をメールやチャットで送る</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="s-nonbiz"> 事業ではない個人の取引（自宅の家具を知人に売った等）</label>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label">貼る収入印紙</div>
+    <div class="result-main" id="r-main">200<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>領収書（売上代金の受取書）の印紙税額</h2>
+  <table>
+    <tr><th>記載された受取金額</th><th>印紙税額</th></tr>
+    <tr><td>5万円未満</td><td>不要（非課税）</td></tr>
+    <tr><td>5万円以上 100万円以下</td><td>200円</td></tr>
+    <tr><td>100万円超 200万円以下</td><td>400円</td></tr>
+    <tr><td>200万円超 300万円以下</td><td>600円</td></tr>
+    <tr><td>300万円超 500万円以下</td><td>1,000円</td></tr>
+    <tr><td>500万円超 1,000万円以下</td><td>2,000円</td></tr>
+    <tr><td>1,000万円超 2,000万円以下</td><td>4,000円</td></tr>
+    <tr><td>2,000万円超 3,000万円以下</td><td>6,000円</td></tr>
+    <tr><td>3,000万円超 5,000万円以下</td><td>1万円</td></tr>
+    <tr><td>5,000万円超 1億円以下</td><td>2万円</td></tr>
+    <tr><td>1億円超 2億円以下</td><td>4万円</td></tr>
+    <tr><td>2億円超 3億円以下</td><td>6万円</td></tr>
+    <tr><td>3億円超 5億円以下</td><td>10万円</td></tr>
+    <tr><td>5億円超 10億円以下</td><td>15万円</td></tr>
+    <tr><td>10億円超</td><td>20万円</td></tr>
+    <tr><td>受取金額の記載なし</td><td>200円</td></tr>
+  </table>
+  <p>出典：国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7105.htm" rel="noopener">タックスアンサー No.7105 金銭又は有価証券の受取書、領収書</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7140.htm" rel="noopener">No.7140 印紙税額の一覧表</a>。売上代金以外の受取書は、5万円以上なら金額にかかわらず200円です。</p>
+  <h2>印紙を節約できる3つの方法</h2>
+  <ul>
+    <li><b>消費税額を分けて書く：</b>「税込55,000円（うち消費税5,000円）」と書けば、判定は税抜の50,000円で行います。税抜が5万円未満なら印紙は不要です。</li>
+    <li><b>PDFで送る：</b>紙を渡さなければ印紙税はかかりません。<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>は領収書もPDFで作れます。</li>
+    <li><b>カード払いは明記する：</b>クレジットカードでの支払いなら「クレジットカード利用」と書けば印紙は不要です。</li>
+  </ul>
+  <p>詳しくは<a href="{{ '/guides/receipt-stamp/' | relative_url }}">領収書の収入印紙はいくらから？貼り方と消印のルール</a>で解説しています。判定は一般的なケースの目安です。迷ったときは税務署や税理士に確認してください。</p>
+</section>
