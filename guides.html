@@ -1,0 +1,10 @@
+---
+title: 使い方・解説
+permalink: /guides/
+description: 請求書の書き方、源泉徴収、消費税、支払条件など、個人事業主の事務の基本をやさしく解説します。
+---
+<p>請求書の書き方や税金の計算など、ひとりで事務をする人がつまずきやすいところを解説しています。</p>
+<ul class="guide-list">
+{% assign gs = site.guides | sort: 'updated' | reverse %}
+{% for g in gs %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
+</ul>

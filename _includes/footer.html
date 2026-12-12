@@ -1,0 +1,30 @@
+<footer class="site-footer no-print">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-footer" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="32" height="32">
+        <span class="brand-name">事務の道具箱</span>
+      </a>
+      <p class="muted">{{ site.description }}</p>
+    </div>
+    <div>
+      <p class="footer-h">ツール</p>
+      <ul class="footer-links">
+        <li><a href="{{ '/tools/invoice/' | relative_url }}">請求書・見積書の作成</a></li>
+        <li><a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算</a></li>
+        <li><a href="{{ '/tools/consumption-tax/' | relative_url }}">消費税の計算</a></li>
+        <li><a href="{{ '/tools/prorate/' | relative_url }}">日割り計算</a></li>
+        <li><a href="{{ '/tools/due-date/' | relative_url }}">支払期日の計算</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">このサイトについて</p>
+      <ul class="footer-links">
+        <li><a href="{{ '/about/' | relative_url }}">運営方針</a></li>
+        <li><a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a></li>
+        <li><a href="{{ site.sister_site_url }}">姉妹サイト：{{ site.sister_site_name }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copyright">© {{ 'now' | date: '%Y' }} 事務の道具箱</div>
+</footer>

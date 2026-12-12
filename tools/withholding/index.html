@@ -1,0 +1,60 @@
+---
+image: /assets/og/withholding.png
+layout: tool
+title: 源泉徴収税の計算ツール（報酬・料金／10.21%・逆算対応）
+short: 源泉徴収税の計算
+h1: 源泉徴収税を計算する
+lead: 原稿料・デザイン料・講演料などの報酬から、源泉徴収税額と手取り額を計算します。手取りから額面を出す逆算もできます。
+description: フリーランス・個人事業主向けの源泉徴収税計算ツール。報酬額を入れるだけで10.21%（100万円超の部分は20.42%）の源泉徴収税額と手取り、請求額を表示。手取りからの逆算、消費税の税込・税抜にも対応。
+script: /assets/js/withholding.js
+faq:
+  - q: 源泉徴収税の税率はいくらですか？
+    a: 報酬・料金の支払額が1回100万円以下なら10.21%、100万円を超える部分は20.42%です（復興特別所得税を含む）。1円未満の端数は切り捨てます。
+  - q: 消費税込みの金額にかけるのですか？
+    a: 原則は消費税込みの金額にかけます。ただし請求書などで報酬額と消費税額がはっきり分かれている場合は、税抜の報酬額にかけてもよいとされています。このツールでは両方を選べます。
+  - q: 手取りを決まった額にしたいときは？
+    a: 「逆算」タブで、受け取りたい金額（振込額）を入れると、必要な報酬額（額面）を計算します。
+  - q: 法人への支払いでも源泉徴収は必要ですか？
+    a: 一般に、源泉徴収の対象となる報酬・料金は個人に支払うものです。法人への支払いは原則として対象外です（一部例外があります）。判断に迷う場合は国税庁の案内や税理士にご確認ください。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><span class="label">計算のしかた</span>
+      <div class="seg"><label><input type="radio" name="dir" value="fwd" checked> 報酬額から計算</label><label><input type="radio" name="dir" value="rev"> 手取りから逆算</label></div>
+    </div>
+    <div class="field"><label for="w-amount" id="w-amount-l">報酬額（税抜）</label><input type="text" inputmode="numeric" id="w-amount" value="100000"><span class="hint" id="w-amount-h">消費税を含まない報酬の金額</span></div>
+    <div class="field"><span class="label">消費税</span>
+      <div class="seg"><label><input type="radio" name="tax" value="sep" checked> 別に請求する（10%）</label><label><input type="radio" name="tax" value="none"> 請求しない</label></div>
+    </div>
+    <div class="field"><span class="label">源泉徴収をかける金額</span>
+      <div class="seg"><label><input type="radio" name="base" value="excl" checked> 税抜の報酬額</label><label><input type="radio" name="base" value="incl"> 税込の金額</label></div>
+      <span class="hint">請求書で消費税を分けて書いていれば、税抜の額にかけられます。</span>
+    </div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label" id="r-label">振込される金額（手取り）</div>
+    <div class="result-main" id="r-main">0<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>源泉徴収税の計算方法</h2>
+  <table>
+    <tr><th>支払う金額（1回）</th><th>源泉徴収税額</th></tr>
+    <tr><td>100万円以下</td><td>支払額 × 10.21%</td></tr>
+    <tr><td>100万円を超える</td><td>（支払額 − 100万円）× 20.42% ＋ 102,100円</td></tr>
+  </table>
+  <p>1円未満は切り捨てます。たとえば税抜10万円の報酬なら、100,000 × 10.21% ＝ 10,210円が源泉徴収税です。消費税1万円を加えた110,000円から10,210円を引いた<b>99,790円</b>が振り込まれます。</p>
+  <h2>源泉徴収の対象になる主な報酬</h2>
+  <ul>
+    <li>原稿料、デザイン料、イラスト料、写真の撮影料</li>
+    <li>講演料、セミナー講師料</li>
+    <li>翻訳料、通訳料</li>
+    <li>弁護士・税理士などの士業への報酬</li>
+  </ul>
+  <p>ウェブサイトのプログラミングなど、対象にならない仕事もあります。くわしくは国税庁の<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" rel="noopener">タックスアンサー（No.2795）</a>をご覧ください。</p>
+  <p>請求書に源泉徴収額を入れたいときは、<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>の「源泉徴収をする」を使うと自動で計算されます。</p>
+</section>

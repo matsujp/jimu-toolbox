@@ -1,0 +1,12 @@
+<div class="more-tools">
+  <h2 class="section-h">ほかのツール</h2>
+  <div class="tool-grid tool-grid-sm">
+  {% for t in site.data.tools %}{% assign u = t.url | append: '' %}{% unless include.current == u %}
+    <a class="tool-card" href="{{ t.url | relative_url }}">
+      <span class="tool-icon" aria-hidden="true">{{ t.icon }}</span>
+      <span class="tool-name">{{ t.name }}</span>
+      <span class="tool-desc">{{ t.desc }}</span>
+    </a>
+  {% endunless %}{% endfor %}
+  </div>
+</div>

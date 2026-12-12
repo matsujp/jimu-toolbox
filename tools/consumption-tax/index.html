@@ -1,0 +1,52 @@
+---
+image: /assets/og/consumption-tax.png
+layout: tool
+title: 消費税の計算ツール（税込⇔税抜・10%／8%・端数処理）
+short: 消費税の計算
+h1: 消費税を計算する
+lead: 税抜から税込、税込から税抜を一度に計算します。10%と8%（軽減税率）、端数の切り捨て・四捨五入・切り上げを選べます。
+description: 消費税の計算ツール。税抜価格から税込価格、税込価格から税抜価格と消費税額を計算。10%・8%の軽減税率、端数処理（切り捨て・四捨五入・切り上げ）に対応。複数の金額をまとめて計算できます。
+script: /assets/js/consumption-tax.js
+faq:
+  - q: 税込価格から税抜価格を出す計算式は？
+    a: 10%なら「税込価格 ÷ 1.1」、8%なら「税込価格 ÷ 1.08」です。消費税額は「税込価格 × 10 ÷ 110」（8%なら × 8 ÷ 108）で求め、税込価格から引くと税抜価格になります。
+  - q: 端数処理はどれを選べばいいですか？
+    a: 法律で決まった方法はなく、事業者が選べます。切り捨てがもっとも一般的です。インボイス（適格請求書）では、1枚の請求書につき税率ごとに1回端数処理をします。
+  - q: 複数の金額をまとめて計算できますか？
+    a: 「まとめて計算」の欄に金額を1行に1つずつ入れると、それぞれの結果と合計を表示します。表計算ソフトから貼り付けることもできます。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <div class="field"><span class="label">入力する金額</span>
+      <div class="seg"><label><input type="radio" name="from" value="excl" checked> 税抜</label><label><input type="radio" name="from" value="incl"> 税込</label></div>
+    </div>
+    <div class="field"><label for="c-amount">金額（円）</label><input type="text" inputmode="numeric" id="c-amount" value="10000"></div>
+    <div class="row">
+      <div class="field"><span class="label">税率</span>
+        <div class="seg"><label><input type="radio" name="rate" value="10" checked> 10%</label><label><input type="radio" name="rate" value="8"> 8%</label></div>
+      </div>
+      <div class="field"><label for="c-round">端数</label><select id="c-round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+    </div>
+    <div class="field"><label for="c-bulk">まとめて計算（1行に1つ、任意）</label><textarea id="c-bulk" placeholder="1200&#10;3480&#10;980"></textarea></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label" id="r-label">税込価格</div>
+    <div class="result-main" id="r-main">0<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+
+<section class="wrap narrow prose prose-after no-print">
+  <h2>消費税の計算式</h2>
+  <table>
+    <tr><th>知りたいもの</th><th>10%</th><th>8%（軽減税率）</th></tr>
+    <tr><td>税抜 → 税込</td><td>税抜 × 1.1</td><td>税抜 × 1.08</td></tr>
+    <tr><td>税込 → 消費税額</td><td>税込 × 10 ÷ 110</td><td>税込 × 8 ÷ 108</td></tr>
+    <tr><td>税込 → 税抜</td><td>税込 − 消費税額</td><td>税込 − 消費税額</td></tr>
+  </table>
+  <h2>8%（軽減税率）になるもの</h2>
+  <p>酒類と外食を除く飲食料品と、週2回以上発行され定期購読契約にもとづく新聞が8%です。テイクアウトは8%、店内飲食は10%になります。</p>
+  <p>請求書で税率ごとに合計と消費税を分けたいときは<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>をお使いください。</p>
+</section>
