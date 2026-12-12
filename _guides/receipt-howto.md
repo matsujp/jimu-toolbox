@@ -6,6 +6,7 @@ updated: 2026-12-12
 tool: /tools/invoice/?type=receipt
 partner: billing
 sister: true
+template: true
 ---
 領収書は、お金を受け取ったことを証明する書類です。受け取った側が発行し、支払った側は経費の証拠として保存します。書き方があいまいだと相手が経費として説明しにくくなるので、ポイントを押さえておきましょう。
 
