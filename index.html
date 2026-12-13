@@ -49,6 +49,21 @@ last_modified_at: 2026-12-13
   </div>
 </section>
 {% endif %}
+{%- comment -%} 確定申告の時期（1/16〜3/15）だけ表示。毎日0:17の再ビルドで自動で切り替わる {%- endcomment -%}
+{% if ymd >= 20270116 and ymd <= 20270315 %}
+<section class="section section-tight" id="kakutei">
+  <div class="wrap narrow">
+    <h2 class="section-h">確定申告の準備（2026年分）</h2>
+    <ul class="guide-list">
+      <li><a href="{{ '/guides/invoice-ledger/#kakutei' | relative_url }}">1年分の売上と源泉徴収税を集計する：支払調書を待たずにできるSUMIFSの式</a></li>
+      <li><a href="{{ '/guides/withholding-basics/#kakutei' | relative_url }}">引かれた源泉徴収税は確定申告で精算する：還付になるときと支払調書の扱い</a></li>
+      <li><a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算：報酬額から税額と手取りを確かめる</a></li>
+      <li><a href="{{ '/tools/consumption-tax/' | relative_url }}">消費税の計算：税込・税抜の早見表</a></li>
+      <li><a href="{{ '/templates/' | relative_url }}">請求と経費を1つの表で：請求台帳・経費帳のExcelテンプレート（無料版あり）</a></li>
+    </ul>
+  </div>
+</section>
+{% endif %}
 <section class="section section-tight">
   <div class="wrap narrow">{% include template-box.html %}</div>
 </section>
