@@ -362,6 +362,21 @@ for i, (c, x) in enumerate(zip(CATS, ex), 5):
     for col in "AB": g[f"{col}{i}"].border = B; g[f"{col}{i}"].font = F(size=10)
     g[f"A{i}"].font = F(size=10, bold=True)
 
+# ---------- はじめに：関連リンク（無料版は完全版への案内、完全版は姉妹サイトの道具） ----------
+LINKS_FULL = [("無料の道具", "請求書をブラウザで作る・源泉徴収税や営業日の計算（事務の道具箱）", "https://matsujp.github.io/jimu-toolbox/?utm_source=daicho&utm_medium=xlsx"),
+              ("メール・資料を速く", "ひとり社長の仕事が速くなるプロンプト50（時短ラボ）", "https://matsujp.github.io/jitan-lab/products/?utm_source=daicho&utm_medium=xlsx")]
+LINKS_FREE = [("完全版", "経費帳・月次集計・入金予定・確定申告用の決算書の転記まで入った「ひとり事業の事務台帳」", "https://matsujp.github.io/jimu-toolbox/templates/?utm_source=daicho-free&utm_medium=xlsx#full"),
+              ("無料の道具", "請求書をブラウザで作る・源泉徴収税や営業日の計算（事務の道具箱）", "https://matsujp.github.io/jimu-toolbox/?utm_source=daicho-free&utm_medium=xlsx")]
+h = wb["はじめに"]
+r = h.max_row + 2
+h.cell(row=r, column=2, value="あわせて使える").font = F(size=12, bold=True, color=NAVY)
+for col in (2, 3): h.cell(row=r, column=col).border = Border(bottom=Side(style="medium", color=NAVY_M))
+for i, (k_, text, url) in enumerate(LINKS_FREE if FREE else LINKS_FULL, r + 1):
+    h.cell(row=i, column=2, value=k_).font = F(size=10, bold=True)
+    c = h.cell(row=i, column=3, value=text + " →"); c.hyperlink = url
+    c.font = Font(name=FONT, size=10, color=SHU if (FREE and i == r + 1) else NAVY, underline="single", bold=(FREE and i == r + 1))
+    h.row_dimensions[i].height = 20
+
 for sh in wb.worksheets:
     sh.sheet_properties.tabColor = SHU if sh.title == "はじめに" else NAVY
     sh.page_setup.orientation = "landscape"; sh.page_setup.fitToWidth = 1; sh.page_setup.fitToHeight = 0
