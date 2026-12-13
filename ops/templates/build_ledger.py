@@ -71,6 +71,8 @@ rows = [
     ("5. 経費帳", "経費を払ったら1行追加します。勘定科目は一覧から選べます（迷ったら「勘定科目の目安」シート）。"),
     ("6. 月次集計", "売上・経費・差引・未入金が月ごとに自動で集計され、グラフになります。確定申告の準備にも使えます。"),
     ("7. 取引先別", "取引先ごとの請求件数・売上・未入金が1年分まとまります。"),
+    ("8. 入金予定", "支払期日の月ごとに、入金予定・入金済・未入金が出ます。期日を過ぎた未入金の合計と件数、今月と来月の入金予定も一目で分かります。"),
+    ("9. 決算書の転記", "確定申告の準備用。1年分の売上・源泉徴収税・経費を、青色申告決算書・収支内訳書の科目の並びでまとめます。"),
     ("色の意味", None),
     ("白いセル", "入力するところです。"),
     ("灰色のセル", "計算式が入っています。上書きしないでください（消してしまったら、上の行をコピーすると戻ります）。"),
@@ -79,6 +81,10 @@ rows = [
     ("源泉徴収税", "税抜金額が100万円以下は10.21%、100万円を超える部分は20.42%（1円未満切り捨て）。消費税を請求書で分けて書いている場合の計算です。"),
     ("支払期日", "発行日を締め日とみなし、取引先の「支払月」「支払日」から計算します。支払日に31と入れると月末になります。土日祝の調整はしていません。"),
     ("請求番号", "発行日の年月＋その月の連番（例：202612-001）を自動で付けます。手入力で上書きしてもかまいません。"),
+    ("年度の切り替え", None),
+    ("同じファイルで続ける", "「設定」の年度を新しい年に変えるだけで、月次集計・取引先別・入金予定が新しい年に切り替わります。前の年の行は消さなくても集計に混ざりません（台帳は300行まで）。"),
+    ("年ごとに分ける", "① ファイルを複製して名前に年を入れる（例：事務台帳_2027）② 新しいファイルの年度を変える ③ 請求台帳は入金済みの行だけ削除し、未入金の行は残す（入金予定に出続けます）④ 経費帳の前の年の行を削除。取引先はそのまま使えます。"),
+    ("前の年のファイル", "確定申告が終わるまでは消さずに保管してください。月次集計の「年間合計」が申告の準備に使えます。"),
     ("ご注意", None),
     ("", "サンプルの行（「サンプル」と書いた取引先と、その請求・経費）は、確認が済んだら行ごと削除してください。"),
     ("", "計算結果は目安です。税務の判断が必要なときは、国税庁の案内や税理士などの専門家にご確認ください。"),
@@ -95,7 +101,7 @@ for k, v in rows:
         ws.cell(row=r, column=2, value=k).font = F(size=10, bold=True)
         c = ws.cell(row=r, column=3, value=v); c.font = F(size=10); c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.cell(row=r, column=2).alignment = Alignment(vertical="top")
-        ws.row_dimensions[r].height = 30 if len(v) > 40 else 18
+        ws.row_dimensions[r].height = 46 if len(v) > 80 else 30 if len(v) > 40 else 18
         if k == "灰色のセル": ws.cell(row=r, column=2).fill = CALC
     r += 1
 
@@ -240,6 +246,107 @@ for i in range(100):
     c[f"E{r}"] = f'=IF(A{r}="","",SUMIFS(請求台帳!$M$5:$M${4+N},{cc},{yr}))'
 c.freeze_panes = "A5"
 
+# ---------- 入金予定 ----------
+p = wb.create_sheet("入金予定")
+title(p, "入金予定", "請求台帳の支払期日をもとに、月ごとの入金予定と未入金をまとめます。年度の1月から翌年3月まで（年末の請求の入金も見えるように）。入力は不要です。", 6)
+DUE = f"請求台帳!$J$5:$J${4+N}"; ST = f"請求台帳!$N$5:$N${4+N}"
+kpi = [("期日を過ぎた未入金", f'=SUMIFS(請求台帳!$M$5:$M${4+N},{ST},"期日超過")+SUMIFS(請求台帳!$M$5:$M${4+N},{ST},"一部入金",{DUE},"<"&TODAY())', YEN),
+       ("そのうちの件数", f'=COUNTIFS({ST},"期日超過")+COUNTIFS({ST},"一部入金",{DUE},"<"&TODAY())', '0"件"'),
+       ("今月の入金予定（未入金）", f'=SUMIFS(請求台帳!$M$5:$M${4+N},{DUE},">="&DATE(YEAR(TODAY()),MONTH(TODAY()),1),{DUE},"<"&DATE(YEAR(TODAY()),MONTH(TODAY())+1,1))', YEN),
+       ("来月の入金予定（未入金）", f'=SUMIFS(請求台帳!$M$5:$M${4+N},{DUE},">="&DATE(YEAR(TODAY()),MONTH(TODAY())+1,1),{DUE},"<"&DATE(YEAR(TODAY()),MONTH(TODAY())+2,1))', YEN)]
+for i, (k, fm, nf) in enumerate(kpi):
+    r = 4 + i
+    p.cell(row=r, column=1, value=k).font = F(bold=True, size=10)
+    p.cell(row=r, column=1).fill = fill(NAVY_L); p.cell(row=r, column=1).border = B
+    p.cell(row=r, column=1).alignment = Alignment(vertical="center", indent=1)
+    p.merge_cells(start_row=r, start_column=2, end_row=r, end_column=3)
+    v = p.cell(row=r, column=2, value=fm); v.number_format = nf; v.border = B; v.fill = CALC
+    v.font = F(size=12, bold=True, color=SHU if i < 2 else NAVY); v.alignment = Alignment(horizontal="right", vertical="center")
+    p.cell(row=r, column=3).border = B
+    p.row_dimensions[r].height = 24
+HR = 9
+header(p, HR, ["支払期日の月", "入金予定額\n（請求額）", "入金済", "未入金", "うち期日超過", "請求件数"], [24, 16, 16, 16, 16, 10])
+body(p, HR + 1, HR + 15, 6, set(range(1, 7)), {2: YEN, 3: YEN, 4: YEN, 5: YEN, 6: '0"件"'})
+for i in range(15):
+    r = HR + 1 + i
+    st = f"DATE({YEAR_REF},{i + 1},1)"; en = f"DATE({YEAR_REF},{i + 2},1)"
+    cond = f'{DUE},">="&{st},{DUE},"<"&{en}'
+    p[f"A{r}"] = f"={st}"; p[f"A{r}"].number_format = 'yyyy"年"m"月"'
+    p[f"A{r}"].alignment = Alignment(horizontal="center", vertical="center")
+    p[f"B{r}"] = f"=SUMIFS(請求台帳!$I$5:$I${4+N},{cond})"
+    p[f"C{r}"] = f"=SUMIFS(請求台帳!$L$5:$L${4+N},{cond})"
+    p[f"D{r}"] = f"=SUMIFS(請求台帳!$M$5:$M${4+N},{cond})"
+    p[f"E{r}"] = f'=SUMIFS(請求台帳!$M$5:$M${4+N},{cond},{DUE},"<"&TODAY())'
+    p[f"F{r}"] = f"=COUNTIFS({cond})"
+TR = HR + 16
+p[f"A{TR}"] = "合計"
+for col in "BCDEF": p[f"{col}{TR}"] = f"=SUM({col}{HR+1}:{col}{HR+15})"
+for ci in range(1, 7):
+    cell = p.cell(row=TR, column=ci); cell.font = F(bold=True, size=10); cell.fill = fill(NAVY_L)
+    cell.border = Border(top=Side(style="medium", color=NAVY), bottom=thin, left=thin, right=thin)
+    if ci > 1: cell.number_format = YEN if ci < 6 else '0"件"'
+p.conditional_formatting.add(f"E{HR+1}:E{HR+15}", FormulaRule(formula=[f"$E{HR+1}>0"], fill=fill(SHU_L), font=Font(color="C8402B", bold=True)))
+p.conditional_formatting.add(f"A{HR+1}:F{HR+15}", FormulaRule(formula=[f'AND(YEAR($A{HR+1})=YEAR(TODAY()),MONTH($A{HR+1})=MONTH(TODAY()))'], font=Font(color=NAVY, bold=True)))
+pc = BarChart(); pc.type = "col"; pc.grouping = "stacked"; pc.overlap = 100; pc.title = "月別の入金予定（入金済と未入金）"; pc.style = 10
+pc.add_data(Reference(p, min_col=3, min_row=HR, max_row=HR + 15), titles_from_data=True)
+pc.add_data(Reference(p, min_col=4, min_row=HR, max_row=HR + 15), titles_from_data=True)
+pc.set_categories(Reference(p, min_col=1, min_row=HR + 1, max_row=HR + 15))
+pc.series[0].graphicalProperties.solidFill = NAVY_M; pc.series[1].graphicalProperties.solidFill = SHU
+pc.height, pc.width = 8, 22; pc.y_axis.numFmt = "#,##0"; pc.y_axis.majorGridlines = None
+p.add_chart(pc, f"A{TR + 3}")
+p.freeze_panes = f"B{HR+1}"
+
+# ---------- 決算書の転記 ----------
+k = wb.create_sheet("決算書の転記")
+title(k, "決算書の転記", "確定申告の準備用です。「設定」の年度の1年分を、青色申告決算書（一般用）・収支内訳書の経費の並びに合わせてまとめます。入力は不要です。", 4)
+k.column_dimensions["A"].width = 26; k.column_dimensions["B"].width = 34; k.column_dimensions["C"].width = 16; k.column_dimensions["D"].width = 44
+YR_I = f'{R},">="&DATE({YEAR_REF},1,1),{R},"<"&DATE({YEAR_REF}+1,1,1)'
+YR_E = f'{ER},">="&DATE({YEAR_REF},1,1),{ER},"<"&DATE({YEAR_REF}+1,1,1)'
+top = [("売上（収入）金額：税込", f"=SUMIFS(請求台帳!$E$5:$E${4+N},{YR_I})+SUMIFS(請求台帳!$F$5:$F${4+N},{YR_I})+SUMIFS(請求台帳!$G$5:$G${4+N},{YR_I})", "消費税の免税事業者は、税込の金額で計上するのが一般的です。"),
+       ("売上（収入）金額：税抜", f"=SUMIFS(請求台帳!$E$5:$E${4+N},{YR_I})+SUMIFS(請求台帳!$F$5:$F${4+N},{YR_I})", "課税事業者で税抜経理をしている場合はこちら。"),
+       ("源泉徴収税額の合計", f"=SUMIFS(請求台帳!$H$5:$H${4+N},{YR_I})", "確定申告書の「源泉徴収税額」と、届いた支払調書の合計の確認に。"),
+       ("経費の合計（税込）", f"=SUMIFS(経費帳!$E$5:$E${4+N},{YR_E})", "下の表の合計と一致します。")]
+for i, (a, fm, note) in enumerate(top, 4):
+    k.cell(row=i, column=1, value=a).font = F(bold=True, size=10)
+    k.cell(row=i, column=1).fill = fill(NAVY_L); k.cell(row=i, column=1).border = B
+    k.cell(row=i, column=1).alignment = Alignment(vertical="center", indent=1)
+    k.merge_cells(start_row=i, start_column=2, end_row=i, end_column=3)
+    v = k.cell(row=i, column=2, value=fm); v.number_format = YEN; v.fill = CALC; v.border = B
+    v.font = F(size=12, bold=True, color=NAVY); v.alignment = Alignment(horizontal="right", vertical="center")
+    k.cell(row=i, column=3).border = B
+    k.cell(row=i, column=4, value=note).font = F(size=9, color="6B7280")
+    k.cell(row=i, column=4).alignment = Alignment(wrap_text=True, vertical="center")
+    k.row_dimensions[i].height = 26
+KH = 9
+header(k, KH, ["決算書の科目", "この台帳の勘定科目", "年間の金額", "メモ"], [26, 34, 16, 44])
+MAP = [("租税公課", ["租税公課"], ""), ("荷造運賃", ["荷造運賃"], ""), ("水道光熱費", ["水道光熱費"], "自宅兼用は事業で使った割合の金額"),
+       ("旅費交通費", ["旅費交通費"], ""), ("通信費", ["通信費"], ""), ("広告宣伝費", ["広告宣伝費"], ""), ("接待交際費", ["接待交際費"], ""),
+       ("損害保険料", ["損害保険料"], ""), ("修繕費", ["修繕費"], ""), ("消耗品費", ["消耗品費"], ""),
+       ("減価償却費", ["減価償却費"], "10万円以上の備品は、耐用年数に応じた計算が別に必要です"),
+       ("福利厚生費", [], "従業員がいる場合"), ("給料賃金", [], "従業員がいる場合"), ("外注工賃", ["外注費"], ""), ("利子割引料", [], "事業用の借入金の利息"),
+       ("地代家賃", ["地代家賃"], "自宅兼用は事業で使った割合の金額"), ("貸倒金", [], ""),
+       ("（空欄に科目名を書く）会議費", ["会議費"], "決算書の空欄の行に科目名を書いて記入"), ("（空欄に科目名を書く）支払手数料", ["支払手数料"], "同上"),
+       ("（空欄に科目名を書く）新聞図書費", ["新聞図書費"], "同上"), ("（空欄に科目名を書く）研修費", ["研修費"], "同上"), ("雑費", ["雑費"], "")]
+r0 = KH + 1
+for i, (kn, srcs, memo) in enumerate(MAP):
+    r = r0 + i
+    k[f"A{r}"] = kn; k[f"B{r}"] = "・".join(srcs) if srcs else "（この台帳には科目なし）"; k[f"D{r}"] = memo
+    k[f"C{r}"] = ("=" + "+".join(f'SUMIFS(経費帳!$E$5:$E${4+N},経費帳!$C$5:$C${4+N},"{x}",{YR_E})' for x in srcs)) if srcs else 0
+    for col in "ABCD":
+        cell = k[f"{col}{r}"]; cell.border = B; cell.font = F(size=10, color=INK if srcs or col == "A" else "9CA3AF"); cell.fill = CALC
+        cell.alignment = Alignment(vertical="center", wrap_text=(col == "D"))
+    k[f"A{r}"].font = F(size=10, bold=True); k[f"C{r}"].number_format = YEN
+KT = r0 + len(MAP)
+k[f"A{KT}"] = "経費の合計"; k[f"C{KT}"] = f"=SUM(C{r0}:C{KT-1})"; k[f"D{KT}"] = f'=IF(C{KT}=$B$7,"上の「経費の合計」と一致","経費帳に勘定科目が空欄の行があります")'
+for ci in range(1, 5):
+    cell = k.cell(row=KT, column=ci); cell.font = F(bold=True, size=10); cell.fill = fill(NAVY_L)
+    cell.border = Border(top=Side(style="medium", color=NAVY), bottom=thin, left=thin, right=thin)
+k[f"C{KT}"].number_format = YEN
+k.cell(row=KT + 2, column=1, value="ご注意：決算書の様式は年分によって変わることがあります。記入の前に、国税庁の手引きで最新の様式をご確認ください。判断に迷うときは税理士などの専門家にご相談ください。").font = F(size=9, color="6B7280")
+k.merge_cells(start_row=KT + 2, start_column=1, end_row=KT + 2, end_column=4)
+k.cell(row=KT + 2, column=1).alignment = Alignment(wrap_text=True, vertical="top"); k.row_dimensions[KT + 2].height = 30
+k.freeze_panes = f"A{KH+1}"
+
 # ---------- 勘定科目の目安 ----------
 g = wb.create_sheet("勘定科目の目安")
 title(g, "勘定科目の目安", "迷いやすい支出の例です。毎年同じ科目に入れることが大切です（一般的な例。判断に迷うときは税理士などにご確認ください）。", 2)
@@ -255,18 +362,39 @@ for i, (c, x) in enumerate(zip(CATS, ex), 5):
     for col in "AB": g[f"{col}{i}"].border = B; g[f"{col}{i}"].font = F(size=10)
     g[f"A{i}"].font = F(size=10, bold=True)
 
+# ---------- はじめに：関連リンク（無料版は完全版への案内、完全版は姉妹サイトの道具） ----------
+LINKS_FULL = [("無料の道具", "請求書をブラウザで作る・源泉徴収税や営業日の計算（事務の道具箱）", "https://matsujp.github.io/jimu-toolbox/?utm_source=daicho&utm_medium=xlsx"),
+              ("メール・資料を速く", "ひとり社長の仕事が速くなるプロンプト50（時短ラボ）", "https://matsujp.github.io/jitan-lab/products/?utm_source=daicho&utm_medium=xlsx")]
+LINKS_FREE = [("完全版", "経費帳・月次集計・入金予定・確定申告用の決算書の転記まで入った「ひとり事業の事務台帳」", "https://matsujp.github.io/jimu-toolbox/templates/?utm_source=daicho-free&utm_medium=xlsx#full"),
+              ("無料の道具", "請求書をブラウザで作る・源泉徴収税や営業日の計算（事務の道具箱）", "https://matsujp.github.io/jimu-toolbox/?utm_source=daicho-free&utm_medium=xlsx")]
+h = wb["はじめに"]
+r = h.max_row + 2
+h.cell(row=r, column=2, value="あわせて使える").font = F(size=12, bold=True, color=NAVY)
+for col in (2, 3): h.cell(row=r, column=col).border = Border(bottom=Side(style="medium", color=NAVY_M))
+for i, (k_, text, url) in enumerate(LINKS_FREE if FREE else LINKS_FULL, r + 1):
+    h.cell(row=i, column=2, value=k_).font = F(size=10, bold=True)
+    c = h.cell(row=i, column=3, value=text + " →"); c.hyperlink = url
+    c.font = Font(name=FONT, size=10, color=SHU if (FREE and i == r + 1) else NAVY, underline="single", bold=(FREE and i == r + 1))
+    h.row_dimensions[i].height = 20
+
 for sh in wb.worksheets:
     sh.sheet_properties.tabColor = SHU if sh.title == "はじめに" else NAVY
     sh.page_setup.orientation = "landscape"; sh.page_setup.fitToWidth = 1; sh.page_setup.fitToHeight = 0
     sh.sheet_properties.pageSetUpPr.fitToPage = True
 if FREE:
-    for name in ["経費帳", "月次集計", "取引先別", "勘定科目の目安"]:
+    for name in ["経費帳", "月次集計", "取引先別", "入金予定", "決算書の転記", "勘定科目の目安"]:
         del wb[name]
     h = wb["はじめに"]
     h["B2"] = "請求台帳（無料版）"
     h["B3"] = "請求と入金の管理を1つの表で。経費帳・月次集計・グラフ付きの完全版「ひとり事業の事務台帳」もあります。"
     for row in h.iter_rows(min_row=6, max_row=h.max_row, min_col=2, max_col=2):
-        if row[0].value in ("5. 経費帳", "6. 月次集計", "7. 取引先別"):
+        if row[0].value in ("5. 経費帳", "6. 月次集計", "7. 取引先別", "8. 入金予定", "9. 決算書の転記"):
             row[0].offset(column=1).value = "（完全版のみ）" + row[0].offset(column=1).value
+        if row[0].value == "同じファイルで続ける":
+            row[0].offset(column=1).value = "前の年の行を消さずに、そのまま下に追加していけます（台帳は300行まで）。入金済みの行は灰色になるので、未入金だけが目立ちます。"
+        if row[0].value == "年ごとに分ける":
+            row[0].offset(column=1).value = "① ファイルを複製して名前に年を入れる（例：請求台帳_2027）② 請求台帳の入金済みの行だけ削除し、未入金の行は残す。取引先はそのまま使えます。"
+        if row[0].value == "前の年のファイル":
+            row[0].offset(column=1).value = "確定申告が終わるまでは消さずに保管してください。年間の集計は完全版の「月次集計」で自動になります。"
 wb.save(OUT)
 print("saved", OUT)
