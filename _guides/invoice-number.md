@@ -2,7 +2,8 @@
 image: /assets/og/invoice-number.png
 title: 請求書番号の付け方｜ルールの例と、重複・抜けを防ぐコツ
 description: 請求書番号（請求書No.）の付け方を、年月＋連番、取引先コード入りなどの例で紹介。番号は必須か、途中で変えてもよいか、見積書・納品書と番号をそろえる方法まで、個人事業主向けにまとめました。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/
 template: true
 sister: true

@@ -2,7 +2,8 @@
 image: /assets/og/estimate-howto.png
 title: 見積書の書き方｜個人事業主・フリーランス向けの必要項目と見本
 description: 見積書に書く項目（宛名・見積番号・有効期限・品目・税率ごとの消費税・納期・支払条件）を、個人事業主・フリーランス向けに見本つきで解説。トラブルを防ぐ「前提条件」の書き方や、有効期限の目安もまとめました。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/?type=estimate
 partner: billing
 sister: true

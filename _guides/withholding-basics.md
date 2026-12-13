@@ -2,7 +2,8 @@
 image: /assets/og/withholding-basics.png
 title: 源泉徴収税の計算方法｜10.21%の計算と手取りの出し方
 description: フリーランスの報酬にかかる源泉徴収税（10.21%・20.42%）の計算方法を例つきで解説。消費税込みと税抜のどちらにかけるか、手取りからの逆算、確定申告での精算と支払調書の扱いも紹介します。
-updated: 2026-12-13
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/withholding/
 template: true
 faq:

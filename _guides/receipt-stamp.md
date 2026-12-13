@@ -2,7 +2,8 @@
 image: /assets/og/receipt-stamp.png
 title: 領収書の収入印紙はいくらから？｜5万円の判定・貼り方・消印のルール
 description: 領収書に収入印紙が必要になるのは受取金額5万円以上から。消費税を分けて書いたときの税抜判定、金額ごとの印紙税額、貼り方と消印、PDFやカード払いで不要になるケースまで、個人事業主向けにまとめました。
-updated: 2026-12-13
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/stamp-duty/
 partner: billing
 faq:

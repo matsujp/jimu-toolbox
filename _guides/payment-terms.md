@@ -2,7 +2,8 @@
 image: /assets/og/payment-terms.png
 title: 「月末締め翌月末払い」とは？｜締め日・支払サイトの意味と期日の数え方
 description: 「月末締め翌月末払い」「20日締め翌月10日払い」など支払条件の意味と、支払期日の数え方を例つきで解説。支払サイトの日数、土日祝のときの扱い、フリーランス法の60日ルールまで、請求する側が知っておきたいポイントをまとめました。
-updated: 2026-12-13
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/due-date/
 partner: billing
 sister: true
