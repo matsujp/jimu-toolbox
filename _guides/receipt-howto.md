@@ -2,7 +2,8 @@
 image: /assets/og/receipt-howto.png
 title: 領収書の書き方｜但し書き・宛名・金額の書き方と見本
 description: 個人事業主・フリーランス向けに、領収書の正しい書き方を解説。「お品代」を避けた但し書きの例、金額の改ざんを防ぐ書き方、インボイス登録している場合に必要な項目、収入印紙が必要になる金額までまとめました。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/?type=receipt
 partner: billing
 sister: true

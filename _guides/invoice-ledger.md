@@ -2,7 +2,8 @@
 image: /assets/og/invoice-ledger.png
 title: 請求書の管理表をエクセルで作る｜入金漏れを防ぐ請求台帳の項目と計算式
 description: 個人事業主・フリーランス向けに、出した請求書と入金をエクセルやGoogleスプレッドシートで管理する「請求台帳」の作り方を解説。必要な項目、消費税・源泉徴収税・支払期日の計算式、確定申告の前に1年分の売上と源泉徴収税を集計するSUMIFSの式、請求書の控えの保存期間まで。無料のテンプレートもあります。
-updated: 2026-12-13
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/
 partner: billing
 sister: true

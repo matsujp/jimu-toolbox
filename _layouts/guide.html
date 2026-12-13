@@ -4,7 +4,7 @@ layout: default
 <article class="wrap narrow prose page-body">
   <p class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › <a href="{{ '/guides/' | relative_url }}">解説一覧</a></p>
   <h1 class="page-title">{{ page.title }}</h1>
-  {% if page.updated %}<p class="muted">更新日：{{ page.updated | date: '%Y年%-m月%-d日' }}</p>{% endif %}
+  {% assign lm = page.last_modified_at | default: page.updated %}{% if lm %}<p class="muted">更新日：<time datetime="{{ lm | date: '%Y-%m-%d' }}">{{ lm | date: '%Y年%-m月%-d日' }}</time></p>{% endif %}
   {{ content }}
   {% if page.faq %}<section class="faq no-print">
     <h2>よくある質問</h2>
