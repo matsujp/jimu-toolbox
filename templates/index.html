@@ -40,6 +40,7 @@ template_page: true
         <tr><th scope="row">月次集計（売上・経費・差引・入金・未入金）</th><td>−</td><td class="is-full">○</td></tr>
         <tr><th scope="row">勘定科目別の年間経費とグラフ</th><td>−</td><td class="is-full">○</td></tr>
         <tr><th scope="row">取引先別の請求件数・売上・未入金</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">入金予定（支払期日の月ごとの入金予定・未入金、期日超過の合計）</th><td>−</td><td class="is-full">○</td></tr>
         <tr><th scope="row">勘定科目の目安（迷いやすい支出の例）</th><td>−</td><td class="is-full">○</td></tr>
         <tr><th scope="row">価格</th><td>無料</td><td class="is-full"><b>{{ tp.daicho_price }}円</b>（税込）</td></tr>
       </tbody>
@@ -56,11 +57,15 @@ template_page: true
       <figcaption>月次集計と勘定科目別の年間経費（完全版）。表示の金額はサンプルです。</figcaption></figure>
     <figure class="tpl-shot tpl-shot-sm"><img src="{{ '/assets/img/templates/daicho-chart.webp' | relative_url }}" alt="月別の売上と経費の棒グラフ" width="1110" height="400" loading="lazy">
       <figcaption>月別の売上と経費のグラフ（完全版）</figcaption></figure>
+    <h3 class="tpl-sub">入金予定：いつ、いくら入るかが分かる</h3>
+    <p class="muted tpl-lead">請求台帳の支払期日から、月ごとの入金予定・入金済・未入金をまとめます。期日を過ぎた未入金の合計と件数、今月と来月の入金予定は表の上に出るので、催促の漏れや資金繰りの確認に使えます。年末に出した請求の入金も見えるよう、翌年3月まで表示します。</p>
+    <figure class="tpl-shot tpl-shot-md"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-payment.webp' | relative_url }}" alt="入金予定の画面。期日を過ぎた未入金・件数・今月と来月の入金予定と、支払期日の月ごとの入金予定額・入金済・未入金・期日超過・請求件数の表" width="1175" height="1001" loading="lazy"></div>
+      <figcaption>入金予定（完全版）。表示の金額はサンプルです。</figcaption></figure>
 
     <div class="tpl-buy">
       <div>
         <p class="tpl-buy-name">ひとり事業の事務台帳（完全版）</p>
-        <p class="tpl-buy-meta">Excel形式（.xlsx）・Googleスプレッドシート対応・シート7枚＋使い方</p>
+        <p class="tpl-buy-meta">Excel形式（.xlsx）・Googleスプレッドシート対応・シート8枚＋使い方</p>
         <p class="tpl-price"><b>{{ tp.daicho_price }}円</b><span>（税込）</span></p>
       </div>
       <div class="tpl-buy-actions">
