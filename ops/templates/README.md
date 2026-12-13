@@ -7,3 +7,10 @@
 - v1.2（2026-12-13）：「入金予定」シート（支払期日の月ごとの入金予定・入金済・未入金・期日超過、年度の1月〜翌年3月）、確定申告用の「決算書の転記」シート（売上の税込・税抜、源泉徴収税の合計、経費を青色申告決算書の科目順に）、「はじめに」に年度の切り替えを追加。画面の画像 assets/img/templates/daicho-payment.webp・daicho-kessan.webp。
 - 画面の画像：LibreOffice で PDF にして `pdftoppm -r 150` で切り出し → assets/img/templates/*.webp。
 - 販売開始の条件：特定商取引法に基づく表記を公開し、Stripe の Payment Link（購入後に完全版のダウンロード先へ）を作って `daicho_url` と `tokushoho_url` に入れる。
+
+## 個人教室の月謝・生徒台帳（準備中・2026-12-14 立ち上げ予定）
+
+- 作り直し：`python3 ops/templates/build_gessha.py 完全版.xlsx` ／ `python3 ops/templates/build_gessha.py 無料版.xlsx free`（openpyxl）。
+- 完全版：はじめに・設定・コース・生徒名簿（200人）・月謝の入金（生徒×12か月、未納は赤）・振替・欠席・月次集計（グラフ）・生徒別。無料版：生徒名簿と月謝の入金（20人まで）。
+- 完全版の xlsx はリポジトリに置かない。Drive「03_収益源/月謝・生徒台帳」に保管。
+- 検算（2026-12-13、LibreOffice で再計算）：サンプル5人で年間の月謝 288,000、入金 246,000、期限超過の未納 42,000（6件）。
