@@ -6,6 +6,14 @@ date: 2026-12-12
 last_modified_at: 2026-12-13
 tool: /tools/withholding/
 template: true
+sister: true
+sister_box:
+  heading: 取引先への確認メールも、型で速く
+  text: 「源泉徴収は税抜の金額にかけてもらえますか」「振込額が見積と違うようです」といった取引先への確認は、聞き方に迷いやすいメールです。姉妹サイト「時短ラボ」で、ビジネスメールの返信や確認の文面をChatGPTなどで下書きするプロンプトを無料で公開しています。
+  primary_label: メールのプロンプトを見る
+  primary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
+  secondary_label: 無料のプロンプト一覧
+  secondary_url: https://matsujp.github.io/jitan-lab/prompts/
 faq:
   - q: 源泉徴収税は消費税込みの金額にかけますか？
     a: 原則は消費税込みの金額にかけます。ただし請求書で報酬額と消費税額がはっきり分けて書かれている場合は、税抜の報酬額にかけてもよいとされています。詳しくは国税庁の公式情報で確認してください。

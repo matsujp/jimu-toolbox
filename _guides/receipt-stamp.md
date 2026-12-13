@@ -6,6 +6,14 @@ date: 2026-12-12
 last_modified_at: 2026-12-13
 tool: /tools/stamp-duty/
 partner: billing
+sister: true
+sister_box:
+  heading: 領収書を送るときの添え状も、型で速く
+  text: 領収書や請求書をメールで送るときの短い添え状は、毎回少しずつ文面を変えるぶん時間がかかりがちです。姉妹サイト「時短ラボ」で、送付・お礼・確認のメールをChatGPTなどで下書きするプロンプトを無料で公開しています。
+  primary_label: メールのプロンプトを見る
+  primary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
+  secondary_label: 無料のプロンプト一覧
+  secondary_url: https://matsujp.github.io/jitan-lab/prompts/
 faq:
   - q: 収入印紙を貼るのは、領収書を渡す側と受け取る側のどちらですか？
     a: 領収書を作って渡す側（代金を受け取った側）です。印紙税を納めるのは文書を作った人なので、個人事業主が売上の領収書を発行するなら、自分で印紙を用意して貼り、消印をします。
