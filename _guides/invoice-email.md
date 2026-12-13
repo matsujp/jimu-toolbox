@@ -2,7 +2,8 @@
 image: /assets/og/invoice-email.png
 title: 請求書をメールで送るときの文例｜件名・本文・添付PDFの注意点
 description: 請求書をPDFでメール送付するときの件名・本文の文例を、初めての取引先・毎月の定期請求・再送の3パターンと、年末年始のあいさつの一文で紹介。ファイル名の付け方、送る前のチェック、入金が遅れたときの確認メールの例もまとめました。
-updated: 2026-12-13
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/
 sister: true
 partner: billing

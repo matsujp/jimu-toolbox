@@ -2,7 +2,8 @@
 image: /assets/og/invoice-howto.png
 title: フリーランスの請求書の書き方｜インボイス制度で必要な項目と見本
 description: 個人事業主・フリーランスの請求書の書き方を、インボイス制度（適格請求書）の必要項目にそって解説。登録番号、税率ごとの消費税、源泉徴収の書き方まで見本つきで紹介します。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/
 partner: billing
 template: true

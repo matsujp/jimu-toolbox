@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-12
 title: 事務の解説一覧
 permalink: /guides/
 description: 請求書・見積書・領収書の書き方、源泉徴収税の計算、収入印紙、支払条件の読み方、入金の管理まで、個人事業主・フリーランスの事務の基本を見本つきで解説。無料の計算ツールと一緒に使えます。
@@ -26,7 +27,7 @@ guide_groups:
 {%- if others.size > 0 %}
 <h2>そのほかの解説</h2>
 <ul class="guide-list">
-{%- assign others = others | sort: 'updated' | reverse -%}
+{%- assign others = others | sort: 'last_modified_at' | reverse -%}
 {%- for g in others %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}
 </ul>
 {%- endif %}

@@ -2,7 +2,8 @@
 image: /assets/og/withholding-targets.png
 title: 源泉徴収が必要な報酬・いらない報酬｜フリーランスの仕事別に整理
 description: フリーランス・個人事業主の報酬のうち、源泉徴収が必要なもの（原稿料・デザイン料・講演料・翻訳料など）と、いらないもの（プログラム作成など）を仕事別に整理。支払う側が個人のときに不要になる条件や、請求書の書き方もまとめました。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/withholding/
 partner: billing
 sister: true

@@ -2,7 +2,8 @@
 image: /assets/og/delivery-note-howto.png
 title: 納品書の書き方｜請求書との違いと必要な項目・見本
 description: 納品書の書き方を、個人事業主・フリーランス向けに見本つきで解説。請求書との違い、書く項目、金額を書くかどうか、インボイス制度での扱い、送るタイミングまでまとめました。
-updated: 2026-12-12
+date: 2026-12-12
+last_modified_at: 2026-12-13
 tool: /tools/invoice/?type=delivery
 sister: true
 template: true
