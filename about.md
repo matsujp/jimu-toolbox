@@ -1,4 +1,5 @@
 ---
+crumb: 運営方針
 last_modified_at: 2026-12-12
 title: 運営方針
 permalink: /about/

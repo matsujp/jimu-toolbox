@@ -2,6 +2,7 @@
 layout: default
 ---
 <div class="wrap narrow prose page-body">
+  {%- if page.crumb %}<p class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › {{ page.crumb }}</p>{% endif %}
   <h1 class="page-title">{{ page.title }}</h1>
   {{ content }}
 </div>
