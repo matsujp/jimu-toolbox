@@ -3,9 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # 毎日 0:17 JST（15:17 UTC）に再ビルドし、トップの季節の案内（年末年始・確定申告）を日付で切り替える
-    - cron: "17 15 * * *"
 permissions:
   contents: read
   pages: write
