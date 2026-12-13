@@ -5,6 +5,19 @@ title: 請求管理・経費帳のExcelテンプレート（無料版あり）
 description: 個人事業主・フリーランス向けの請求台帳と経費帳のExcelテンプレート。消費税・源泉徴収税・支払期日・入金状況を自動計算。Googleスプレッドシートでも使えます。請求台帳の無料版をダウンロードできます。
 image: /assets/og/templates.png
 template_page: true
+faq:
+  - q: '無料版と完全版は何がちがいますか？'
+    a: '無料版は請求台帳だけ、完全版は請求台帳に加えて経費帳・月ごとの集計・取引先別の売上と未入金・勘定科目別の年間経費などが入っています。くわしくは上の比較表をご覧ください。'
+  - q: 'Googleスプレッドシートでも使えますか？'
+    a: '使えます。ファイルをGoogleドライブにアップロードし、「Googleスプレッドシートで開く」を選んでください。計算式・プルダウン・色分けはそのまま動きます。'
+  - q: 'Macの Numbers で使えますか？'
+    a: 'Numbers でも開けますが、動作の確認は Excel（Windows・Mac）と Googleスプレッドシートで行っています。Numbers では一部の表示が崩れることがあります。'
+  - q: '源泉徴収税はどう計算していますか？'
+    a: '取引先の設定で源泉徴収を「あり」にした請求だけ、税抜金額が100万円以下の部分は10.21%、100万円を超える部分は20.42%で計算します（1円未満切り捨て）。請求書で消費税を分けて書いている場合の計算です。くわしくは<a href="/jimu-toolbox/guides/withholding-basics/">源泉徴収の解説</a>をご覧ください。'
+  - q: '確定申告の帳簿として使えますか？'
+    a: '売上と経費の記録・集計には使えますが、青色申告の65万円控除に必要な複式簿記の帳簿（仕訳帳・総勘定元帳）にはなりません。帳簿の付け方の判断は、税理士などの専門家にご確認ください。'
+  - q: '請求書そのものも作れますか？'
+    a: 'このテンプレートは記録と集計用です。請求書は<a href="/jimu-toolbox/tools/invoice/">請求書作成ツール</a>（無料・登録不要）で作れます。作った請求書の内容を台帳に1行入れる使い方がおすすめです。'
 ---
 {%- assign tp = site.templates -%}
 <section class="tool-hero tpl-hero">
@@ -82,9 +95,6 @@ template_page: true
 
 <section class="wrap narrow prose faq">
   <h2>よくある質問</h2>
-  <details class="faq-item"><summary>Googleスプレッドシートでも使えますか？</summary><p>使えます。ファイルをGoogleドライブにアップロードし、「Googleスプレッドシートで開く」を選んでください。計算式・プルダウン・色分けはそのまま動きます。</p></details>
-  <details class="faq-item"><summary>Macの Numbers で使えますか？</summary><p>Numbers でも開けますが、動作の確認は Excel（Windows・Mac）と Googleスプレッドシートで行っています。Numbers では一部の表示が崩れることがあります。</p></details>
-  <details class="faq-item"><summary>源泉徴収税はどう計算していますか？</summary><p>取引先の設定で源泉徴収を「あり」にした請求だけ、税抜金額が100万円以下の部分は10.21%、100万円を超える部分は20.42%で計算します（1円未満切り捨て）。請求書で消費税を分けて書いている場合の計算です。くわしくは<a href="{{ '/guides/withholding-basics/' | relative_url }}">源泉徴収の解説</a>をご覧ください。</p></details>
-  <details class="faq-item"><summary>確定申告の帳簿として使えますか？</summary><p>売上と経費の記録・集計には使えますが、青色申告の65万円控除に必要な複式簿記の帳簿（仕訳帳・総勘定元帳）にはなりません。帳簿の付け方の判断は、税理士などの専門家にご確認ください。</p></details>
-  <details class="faq-item"><summary>請求書そのものも作れますか？</summary><p>このテンプレートは記録と集計用です。請求書は<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>（無料・登録不要）で作れます。作った請求書の内容を台帳に1行入れる使い方がおすすめです。</p></details>
+  {% for f in page.faq %}<details class="faq-item"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+  {% endfor %}
 </section>
