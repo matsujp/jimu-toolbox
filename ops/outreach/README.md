@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | 1 | Bing Webmaster Tools（Search Console から取り込み） | 無料 | Microsoft または Google アカウントでログイン（本人） | Bing・DuckDuckGo など Bing の検索結果を使う検索に早く載る。IndexNow の通知はすでに自動 | 要確認（Chrome担当で可） |
 | 2 | GitHub リポジトリの About（説明・URL・トピック） | 無料 | GitHub にログインした状態で入力（下の文面をそのまま） | GitHub 上で検索した人の入口。リポジトリからサイトへのリンク | 要確認（Chrome担当で可。自動タスクの権限では変更不可） |
-| 3 | Zenn または Qiita の技術記事 | 無料 | アカウント作成と規約同意（本人） | 検索に強いサイトからの紹介。フリーランスのエンジニアは請求書ツールの対象読者でもある | 下書き4本：zenn-business-days.md、zenn-invoice-tax.md、zenn-withholding.md、zenn-wareki.md |
+| 3 | Zenn または Qiita の技術記事 | 無料 | アカウント作成と規約同意（本人） | 検索に強いサイトからの紹介。フリーランスのエンジニアは請求書ツールの対象読者でもある | 下書き5本：zenn-business-days.md、zenn-invoice-tax.md、zenn-withholding.md、zenn-wareki.md、zenn-due-date.md |
 | 4 | note の無料記事 | 無料 | 開設済み（https://note.com/jitanlab）。投稿は本人ログインで | note 内の検索とおすすめからの流入 | 下書きあり：jitan-lab の ops/note/free-articles.md |
 | 5 | はてなブックマーク | 無料 | はてなアカウント（本人） | IT・仕事効率化の話題が集まりやすい。自分のページは公開時に1回だけ、コメントは内容の要約に | 要確認（下に文面） |
 
@@ -50,7 +50,8 @@
 - 下書き2：[zenn-invoice-tax.md](zenn-invoice-tax.md)（請求書の消費税：税率ごとに1回の端数処理と浮動小数の落とし穴）。1本目から1週間以上あけて出す。
 - 下書き3：[zenn-withholding.md](zenn-withholding.md)（源泉徴収税 10.21%／20.42% の境目と、手取りから報酬額を逆算する二分探索）。2本目から1週間以上あけて、できれば1〜3月に出す。
 - 下書き4：[zenn-wareki.md](zenn-wareki.md)（和暦変換の3つの落とし穴：改元日の境目・「元年」・タイムゾーン）。年明けに出すと「令和何年」の検索時期に合う。
-- 次の候補（未着手）：支払期日の計算（締め日・支払サイト・土日祝の前倒し／後ろ倒し）。
+- 下書き5：[zenn-due-date.md](zenn-due-date.md)（「月末締め翌月末払い」の計算：setMonth のあふれ・締め日の判定・土日祝の前倒し）。営業日の記事（下書き1）の後に出すと、祝日の計算への参照がつながる。
+- 次の候補（未着手）：消費税の早見表を作るときの端数（税込から税抜への逆算で1円ずれる理由）。
 
 ## 5. はてなブックマーク（コメント案）
 
