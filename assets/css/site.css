@@ -1,7 +1,7 @@
-/* 事務の道具箱 — 色: 紺 #1d3a6e / 朱 #e8553d / 文字 #1f2937 */
+/* 時短ラボ — 色: ティール #0f766e / アンバー #f59e0b / 文字 #1f2937（変数名 navy/red は旧ブランドの名残。値は時短ラボの色） */
 :root{
-  --navy:#1d3a6e;--navy-d:#132a52;--navy-l:#eef3fb;--navy-m:#c7d4ea;
-  --red:#e8553d;--red-d:#c8402b;--red-l:#fdeeea;
+  --navy:#0f766e;--navy-d:#115e59;--navy-l:#ecfdf9;--navy-m:#b7e4dc;
+  --red:#f59e0b;--red-d:#b45309;--red-l:#fef3c7;
   --text:#1f2937;--muted:#5b6575;--line:#e3e8ef;--bg:#f6f8fb;--card:#fff;
   --radius:14px;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
 }
@@ -31,8 +31,10 @@ img{max-width:100%;height:auto}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,transform .05s}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:var(--red-d);color:#fff}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-d);color:#fff}
+.hero .btn-primary,.tpl-hero .btn-primary,.tool-hero .btn-primary{background:var(--red);color:var(--text)}
+.hero .btn-primary:hover,.tpl-hero .btn-primary:hover,.tool-hero .btn-primary:hover{background:#fbbf24;color:var(--text)}
 .btn-ghost{background:#fff;color:var(--navy);border-color:var(--navy-m)}
 .btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
 .btn-sm{min-height:44px;padding:0 16px;font-size:14px}
@@ -40,15 +42,15 @@ img{max-width:100%;height:auto}
 .btn-navy:hover{background:var(--navy-d);color:#fff}
 
 /* home hero */
-.hero{background:radial-gradient(circle at 88% 0%,rgba(232,85,61,.22),transparent 38%),linear-gradient(140deg,var(--navy),var(--navy-d));color:#fff;padding:64px 0 72px}
+.hero{background:radial-gradient(circle at 88% 0%,rgba(245,158,11,.22),transparent 38%),linear-gradient(140deg,var(--navy),var(--navy-d));color:#fff;padding:64px 0 72px}
 .hero h1{font-size:clamp(28px,5vw,44px);font-weight:900;margin:0 0 14px;letter-spacing:.02em}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(232,85,61,.75) 62%)}
-.hero p{font-size:clamp(15px,2.2vw,18px);color:#dbe4f3;margin:0 0 26px;max-width:640px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(245,158,11,.75) 62%)}
+.hero p{font-size:clamp(15px,2.2vw,18px);color:#d5f0eb;margin:0 0 26px;max-width:640px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .hero .btn-ghost:hover{border-color:#fff;color:#fff}
-.hero-points{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:28px 0 0;font-size:14px;color:#c7d4ea}
-.hero-points li::before{content:"✓";color:#ff9b88;font-weight:900;margin-right:6px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:28px 0 0;font-size:14px;color:#cdeee9}
+.hero-points li::before{content:"✓";color:#fbbf24;font-weight:900;margin-right:6px}
 
 /* sections */
 .section{padding:48px 0}
@@ -73,10 +75,10 @@ img{max-width:100%;height:auto}
 /* tool pages */
 .tool-hero{background:linear-gradient(140deg,var(--navy),var(--navy-d));color:#fff;padding:28px 0 30px}
 .tool-hero h1{font-size:clamp(24px,4vw,34px);font-weight:900;margin:4px 0 6px}
-.tool-hero .lead{margin:0;color:#dbe4f3;font-size:15px}
+.tool-hero .lead{margin:0;color:#d5f0eb;font-size:15px}
 .crumb{font-size:13px;margin:0;color:inherit;opacity:.85}
 .crumb a{color:inherit}
-.tool-hero .crumb a{color:#c7d4ea}
+.tool-hero .crumb a{color:#cdeee9}
 .badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
 .badges li{font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:3px 12px;border-radius:999px}
 .tool-wrap{padding-top:24px;padding-bottom:12px}
@@ -94,7 +96,7 @@ img{max-width:100%;height:auto}
 @media (max-width:480px){.row3{grid-template-columns:1fr 1fr}}
 input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #cfd6e1;border-radius:10px;background:#fff;color:var(--text)}
 textarea{min-height:76px;resize:vertical;line-height:1.6}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,58,110,.15)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid #cfd6e1;border-radius:10px;cursor:pointer;font-weight:500;font-size:15px;background:#fff}
 .seg input{accent-color:var(--navy);width:18px;height:18px}
@@ -136,16 +138,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .guide-list a{display:block;padding:16px 18px;text-decoration:none;font-weight:700}
 
 /* footer */
-.site-footer{background:#0f1f3d;color:#c7d4ea;padding:40px 0 20px;margin-top:24px}
-.site-footer a{color:#e6ecf7;text-decoration:none}
+.site-footer{background:#0b3b37;color:#cdeee9;padding:40px 0 20px;margin-top:24px}
+.site-footer a{color:#e3f5f2;text-decoration:none}
 .site-footer a:hover{text-decoration:underline;color:#fff}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
 .brand-footer .brand-name{color:#fff}
-.site-footer .muted{color:#9fb2d3;font-size:14px}
+.site-footer .muted{color:#8cc7bf;font-size:14px}
 .footer-h{font-weight:900;color:#fff;margin:0 0 8px}
 .footer-links{list-style:none;padding:0;margin:0;font-size:14px;line-height:2.2}
-.copyright{font-size:12px;color:#7d8fb0;margin-top:28px;padding-top:16px;border-top:1px solid #22345a}
+.copyright{font-size:12px;color:#7fb3ab;margin-top:28px;padding-top:16px;border-top:1px solid #155e57}
 
 /* invoice */
 .inv-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}
@@ -239,10 +241,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .prose .pre-copy{display:flex;justify-content:flex-end;margin:-6px 0 18px}
 
 /* テンプレート販売ページ */
-.tpl-hero{background:radial-gradient(circle at 88% 0%,rgba(232,85,61,.22),transparent 38%),linear-gradient(140deg,var(--navy),var(--navy-d));color:#fff;padding:56px 0 60px}
+.tpl-hero{background:radial-gradient(circle at 88% 0%,rgba(245,158,11,.22),transparent 38%),linear-gradient(140deg,var(--navy),var(--navy-d));color:#fff;padding:56px 0 60px}
 .tpl-hero h1{font-size:clamp(28px,5vw,42px);font-weight:900;margin:0 0 14px;line-height:1.4;word-break:auto-phrase}
-.tpl-hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(232,85,61,.75) 62%)}
-.tpl-hero p{color:#dbe4f3;max-width:640px;margin:0 0 24px}
+.tpl-hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(245,158,11,.75) 62%)}
+.tpl-hero p{color:#d5f0eb;max-width:640px;margin:0 0 24px}
 .tpl-hero .actions{display:flex;flex-wrap:wrap;gap:12px}
 .tpl-hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .tpl-hero .btn-ghost:hover{border-color:#fff;color:#fff}

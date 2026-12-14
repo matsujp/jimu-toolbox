@@ -9,7 +9,7 @@ partner: billing
 sister: true
 sister_box:
   heading: 見積書の送付メールも、型で速く
-  text: 見積書に添える送付メールや、値引き・条件変更の伝え方は、毎回文面に迷いやすいところです。姉妹サイト「時短ラボ」では、ChatGPTなどにそのまま貼って使える仕事のプロンプト（指示文）を無料で公開しています。
+  text: 見積書に添える送付メールや、値引き・条件変更の伝え方は、毎回文面に迷いやすいところです。時短ラボのブログでは、ChatGPTなどにそのまま貼って使える仕事のプロンプト（指示文）を無料で公開しています。
   primary_label: 無料のプロンプト一覧を見る
   primary_url: https://matsujp.github.io/jitan-lab/prompts/
   secondary_label: メール返信を速くするコツ

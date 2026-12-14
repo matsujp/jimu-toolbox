@@ -1,6 +1,6 @@
 # 外部の集客先（無料）と掲載用の文面
 
-時短ラボ（https://matsujp.github.io/jitan-lab/）と事務の道具箱（https://matsujp.github.io/jimu-toolbox/）の両方を対象にする。集客ループが調べて更新する。登録・規約同意・ログインが必要なものは「要確認」として、けいさん（またはChrome担当）に回す。
+時短ラボのブログ（https://matsujp.github.io/jitan-lab/）と時短ラボの無料ツール（https://matsujp.github.io/jimu-toolbox/。旧名「事務の道具箱」は2026-12-15に廃止）の両方を対象にする。集客ループが調べて更新する。登録・規約同意・ログインが必要なものは「要確認」として、けいさん（またはChrome担当）に回す。
 
 最終更新：2026-12-14（集客ループ）
 
@@ -39,7 +39,7 @@ GitHub 上の入口：About（説明・Website・トピック）は本人の操�
 各リポジトリのページ右上「About」の歯車から入力する。
 
 **matsujp/jimu-toolbox**
-- Description：`事務の道具箱：請求書・見積書の作成と、源泉徴収税・消費税・支払期日・営業日の計算ができる無料の事務ツール集（登録不要・ブラウザだけで動作）`
+- Description：`時短ラボの無料ツール：請求書・見積書の作成と、源泉徴収税・消費税・支払期日・営業日の計算ができる無料の事務ツール集（登録不要・ブラウザだけで動作）`
 - Website：`https://matsujp.github.io/jimu-toolbox/`
 - Topics：`invoice` `freelance` `japanese` `calculator` `withholding-tax` `consumption-tax` `business-days` `japanese-holidays` `wareki` `jekyll` `github-pages`
 

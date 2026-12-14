@@ -1,4 +1,4 @@
-# 事務の道具箱
+# 時短ラボ（無料の事務ツール）
 
 請求書・見積書の作成と、源泉徴収税・消費税・日割り・支払期日の計算ができる無料ツール集。
 公開URL: https://matsujp.github.io/jimu-toolbox/
@@ -21,7 +21,7 @@
 
 - [事務の解説一覧](https://matsujp.github.io/jimu-toolbox/guides/)：請求書・見積書・領収書の書き方、源泉徴収、収入印紙、支払条件の読み方など
 - [請求管理のExcelテンプレート](https://matsujp.github.io/jimu-toolbox/templates/)：請求台帳の無料版をダウンロードできます
-- 姉妹サイト [時短ラボ](https://matsujp.github.io/jitan-lab/)：ひとり社長の仕事を速くする、コピーして使えるプロンプトとメール文例
+- [時短ラボのブログ](https://matsujp.github.io/jitan-lab/)：ひとり社長の仕事を速くする、コピーして使えるプロンプトとメール文例
 
 ## 構成
 - Jekyll（GitHub Pages、`.github/workflows/pages.yml` で main への push 時に自動デプロイ）
