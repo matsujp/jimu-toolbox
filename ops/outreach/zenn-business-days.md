@@ -162,7 +162,7 @@ console.table(holidays(2027));
 
 この計算を使ったブラウザだけで動く営業日の計算ページを公開しています。2027年の祝日一覧と月ごとの営業日数も載せています。
 
-- 営業日の計算（事務の道具箱）：https://matsujp.github.io/jimu-toolbox/tools/business-days/
+- 営業日の計算（時短ラボ）：https://matsujp.github.io/jimu-toolbox/tools/business-days/
 
 ---
 

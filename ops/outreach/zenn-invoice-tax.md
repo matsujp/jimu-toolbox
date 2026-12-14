@@ -122,7 +122,7 @@ console.log(r);
 
 この計算を使った、ブラウザだけで動く請求書・見積書の作成ページを公開しています。
 
-- 請求書・見積書作成ツール（事務の道具箱）：https://matsujp.github.io/jimu-toolbox/tools/invoice/
+- 請求書・見積書作成ツール（時短ラボ）：https://matsujp.github.io/jimu-toolbox/tools/invoice/
 
 ---
 

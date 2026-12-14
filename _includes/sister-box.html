@@ -1,8 +1,8 @@
 {%- comment -%}ページの front matter に sister_box: があればそちらを優先（項目は _config.yml の sister_box と同じ）{%- endcomment -%}
 {%- assign sb = page.sister_box | default: site.sister_box -%}
 {%- if sb -%}
-<aside class="sister-box no-print" aria-label="姉妹サイトのご案内">
-  <p class="sister-label">姉妹サイト「{{ site.sister_site_name }}」</p>
+<aside class="sister-box no-print" aria-label="時短ラボのブログのご案内">
+  <p class="sister-label">{{ site.sister_site_name }}から</p>
   <h2 class="sister-h">{{ sb.heading }}</h2>
   <p class="sister-text">{{ sb.text }}</p>
   <p class="sister-actions"><a class="btn btn-navy btn-sm" href="{{ sb.primary_url }}">{{ sb.primary_label }}</a>{% if sb.secondary_url %}<a class="sister-sub" href="{{ sb.secondary_url }}">{{ sb.secondary_label }} →</a>{% endif %}</p>

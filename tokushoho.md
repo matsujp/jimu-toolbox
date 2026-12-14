@@ -1,13 +1,13 @@
 ---
 title: 特定商取引法に基づく表記
 permalink: /tokushoho/
-description: 事務の道具箱が販売するデジタル商品（Excelテンプレート）の特定商取引法に基づく表記です。
+description: 時短ラボが販売するデジタル商品（Excelテンプレート）の特定商取引法に基づく表記です。
 # 販売者情報が確定するまで公開しない。けいさんの回答後、_config.yml の seller を埋めて true にし、
 # templates.tokushoho_url に "/jimu-toolbox/tokushoho/" を入れる（時短ラボ側の seller と同じ内容にそろえる）。
 published: false
 ---
 {%- assign s = site.seller -%}
-「事務の道具箱」で販売するExcelテンプレートについて、特定商取引法に基づき次のとおり表示します。
+「時短ラボ」の無料ツールのサイトで販売するExcelテンプレートについて、特定商取引法に基づき次のとおり表示します。
 
 | 項目 | 内容 |
 |---|---|

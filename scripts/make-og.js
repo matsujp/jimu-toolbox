@@ -23,30 +23,30 @@ function get(url, dest) {
   }).on('error', rej));
 }
 const BASE_CSS = `@font-face{font-family:N;font-weight:100 900;src:url("file://${FONT}")}*{box-sizing:border-box;margin:0}body{font-family:N,sans-serif;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}`;
-const BG = 'radial-gradient(circle at 90% 6%,rgba(232,85,61,.42),transparent 36%),linear-gradient(140deg,#1d3a6e,#132a52)';
+const BG = 'radial-gradient(circle at 90% 6%,rgba(245,158,11,.42),transparent 36%),linear-gradient(140deg,#0f766e,#115e59)';
 function pageHtml(title, tag) {
   const [main, sub] = title.split(/[｜|（(]/, 2).map(s => s && s.replace(/[）)]$/, '').trim());
   const n = main.length, size = n <= 12 ? 84 : n <= 18 ? 74 : n <= 26 ? 62 : 52;
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${BASE_CSS}
   html,body{width:1200px;height:630px;overflow:hidden}body{background:${BG};padding:40px}
   .card{height:100%;background:#fff;border-radius:28px;padding:50px 60px 40px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;overflow:hidden}
-  .card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;border:14px solid #fdeeea}
-  .tag{align-self:flex-start;background:#eef3fb;color:#1d3a6e;font-weight:700;font-size:26px;padding:6px 22px;border-radius:999px}
+  .card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;border:14px solid #fef3c7}
+  .tag{align-self:flex-start;background:#ecfdf9;color:#0f766e;font-weight:700;font-size:26px;padding:6px 22px;border-radius:999px}
   .t{margin-top:auto;font-weight:900;font-size:${size}px;line-height:1.35;color:#1f2937}
   .s{margin-top:14px;font-weight:700;font-size:30px;color:#5b6575}
-  .s::before{content:"";display:inline-block;width:34px;height:6px;border-radius:3px;background:#e8553d;vertical-align:middle;margin-right:14px;transform:translateY(-3px)}
+  .s::before{content:"";display:inline-block;width:34px;height:6px;border-radius:3px;background:#f59e0b;vertical-align:middle;margin-right:14px;transform:translateY(-3px)}
   .f{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}.f svg{width:58px;height:58px}
-  .name{font-weight:900;font-size:34px;color:#1f2937;letter-spacing:.06em}.tl{margin-left:auto;font-weight:700;font-size:22px;color:#1d3a6e}
+  .name{font-weight:900;font-size:34px;color:#1f2937;letter-spacing:.06em}.tl{margin-left:auto;font-weight:700;font-size:22px;color:#0f766e}
   </style></head><body><div class="card">${tag ? `<div class="tag">${esc(tag)}</div>` : ''}<div class="t">${esc(main)}</div>${sub ? `<div class="s">${esc(sub)}</div>` : ''}
-  <div class="f">${LOGO}<span class="name">事務の道具箱</span><span class="tl">無料・登録不要</span></div></div></body></html>`;
+  <div class="f">${LOGO}<span class="name">時短ラボ</span><span class="tl">無料・登録不要</span></div></div></body></html>`;
 }
 const defaultHtml = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${BASE_CSS}
   html,body{width:1200px;height:630px;overflow:hidden}body{background:${BG};color:#fff;padding:80px 90px;display:flex;flex-direction:column}
   .logo{display:flex;align-items:center;gap:22px}.logo svg{width:110px;height:110px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.3))}
   .name{font-weight:900;font-size:64px;letter-spacing:.08em}
-  h1{margin-top:auto;font-weight:900;font-size:76px;line-height:1.3}h1 em{font-style:normal;background:linear-gradient(transparent 64%,rgba(232,85,61,.85) 64%)}
+  h1{margin-top:auto;font-weight:900;font-size:76px;line-height:1.3}h1 em{font-style:normal;background:linear-gradient(transparent 64%,rgba(245,158,11,.85) 64%)}
   .pts{display:flex;gap:16px;margin-top:34px}.pts span{font-weight:700;font-size:26px;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 24px}
-  </style></head><body><div class="logo">${LOGO}<span class="name">事務の道具箱</span></div>
+  </style></head><body><div class="logo">${LOGO}<span class="name">時短ラボ</span></div>
   <h1>請求書と税の計算を、<br><em>ブラウザだけで。</em></h1><div class="pts"><span>無料</span><span>登録不要</span><span>インボイス対応</span><span>入力内容は送信しない</span></div></body></html>`;
 const iconHtml = px => `<!doctype html><html><head><style>*{margin:0}html,body{width:${px}px;height:${px}px;overflow:hidden;background:transparent}svg{width:${px}px;height:${px}px;display:block}</style></head><body>${LOGO}</body></html>`;
 function pages() {

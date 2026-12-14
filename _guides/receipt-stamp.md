@@ -9,7 +9,7 @@ partner: billing
 sister: true
 sister_box:
   heading: 領収書を送るときの添え状も、型で速く
-  text: 領収書や請求書をメールで送るときの短い添え状は、毎回少しずつ文面を変えるぶん時間がかかりがちです。姉妹サイト「時短ラボ」で、送付・お礼・確認のメールをChatGPTなどで下書きするプロンプトを無料で公開しています。
+  text: 領収書や請求書をメールで送るときの短い添え状は、毎回少しずつ文面を変えるぶん時間がかかりがちです。時短ラボのブログで、送付・お礼・確認のメールをChatGPTなどで下書きするプロンプトを無料で公開しています。
   primary_label: メールのプロンプトを見る
   primary_url: https://matsujp.github.io/jitan-lab/2026/12/12/chatgpt-email-reply-prompts/
   secondary_label: 無料のプロンプト一覧
