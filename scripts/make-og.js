@@ -3,7 +3,7 @@
  * OGP画像（1200×630）とアイコンを作る。
  *   node scripts/make-og.js          # 共通画像・アイコン＋画像がないページだけ作る
  *   node scripts/make-og.js --force  # 全ページ作り直し
- * 対象: tools/<slug>/index.html と _guides/<slug>.md。front matter に image: を追記する。
+ * 対象: tools/<slug>/index.html、templates/<dir>/index.html（templates-<dir>.png）と _guides/<slug>.md。front matter に image: を追記する。
  * フォント: Noto Sans JP（OFL）。初回に google/fonts から ~/.cache/jitan-lab-fonts に取得。
  */
 const fs = require('fs'), os = require('os'), path = require('path'), https = require('https');
@@ -38,7 +38,7 @@ function pageHtml(title, tag) {
   .f{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}.f svg{width:58px;height:58px}
   .name{font-weight:900;font-size:34px;color:#1f2937;letter-spacing:.06em}.tl{margin-left:auto;font-weight:700;font-size:22px;color:#0f766e}
   </style></head><body><div class="card">${tag ? `<div class="tag">${esc(tag)}</div>` : ''}<div class="t">${esc(main)}</div>${sub ? `<div class="s">${esc(sub)}</div>` : ''}
-  <div class="f">${LOGO}<span class="name">時短ラボ</span><span class="tl">無料・登録不要</span></div></div></body></html>`;
+  <div class="f">${LOGO}<span class="name">時短ラボ</span><span class="tl">${tag === 'テンプレート' ? '無料版あり' : '無料・登録不要'}</span></div></div></body></html>`;
 }
 const defaultHtml = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${BASE_CSS}
   html,body{width:1200px;height:630px;overflow:hidden}body{background:${BG};color:#fff;padding:80px 90px;display:flex;flex-direction:column}
@@ -52,6 +52,7 @@ const iconHtml = px => `<!doctype html><html><head><style>*{margin:0}html,body{w
 function pages() {
   const out = [];
   for (const d of fs.readdirSync(path.join(ROOT, 'tools'))) out.push({ slug: d, file: path.join(ROOT, 'tools', d, 'index.html'), tag: 'ツール' });
+  for (const d of fs.readdirSync(path.join(ROOT, 'templates'), { withFileTypes: true }).filter(e => e.isDirectory())) out.push({ slug: `templates-${d.name}`, file: path.join(ROOT, 'templates', d.name, 'index.html'), tag: 'テンプレート' });
   for (const f of fs.readdirSync(path.join(ROOT, '_guides')).filter(f => f.endsWith('.md'))) out.push({ slug: f.replace(/\.md$/, ''), file: path.join(ROOT, '_guides', f), tag: '使い方・解説' });
   return out.map(p => { const src = fs.readFileSync(p.file, 'utf8'); const fm = src.match(/^---\n([\s\S]*?)\n---/)[1]; return Object.assign(p, { src, fm, title: (fm.match(/^title:\s*(.+)$/m) || [])[1] }); });
 }

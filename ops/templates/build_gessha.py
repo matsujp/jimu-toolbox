@@ -12,8 +12,10 @@ from openpyxl.utils import get_column_letter as L
 OUT = sys.argv[1]
 FREE = len(sys.argv) > 2 and sys.argv[2] == "free"
 YEAR = 2026
-NAVY, NAVY_D, NAVY_L, NAVY_M = "1D3A6E", "132A52", "EEF3FB", "C7D4EA"
+# 時短ラボのブランド色（ティール・アンバー）。変数名の NAVY は旧ブランドの名残。SHU（赤）は未納の強調だけに使う
+NAVY, NAVY_D, NAVY_L, NAVY_M = "0F766E", "115E59", "ECFDF9", "B7E4DC"
 SHU, SHU_L = "E8553D", "FDEEEA"
+ACC = "F59E0B"
 OK_L = "E6F4EA"
 INK, LINE, BG, GRAY = "1F2937", "E3E8EF", "F6F8FB", "E5E7EB"
 FONT = "游ゴシック"
@@ -66,7 +68,7 @@ ws.merge_cells("B2:C2"); ws["B2"] = NAME
 ws["B2"].font = F(size=22, bold=True, color=NAVY); ws.row_dimensions[2].height = 40
 ws.merge_cells("B3:C3"); ws["B3"] = "生徒名簿・月謝の入金・未納・振替を、1つのファイルで。（Excel／Googleスプレッドシート対応）"
 ws["B3"].font = F(size=11, color="4B5563")
-ws["B4"].fill = fill(SHU); ws["C4"].fill = fill(SHU); ws.row_dimensions[4].height = 4
+ws["B4"].fill = fill(ACC); ws["C4"].fill = fill(ACC); ws.row_dimensions[4].height = 4
 steps = [
     ("1. 設定", "「設定」シートで、年度（西暦）・教室名・月謝の納入期限（毎月何日までに当月分を払ってもらうか）を入れます。"),
     ("2. コース", "「コース」シートに、コース名と月謝を登録します（例：個人レッスン30分 8,000円）。"),
@@ -216,7 +218,7 @@ m.conditional_formatting.add(area, FormulaRule(formula=[f'AND($A{R1}<>"",NOT({ce
 m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},$C{R1}>0,N({first}{R1})>=$C{R1})'], fill=fill(OK_L), font=Font(color="1E7B45")))
 m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},TODAY()>{first}$5,N({first}{R1})<$C{R1})'], fill=fill(SHU_L), font=Font(color="C8402B", bold=True)))
 m.conditional_formatting.add(f"T{R1}:U{R2}", FormulaRule(formula=[f"$T{R1}>0"], font=Font(color="C8402B", bold=True)))
-m.conditional_formatting.add(f"{first}{HR}:{last}{HR}", FormulaRule(formula=[f"AND(YEAR({first}{HR})=YEAR(TODAY()),MONTH({first}{HR})=MONTH(TODAY()))"], fill=fill(SHU)))
+m.conditional_formatting.add(f"{first}{HR}:{last}{HR}", FormulaRule(formula=[f"AND(YEAR({first}{HR})=YEAR(TODAY()),MONTH({first}{HR})=MONTH(TODAY()))"], fill=fill(ACC)))
 dv = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True,
                     showErrorMessage=True, errorTitle="金額を入力", error="受け取った金額を数字で入れてください（例：8000）。")
 m.add_data_validation(dv); dv.add(area)

@@ -1,6 +1,6 @@
 ---
 crumb: 解説一覧
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-15
 title: 事務の解説一覧
 permalink: /guides/
 description: 請求書・見積書・領収書の書き方、源泉徴収税の計算、収入印紙、支払条件の読み方、入金の管理まで、個人事業主・フリーランスの事務の基本を見本つきで解説。無料の計算ツールと一緒に使えます。
@@ -11,6 +11,8 @@ guide_groups:
     slugs: [withholding-basics, withholding-targets, receipt-stamp]
   - name: 支払条件と入金の管理
     slugs: [payment-terms, invoice-ledger]
+  - name: 教室・スクールの月謝
+    slugs: [gessha-excel]
 ---
 {%- assign grouped = "" -%}
 <p>請求書の書き方や税金の計算など、ひとりで事務をする人がつまずきやすいところを、テーマ別にまとめています。各解説から、そのまま使える無料ツールへ進めます。</p>
@@ -36,5 +38,6 @@ guide_groups:
 <ul class="guide-list">
   <li><a href="{{ '/' | relative_url }}">無料の事務ツール一覧（請求書作成・源泉徴収税・消費税・支払期日など）</a></li>
   <li><a href="{{ '/templates/' | relative_url }}">請求管理・経費帳のExcelテンプレート（請求台帳は無料版あり）</a></li>
+  <li><a href="{{ '/templates/gessha/' | relative_url }}">個人教室の月謝・生徒台帳（Excelテンプレート・無料版あり）</a></li>
 </ul>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"事務の解説一覧","itemListElement":[{%- assign all = site.guides | sort: 'title' -%}{% for g in all %}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ g.url | absolute_url | jsonify }},"name":{{ g.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
