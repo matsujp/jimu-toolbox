@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # 毎日 0:17（JST）に再ビルドし、季節の案内を日付どおり切り替える
+    - cron: '17 15 * * *'
 permissions:
   contents: read
   pages: write
@@ -30,6 +33,7 @@ jobs:
   indexnow:
     # 公開・更新したページを検索エンジン（IndexNow対応：Bingなど）に通知する。失敗してもデプロイには影響しない
     needs: deploy
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
