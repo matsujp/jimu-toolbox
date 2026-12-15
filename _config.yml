@@ -37,7 +37,7 @@ search_console_verification: "T326mb3QLlRQlt7lfHZsd7hetWhzQI8HixHbYZOwywE"
 # Bing Webmaster Tools の msvalidate.01 の content の値
 bing_verification: ""
 # GoatCounter（無料・Cookieなし）のサイトコード。例：jimu-toolbox → https://jimu-toolbox.goatcounter.com
-goatcounter_code: ""
+goatcounter_code: "jitanlab"
 
 # 時短ラボのブログ（jitan-lab）への案内（_includes/sister-box.html。front matter に sister: true のページに出る）
 sister_box:
