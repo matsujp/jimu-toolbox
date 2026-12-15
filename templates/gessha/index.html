@@ -1,0 +1,107 @@
+---
+last_modified_at: 2026-12-15
+layout: default
+title: 個人教室の月謝・生徒台帳｜Excelテンプレート（無料版あり）
+description: ピアノ・英会話・学習塾・ヨガなど個人教室の先生向けの月謝管理表。生徒名簿・月謝の入金・未納の色分け・振替と欠席・月次集計をExcelとGoogleスプレッドシートで。生徒20人までの無料版をダウンロードできます。
+image: /assets/og/templates-gessha.png
+template_page: true
+crumb: 月謝・生徒台帳
+faq:
+  - q: '無料版と完全版は何がちがいますか？'
+    a: '無料版は生徒名簿と月謝の入金（生徒20人まで）です。完全版は生徒200人まで入り、振替・欠席の記録、月ごとの在籍人数と入金・未納の集計（グラフつき）、生徒ごとの年間の集計が加わります。くわしくは上の比較表をご覧ください。'
+  - q: 'Googleスプレッドシートでも使えますか？'
+    a: '使えます。ファイルをGoogleドライブにアップロードし、「Googleスプレッドシートで開く」を選んでください。計算式・プルダウン・色分けはそのまま動きます。'
+  - q: '「未納」はどう判定していますか？'
+    a: '「設定」で決めた納入期限（例：毎月10日）を過ぎても、その月に受け取った金額が月謝に届かないときに未納として赤く表示します。入会前・退会後の月は灰色になり、未納には数えません。'
+  - q: '月の途中で入会した生徒の月謝は？'
+    a: '日割りにする場合は、その月だけ「月謝の入金」に実際に受け取った金額を入れ、月謝との差額はメモに残してください。日割りの金額は<a href="/jimu-toolbox/tools/prorate/">日割り計算ツール</a>（無料）で出せます。'
+  - q: '兄弟割や特別料金の生徒がいるときは？'
+    a: '生徒名簿の「月謝の個別設定」に金額を入れると、その生徒だけコースの月謝の代わりにその金額を使います。'
+  - q: '年が変わったらどうしますか？'
+    a: 'ファイルを複製して名前に年を入れ、「設定」の年度を変えて、「月謝の入金」の金額を消します。生徒名簿・コースはそのまま使えます（手順はファイルの「はじめに」に書いてあります）。'
+  - q: '生徒の個人情報はどこかに送られますか？'
+    a: 'いいえ。Excelのファイルなので、入力した内容はお使いのパソコンやGoogleドライブの中だけに保存されます。保護者の連絡先などを入れる場合は、ファイルのパスワードや保存場所の管理をお願いします。'
+---
+{%- assign tp = site.templates -%}
+<section class="tool-hero tpl-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › <a href="{{ '/templates/' | relative_url }}">テンプレート</a> › {{ page.crumb }}</p>
+    <p class="tpl-kicker">個人教室向け・Excel／スプレッドシート</p>
+    <h1>月謝の入金と未納を、<br><em>ひと目で。</em></h1>
+    <p>受け取った月謝をマスに入れるだけ。納入期限を過ぎて足りない月は赤、受け取り済みは緑、在籍していない月は灰色になります。未納の合計と件数は表の上にいつも出ています。ピアノ・英会話・学習塾・書道・ヨガなど、月謝制の個人教室に。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ '/assets/files/gessha-daicho-free.xlsx' | relative_url }}" download>無料版をダウンロード</a>
+      <a class="btn btn-ghost" href="#full">完全版を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-h">月謝の入金：生徒×12か月のマスに入れるだけ</h2>
+    <p class="muted tpl-lead">「設定」で年度と納入期限（例：毎月10日）を決め、生徒名簿にコースと入会日を入れると、生徒ごとの1年分の月謝が並びます。受け取った金額を入れるたびに、年間の月謝・入金合計・期限を過ぎた未納が自動で更新されます。</p>
+    <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/gessha-payment.webp' | relative_url }}" alt="月謝の入金の画面。期限を過ぎた未納の合計と件数、生徒ごとの1月〜12月の入金額。足りない月は赤、受け取り済みは緑、在籍していない月は灰色" width="1495" height="290" loading="lazy"></div>
+      <figcaption>月謝の入金（無料版・完全版の両方に入っています）。表示の名前と金額はサンプルです。</figcaption></figure>
+    <h3 class="tpl-sub">生徒名簿：コースを選ぶと月謝が入る</h3>
+    <p class="muted tpl-lead">コースごとの月謝を登録しておけば、生徒名簿でコースを選ぶだけで月謝が入ります。兄弟割などで金額がちがう生徒は個別に設定できます。退会日を入れると「退会」と表示され、その後の月は請求の対象から外れます。</p>
+    <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/gessha-roster.webp' | relative_url }}" alt="生徒名簿の画面。生徒名・ふりがな・コース・月謝の個別設定・月謝・入会日・退会日・保護者名・連絡先・支払方法・状態・メモの列" width="1553" height="290" loading="lazy"></div>
+      <figcaption>生徒名簿（無料版・完全版の両方に入っています）。</figcaption></figure>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-h">無料版と完全版のちがい</h2>
+    <div class="tpl-scroll">
+    <table class="tpl-compare">
+      <thead><tr><th scope="col"></th><th scope="col">無料版</th><th scope="col" class="is-full">完全版</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">生徒名簿（コース・月謝・入会日・退会日・保護者・支払方法）</th><td>20人まで</td><td class="is-full">200人まで</td></tr>
+        <tr><th scope="row">コースと月謝の登録・月謝の個別設定（兄弟割など）</th><td>○</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">月謝の入金（12か月・未納の色分け・未納の合計と件数）</th><td>○</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">振替・欠席の記録（生徒ごとの振替の残り）</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">月次集計（在籍人数・予定額・入金額・未納・入会・退会）とグラフ</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">生徒別の年間集計（月謝・入金・未納・欠席・振替）</th><td>−</td><td class="is-full">○</td></tr>
+        <tr><th scope="row">価格</th><td>無料</td><td class="is-full"><b>{{ tp.gessha_price }}円</b>（税込）</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="full">
+  <div class="wrap">
+    <h2 class="section-h">完全版：教室の1年が1つのファイルに</h2>
+    <p class="muted tpl-lead">月ごとの在籍人数、月謝の予定額と実際の入金額、期限を過ぎた未納を自動で集計します。入会・退会の人数も月ごとに出るので、教室の1年をふり返るときや、確定申告の前に売上を確かめるときに使えます。</p>
+    <figure class="tpl-shot tpl-shot-md"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/gessha-monthly.webp' | relative_url }}" alt="月次集計の画面。1月〜12月の在籍人数・月謝の予定額・入金額・期限超過の未納・入会・退会・欠席と振替の記録の件数と年間合計" width="1100" height="655" loading="lazy"></div>
+      <figcaption>月次集計（完全版）。この下に月別の予定額と入金額のグラフが付きます。表示の金額はサンプルです。</figcaption></figure>
+    <h3 class="tpl-sub">振替・欠席と生徒別：振替の残しもれを防ぐ</h3>
+    <p class="muted tpl-lead">欠席・振替待ち・振替済み・休講を1行ずつ記録すると、生徒ごとの「振替の残り」が出ます。生徒別のシートには、1年分の月謝・入金・未納と欠席の回数がまとまるので、面談や保護者からの問い合わせのときにすぐ確認できます。</p>
+    <figure class="tpl-shot tpl-shot-md"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/gessha-student.webp' | relative_url }}" alt="生徒別の画面。生徒ごとの状態・年間の月謝・入金合計・未納・欠席・振替待ち・振替済・振替の残り" width="1171" height="350" loading="lazy"></div>
+      <figcaption>生徒別（完全版）。表示の名前と金額はサンプルです。</figcaption></figure>
+
+    <div class="tpl-buy">
+      <div>
+        <p class="tpl-buy-name">個人教室の月謝・生徒台帳（完全版）</p>
+        <p class="tpl-buy-meta">Excel形式（.xlsx）・Googleスプレッドシート対応・シート8枚（使い方を含む）</p>
+        <p class="tpl-price"><b>{{ tp.gessha_price }}円</b><span>（税込）</span></p>
+      </div>
+      <div class="tpl-buy-actions">
+      {%- if tp.gessha_note_url and tp.gessha_note_url != "" -%}
+        <a class="btn btn-primary" href="{{ tp.gessha_note_url }}" rel="noopener">noteで購入する</a>
+        <p class="tpl-buy-note">お支払いと受け取りは note で行います。購入するとすぐ、記事の中で Excel ファイル（zip）をダウンロードできます。</p>
+      {%- else -%}
+        <span class="btn btn-ghost is-disabled" aria-disabled="true">準備中（近日販売）</span>
+        <p class="tpl-buy-note">販売開始までは、無料版をお使いください。</p>
+      {%- endif -%}
+      </div>
+    </div>
+    <p class="muted" style="margin-top:20px">請求書を出す仕事もしている方には、<a href="{{ '/templates/' | relative_url }}">ひとり事業の事務台帳（請求・入金・経費）</a>もあります。</p>
+  </div>
+</section>
+
+<section class="wrap narrow prose faq">
+  <h2>よくある質問</h2>
+  {% for f in page.faq %}<details class="faq-item"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+  {% endfor %}
+</section>
