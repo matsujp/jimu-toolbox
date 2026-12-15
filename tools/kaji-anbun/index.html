@@ -1,0 +1,65 @@
+---
+image: /assets/og/kaji-anbun.png
+layout: tool
+title: 家事按分の計算ツール（家賃・電気代・スマホ代／割合の決め方と計算例）
+short: 家事按分の計算
+h1: 家事按分を計算する
+lead: 自宅兼事務所の家賃や、仕事とプライベートで使うスマホ代などを、仕事で使った割合で分けて、経費にする金額を出します。割合は面積や時間から計算できます。
+description: 個人事業主・フリーランス向けの家事按分の計算ツール。家賃・電気代・通信費・ガソリン代などの1年分の支払額と仕事の割合から、経費にできる金額を計算。面積・時間・日数から割合を出す計算機つき。割合の決め方、勘定科目、確定申告での書き方の例も解説。
+last_modified_at: 2026-12-15
+script: /assets/js/kaji-anbun.js
+sister: true
+template: true
+faq:
+  - q: 家事按分の割合に決まりはありますか？
+    a: 決まった割合はありません。面積・使用時間・使用日数など、実際の使い方にもとづいて説明できる割合にします。根拠をメモしておくと、あとで聞かれたときに説明しやすくなります。判断に迷う場合は、国税庁の情報や税理士などの専門家にご確認ください。
+  - q: 家賃の割合は面積で決めるのですか？
+    a: 自宅の一部を仕事専用の部屋として使っている場合は、仕事用の床面積 ÷ 全体の床面積で出す方法がよく使われます。リビングの一角など専用でない場所は、使用時間の割合を組み合わせることもあります。
+  - q: 電気代はどう分けますか？
+    a: 仕事に使う部屋の面積の割合や、仕事をしている時間の割合（例：1日8時間×月20日 ÷ 1か月の在宅時間）で分ける方法がよく使われます。
+  - q: 計算した金額はどの勘定科目にしますか？
+    a: 家賃は地代家賃、電気・ガス・水道は水道光熱費、スマホやインターネットは通信費、車のガソリン代は旅費交通費（または車両費）にするのが一般的です。
+  - q: 毎月按分するのですか？
+    a: 毎月の支払いを全額いったん記録し、年末に1年分の合計へ割合をかけて経費にする方法と、毎月の支払いごとに按分する方法があります。どちらでも、割合と計算の根拠を残しておくことが大切です。
+---
+<div class="calc-grid">
+  <div class="panel">
+    <p class="muted">1年分（または1か月分）の支払額と、仕事で使った割合（%）を入れます。使わない行は空欄のままで大丈夫です。</p>
+    <div class="row"><div class="field"><label for="k-rent">家賃（円）</label><input type="text" inputmode="numeric" id="k-rent" value="960000"></div><div class="field"><label for="k-rent-r">仕事の割合（%）</label><input type="text" inputmode="decimal" id="k-rent-r" value="25"></div></div>
+    <div class="row"><div class="field"><label for="k-elec">電気代（円）</label><input type="text" inputmode="numeric" id="k-elec" value="120000"></div><div class="field"><label for="k-elec-r">仕事の割合（%）</label><input type="text" inputmode="decimal" id="k-elec-r" value="30"></div></div>
+    <div class="row"><div class="field"><label for="k-phone">スマホ・ネット（円）</label><input type="text" inputmode="numeric" id="k-phone" value="96000"></div><div class="field"><label for="k-phone-r">仕事の割合（%）</label><input type="text" inputmode="decimal" id="k-phone-r" value="50"></div></div>
+    <div class="row"><div class="field"><label for="k-car">車・ガソリン（円）</label><input type="text" inputmode="numeric" id="k-car" value=""></div><div class="field"><label for="k-car-r">仕事の割合（%）</label><input type="text" inputmode="decimal" id="k-car-r" value=""></div></div>
+    <div class="field"><label for="k-round">端数</label><select id="k-round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+    <details class="faq-item">
+      <summary>割合を面積・時間から計算する</summary>
+      <div class="row"><div class="field"><label for="a-part">仕事に使う面積・時間・日数</label><input type="text" inputmode="decimal" id="a-part" value="10"></div><div class="field"><label for="a-all">全体の面積・時間・日数</label><input type="text" inputmode="decimal" id="a-all" value="40"></div></div>
+      <p class="formula" id="a-res"></p>
+    </details>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="result-label">経費にする金額（合計）</div>
+    <div class="result-main" id="r-main">0<small>円</small></div>
+    <table class="kv" id="r-table"></table>
+    <p class="formula" id="r-formula"></p>
+    <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="r-table">結果をコピー</button>
+  </div>
+</div>
+<section class="wrap narrow prose prose-after no-print">
+  <h2>家事按分とは</h2>
+  <p>自宅の家賃や電気代、スマホ代のように、仕事とプライベートの両方に使っている支出を、<b>仕事で使った割合の分だけ経費にする</b>ことを家事按分（かじあんぶん）といいます。計算式は「支払額 × 仕事の割合」です。</p>
+  <h2>割合の決め方の例</h2>
+  <table>
+    <tr><th>支出</th><th>割合の決め方の例</th><th>勘定科目の例</th></tr>
+    <tr><td>家賃</td><td>仕事用の床面積 ÷ 全体の床面積</td><td>地代家賃</td></tr>
+    <tr><td>電気代</td><td>仕事部屋の面積の割合、または仕事の時間 ÷ 在宅時間</td><td>水道光熱費</td></tr>
+    <tr><td>スマホ・ネット</td><td>仕事で使う時間や通話の割合</td><td>通信費</td></tr>
+    <tr><td>車・ガソリン</td><td>仕事で走った距離 ÷ 全体の走行距離、または使用日数の割合</td><td>旅費交通費・車両費</td></tr>
+  </table>
+  <p>決まった割合はなく、実際の使い方にもとづいて説明できることが大切です。割合と根拠（「8畳の仕事部屋 ÷ 全体32畳」「平日9〜18時」など）を経費帳のメモ欄に残しておきましょう。<small>※判断に迷う場合は、国税庁の情報や税理士などの専門家にご確認ください。</small></p>
+  <h2>計算例</h2>
+  <p><b>家賃：</b>月8万円（年96万円）の部屋のうち、40㎡中10㎡を仕事部屋に使う場合、割合は 10 ÷ 40 ＝ 25%。96万円 × 25% ＝ 24万円を地代家賃にします。</p>
+  <p><b>電気代：</b>年12万円のうち、仕事の時間の割合が30%なら 12万円 × 30% ＝ 36,000円を水道光熱費にします。</p>
+  <p><b>スマホ：</b>月8,000円（年96,000円）で、仕事とプライベートが半々なら 96,000円 × 50% ＝ 48,000円を通信費にします。</p>
+  <h2>経費帳への記録と確定申告</h2>
+  <p>按分した金額は、科目ごとに経費帳へ記録します。経費帳の作り方と、決算書の順の勘定科目の一覧は<a href="{{ '/guides/keihi-excel/' | relative_url }}">経費帳をエクセルで作る</a>で解説しています。年末から1月にやっておく準備は<a href="{{ '/guides/kakutei-junbi/' | relative_url }}">確定申告の準備は年末から</a>にまとめました。</p>
+</section>

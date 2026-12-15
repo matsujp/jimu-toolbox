@@ -43,3 +43,8 @@
   desc: 目標の手取りと経費から、時給・日単価・月単価を逆算。
   icon: "💴"
   svg: '<path d="M7 4l5 7 5-7"/><path d="M12 11v9"/><path d="M8 13h8M8 17h8"/>'
+- url: /tools/kaji-anbun/
+  name: 家事按分の計算
+  desc: 自宅の家賃・電気代・スマホ代を、仕事の割合で経費に分ける。
+  icon: "🏠"
+  svg: '<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M12 20v-6M12 14h6"/>'
