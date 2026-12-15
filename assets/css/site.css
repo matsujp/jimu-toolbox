@@ -64,6 +64,8 @@ img{max-width:100%;height:auto}
 .tool-desc{font-size:14px;color:var(--muted);line-height:1.6}
 .tool-card.featured{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px;background:linear-gradient(120deg,#fff 60%,var(--red-l))}
 .tool-card.featured .tool-icon{width:64px;height:64px;font-size:30px;margin:0;flex:none}
+.tool-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool-card.featured .tool-icon svg{width:34px;height:34px}
 .tool-card.featured .tool-name{font-size:20px}
 .tool-grid-sm .tool-card{padding:16px}
 @media (max-width:560px){.tool-card.featured{flex-direction:column;align-items:flex-start}}
