@@ -22,7 +22,7 @@ last_modified_at: 2026-12-13
     <div class="tool-grid">
     {% for t in site.data.tools %}
       <a class="tool-card{% if forloop.first %} featured{% endif %}" href="{{ t.url | relative_url }}">
-        <span class="tool-icon" aria-hidden="true">{{ t.icon }}</span>
+        <span class="tool-icon" aria-hidden="true">{% if t.svg %}<svg viewBox="0 0 24 24">{{ t.svg }}</svg>{% else %}{{ t.icon }}{% endif %}</span>
         <span><span class="tool-name">{{ t.name }}</span><br><span class="tool-desc">{{ t.desc }}</span></span>
       </a>
     {% endfor %}

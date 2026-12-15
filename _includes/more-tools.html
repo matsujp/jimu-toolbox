@@ -3,7 +3,7 @@
   <div class="tool-grid tool-grid-sm">
   {% for t in site.data.tools %}{% assign u = t.url | append: '' %}{% unless include.current == u %}
     <a class="tool-card" href="{{ t.url | relative_url }}">
-      <span class="tool-icon" aria-hidden="true">{{ t.icon }}</span>
+      <span class="tool-icon" aria-hidden="true">{% if t.svg %}<svg viewBox="0 0 24 24">{{ t.svg }}</svg>{% else %}{{ t.icon }}{% endif %}</span>
       <span class="tool-name">{{ t.name }}</span>
       <span class="tool-desc">{{ t.desc }}</span>
     </a>
