@@ -30,6 +30,13 @@
     const base = baseIncl && taxSep ? r.incl : r.fee;
     $('#r-formula').textContent = base <= 1000000 ? `源泉徴収税 ＝ ${yen(base)} × 10.21% ＝ ${yen(r.w)}円（1円未満切り捨て）` : `源泉徴収税 ＝ （${yen(base)} − 1,000,000）× 20.42% ＋ 102,100 ＝ ${yen(r.w)}円`;
   }
+  // URLの ?dir=rev&amount=100000&tax=none で条件を指定して開ける（SNS・解説記事からの案内用）
+  const q = new URLSearchParams(location.search);
+  const pick = (n, v) => { const el = $(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
+  if (q.get('dir')) pick('dir', q.get('dir'));
+  if (q.get('tax')) pick('tax', q.get('tax'));
+  if (q.get('base')) pick('base', q.get('base'));
+  if (q.get('amount') && num(q.get('amount')) > 0) $('#w-amount').value = num(q.get('amount')).toLocaleString('ja-JP');
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
