@@ -6,7 +6,7 @@ short: 家事按分の計算
 h1: 家事按分を計算する
 lead: 自宅兼事務所の家賃や、仕事とプライベートで使うスマホ代などを、仕事で使った割合で分けて、経費にする金額を出します。割合は面積や時間から計算できます。
 description: 個人事業主・フリーランス向けの家事按分の計算ツール。家賃・電気代・通信費・ガソリン代などの1年分の支払額と仕事の割合から、経費にできる金額を計算。面積・時間・日数から割合を出す計算機つき。割合の決め方、勘定科目、確定申告での書き方の例も解説。
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-20
 script: /assets/js/kaji-anbun.js
 sister: true
 template: true
@@ -19,6 +19,8 @@ faq:
     a: 仕事に使う部屋の面積の割合や、仕事をしている時間の割合（例：1日8時間×月20日 ÷ 1か月の在宅時間）で分ける方法がよく使われます。
   - q: 計算した金額はどの勘定科目にしますか？
     a: 家賃は地代家賃、電気・ガス・水道は水道光熱費、スマホやインターネットは通信費、車のガソリン代は旅費交通費（または車両費）にするのが一般的です。
+  - q: 面積や時間から出した割合を、そのまま使えますか？
+    a: ツールの「割合を面積・時間から計算する」に数字を入れ、入れる行（家賃・電気代など）を選んで「この割合を入れる」を押すと、その行の割合に小数第1位までの値が入ります。8畳 ÷ 32畳のように、何で割ったかを経費帳のメモ欄に残しておきましょう。
   - q: 毎月按分するのですか？
     a: 毎月の支払いを全額いったん記録し、年末に1年分の合計へ割合をかけて経費にする方法と、毎月の支払いごとに按分する方法があります。どちらでも、割合と計算の根拠を残しておくことが大切です。
 ---
@@ -34,6 +36,8 @@ faq:
       <summary>割合を面積・時間から計算する</summary>
       <div class="row"><div class="field"><label for="a-part">仕事に使う面積・時間・日数</label><input type="text" inputmode="decimal" id="a-part" value="10"></div><div class="field"><label for="a-all">全体の面積・時間・日数</label><input type="text" inputmode="decimal" id="a-all" value="40"></div></div>
       <p class="formula" id="a-res"></p>
+      <div class="field"><label for="a-to">この割合を入れる行</label><select id="a-to"><option value="rent">家賃</option><option value="elec">電気代</option><option value="phone">スマホ・ネット</option><option value="car">車・ガソリン</option></select></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="a-apply">この割合を入れる</button>
     </details>
   </div>
   <div class="result" aria-live="polite">

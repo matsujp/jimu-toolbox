@@ -24,6 +24,15 @@
     const p = num($('#a-part').value), a = num($('#a-all').value);
     $('#a-res').textContent = p >= 0 && a > 0 ? `割合 ＝ ${p} ÷ ${a} ＝ ${Math.round(p / a * 1000) / 10}%` : '数値を入れてください';
   }
+  $('#a-apply').addEventListener('click', () => {
+    const p = num($('#a-part').value), a = num($('#a-all').value);
+    if (!(p >= 0 && a > 0)) return;
+    const r = Math.min(Math.round(p / a * 1000) / 10, 100);
+    const to = $('#k-' + $('#a-to').value + '-r');
+    to.value = String(r);
+    render();
+    to.focus();
+  });
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
