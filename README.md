@@ -18,6 +18,7 @@
 | [営業日の計算](https://matsujp.github.io/jimu-toolbox/tools/business-days/) | 「5営業日後」の日付や期間の営業日数。土日祝・年末年始を除外。 |
 | [和暦・西暦の変換](https://matsujp.github.io/jimu-toolbox/tools/wareki/) | 令和・平成・昭和と西暦を変換。年齢・干支の早見表つき。 |
 | [単価の計算](https://matsujp.github.io/jimu-toolbox/tools/rate/) | 目標の手取りと経費から、時給・日単価・月単価を逆算。 |
+| [家事按分の計算](https://matsujp.github.io/jimu-toolbox/tools/kaji-anbun/) | 家賃・電気代・スマホ代などの経費にできる額を、面積・時間の割合から計算。 |
 
 - [事務の解説一覧](https://matsujp.github.io/jimu-toolbox/guides/)：請求書・見積書・領収書の書き方、源泉徴収、収入印紙、支払条件の読み方など
 - [請求管理のExcelテンプレート](https://matsujp.github.io/jimu-toolbox/templates/)：請求台帳の無料版をダウンロードできます
