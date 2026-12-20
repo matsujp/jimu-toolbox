@@ -43,6 +43,15 @@
       $('#r-formula').textContent = '開始日と終了日を含めて数えています。' + (hols.length ? '土日以外の休み：' + hols.slice(0, 12).map(([x, r]) => `${x.getMonth() + 1}/${x.getDate()}（${r}）`).join('、') + (hols.length > 12 ? ' ほか' : '') + '。' : '');
     }
   }
+  // URL で条件を渡せる（例：?start=2026-12-25&n=5 、?mode=count&start=2027-01-01&end=2027-01-31 、?ny=0 で年末年始を休みにしない）
+  const q = new URLSearchParams(location.search);
+  const qd = k => { const v = q.get(k) || ''; return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(parseDate(v)) ? v : ''; };
+  if (q.get('mode') === 'count' || q.get('mode') === 'add') { const el = $(`input[name="mode"][value="${q.get('mode')}"]`); if (el) el.checked = true; }
+  if (qd('start')) $('#b-start').value = qd('start');
+  if (qd('end')) $('#b-end').value = qd('end');
+  if (q.get('n') && /^\d{1,4}$/.test(q.get('n'))) $('#b-n').value = q.get('n');
+  if (q.get('dir') === 'before') $('#b-dir').value = '-1';
+  if (q.get('ny') === '0') $('#b-ny').checked = false;
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
