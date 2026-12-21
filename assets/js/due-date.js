@@ -32,6 +32,15 @@
     $('#r-table').innerHTML = `<tr><th>取引日</th><td>${fmtDate(d)}</td></tr><tr><th>締め日</th><td>${fmtDate(closeDate)}</td></tr><tr><th>本来の支払日</th><td>${fmtDate(base)}</td></tr><tr><th>支払期日</th><td>${fmtDate(payDate)}</td></tr><tr><th>取引日から</th><td>${days}日${days > 60 ? '（60日を超えています）' : '（60日以内）'}</td></tr>`;
     $('#r-formula').textContent = note ? note + 'しました。' : '';
   }
+  // URL で条件を渡せる（例：?date=2026-12-22&close=20&month=1&pay=10&hol=next 。close・pay の月末／末日は end、hol は prev・next・none）
+  const q = new URLSearchParams(location.search);
+  const qDate = q.get('date') || '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(qDate) && parseDate(qDate) && isoDate(parseDate(qDate)) === qDate) $('#d-date').value = qDate;
+  const setSelect = (id, v) => { if (v === 'end') v = '31'; if ([...$(id).options].some(o => o.value === v)) $(id).value = v; };
+  setSelect('#d-close', q.get('close'));
+  setSelect('#d-month', q.get('month'));
+  setSelect('#d-pay', q.get('pay'));
+  if (['prev', 'next', 'none'].includes(q.get('hol'))) $(`input[name="hol"][value="${q.get('hol')}"]`).checked = true;
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
