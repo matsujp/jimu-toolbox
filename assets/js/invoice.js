@@ -129,7 +129,7 @@
       ${L.showBank && v.bank ? `<div class="bank"><b>お振込先</b><br>${esc(v.bank)}</div>` : ''}
       ${v.notes ? `<div class="notes"><b>備考</b><br>${esc(v.notes)}</div>` : ''}`;
     fit();
-    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+    if (keep) try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
   }
   let t; function update() { clearTimeout(t); t = setTimeout(render, 60); }
 
@@ -148,6 +148,20 @@
     items: [{ name: 'トップページ更新', qty: 1, unit: '式', price: 50000, rate: 10 }, { name: 'バナー制作', qty: 3, unit: '点', price: 8000, rate: 10 }, { name: '打ち合わせ用お菓子（立替）', qty: 1, unit: '箱', price: 1080, rate: 8 }]
   };
 
+  // ?type=receipt&sample=gessha で開く見本（解説「月謝の領収書の書き方」からのリンク用）
+  const GESSHA = {
+    docType: 'receipt', no: '', date: today(), due: '', to: '山田 花子', honor: '様', priceMode: 'incl', round: 'floor', wh: false, notes: '',
+    from: '〇〇ピアノ教室　鈴木 春子', reg: '', addr: '東京都〇〇区〇〇 0-0-0', tel: '', mail: ''
+  };
+  const LINK_SAMPLES = {
+    'gessha': Object.assign({}, GESSHA, { subject: '山田 太郎さん 12月分 ピアノレッスン月謝として', items: [{ name: '12月分 月謝', qty: 1, unit: 'か月', price: 8000, rate: 10 }] }),
+    'gessha-year': Object.assign({}, GESSHA, { subject: '山田 太郎さん 2026年1月〜12月分 ピアノレッスン月謝として', notes: '2026年1月〜12月に、上記の金額を受領しました。', items: [{ name: '月謝（2026年1月〜12月分）', qty: 12, unit: 'か月', price: 8000, rate: 10 }] })
+  };
+  let keep = true; // 見本を開いただけのときは、保存済みの入力を上書きしない（書き換えたら保存する）
+  const startKeep = () => { keep = true; };
+  form.addEventListener('input', startKeep);
+  form.addEventListener('change', startKeep);
+  $$('#btn-add, #btn-sample, #btn-clear').forEach(b => b.addEventListener('click', startKeep));
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   $('#btn-add').addEventListener('click', () => { addItem(); update(); });
@@ -171,7 +185,10 @@
   if (saved) write(saved);
   else { write({ docType: 'invoice', date: today(), due: endOfNextMonth(), honor: '御中', priceMode: 'excl', round: 'floor', items: [] }); }
   // ?type=estimate などで書類の種類を選んだ状態で開く（解説記事からのリンク用）
-  const qt = new URLSearchParams(location.search).get('type');
+  const qs = new URLSearchParams(location.search);
+  const ls = qs.get('sample');
+  if (ls && Object.prototype.hasOwnProperty.call(LINK_SAMPLES, ls)) { keep = false; write(LINK_SAMPLES[ls]); }
+  const qt = qs.get('type');
   if (qt && LABELS[qt]) { const r = $(`input[name="docType"][value="${qt}"]`, form); if (r) r.checked = true; }
   render();
 })();

@@ -3,7 +3,7 @@ image: /assets/og/receipt-stamp.png
 title: 領収書の収入印紙はいくらから？｜5万円の判定・貼り方・消印のルール
 description: 領収書に収入印紙が必要になるのは受取金額5万円以上から。消費税を分けて書いたときの税抜判定、金額ごとの印紙税額、貼り方と消印、PDFやカード払いで不要になるケースまで、個人事業主向けにまとめました。
 date: 2026-12-12
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-23
 tool: /tools/stamp-duty/
 partner: billing
 sister: true
@@ -65,6 +65,8 @@ faq:
 - **営業に関しない受取書**：事業ではない個人の売買（自宅の家具を知人に売った等）の受取書は非課税です。
 
 個人事業主の売上の受取書は、多くの場合「営業に関する」ものとして扱われ、5万円以上なら印紙が必要です。ただし医師・弁護士・税理士などの業務上の受取書は「営業に関しない」とされるなど、例外があります（国税庁 [タックスアンサー No.7125](https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7125.htm)）。
+
+国税庁の質疑応答事例では、個人が受け取る**講演料・原稿料・各種の教授の謝礼**の受取書も、営業に関しないものとして非課税とされています（[茶道教授等の謝礼金受取書](https://www.nta.go.jp/law/shitsugi/inshi/19/29.htm)）。月謝の領収書については[月謝の領収書の書き方]({{ '/guides/gessha-receipt/#inshi' | relative_url }})で解説しています。
 
 ## 貼り方と消印
 
