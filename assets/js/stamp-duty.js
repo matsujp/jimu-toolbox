@@ -17,7 +17,7 @@
     let stamp = 0, reason = '';
     if (send === 'digital') reason = 'PDFやメールで送る領収書は紙の文書ではないため、印紙税はかかりません。';
     else if (pay === 'card') reason = 'クレジットカード払いの受取書は金銭の受取書に当たらないため不要です。「クレジットカード利用」と書いておきます。';
-    else if (nonbiz) reason = '営業に関しない受取書（事業でない個人の取引など）は、金額にかかわらず非課税です。';
+    else if (nonbiz) reason = '営業に関しない受取書（事業でない個人の取引、個人が受け取る講演料・原稿料・謝礼など）は、金額にかかわらず非課税です。';
     else if (base < 50000) reason = `判定に使う金額が${yen(base)}円で、5万円未満のため非課税です。`;
     else if (kind === 'other') { stamp = 200; reason = '売上代金以外の受取書は、5万円以上なら一律200円です。'; }
     else { const b = band(base); stamp = b.t; reason = `判定に使う金額が${yen(base)}円で、「${man(b.lo)}${b.lo === 50000 ? '以上' : '超'}${b.hi === Infinity ? '' : ` ${man(b.hi)}以下`}」の区分のため${yen(stamp)}円です。`; }

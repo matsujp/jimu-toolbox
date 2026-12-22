@@ -28,6 +28,13 @@
     $('#r-table').innerHTML = `<tr><th>期間</th><td>${fmtDate(s)}〜${fmtDate(e)}</td></tr><tr><th>日数</th><td>${days}日</td></tr>${rows}<tr><th>日割り額</th><td>${yen(res)}円</td></tr>`;
     $('#r-formula').textContent = f.join('、') + '（端数は合計で1回処理）';
   }
+  // URL で条件を渡せる（例：?amount=100000&start=2026-12-01&end=2026-12-25&basis=month 。basis は month＝その月の日数・year＝365日）
+  const q = new URLSearchParams(location.search);
+  if (/^\d{1,12}$/.test(q.get('amount') || '')) $('#p-amount').value = q.get('amount');
+  const qDate = k => { const v = q.get(k) || ''; const d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? parseDate(v) : null; return d && isoDate(d) === v ? v : ''; };
+  const qs = qDate('start'), qe = qDate('end');
+  if (qs && qe && qs <= qe) { $('#p-start').value = qs; $('#p-end').value = qe; }
+  if (['month', 'year'].includes(q.get('basis'))) $(`input[name="basis"][value="${q.get('basis')}"]`).checked = true;
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
