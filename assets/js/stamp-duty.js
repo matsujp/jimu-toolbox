@@ -34,6 +34,14 @@
     }
     $('#r-formula').textContent = reason + tip;
   }
+  // URL で条件を渡せる（例：?amount=54000&tax=sep 。tax は sep＝分けて書く・incl＝書かない、rate は 10・8、pay は cash・card、send は paper・digital）
+  const q = new URLSearchParams(location.search);
+  if (/^\d{1,12}$/.test(q.get('amount') || '')) $('#s-amount').value = q.get('amount');
+  const setRadio = (name, v) => { const el = [...document.querySelectorAll(`input[name="${name}"]`)].find(r => r.value === v); if (el) el.checked = true; };
+  setRadio('taxsep', { sep: 'yes', incl: 'no' }[q.get('tax')]);
+  setRadio('rate', q.get('rate'));
+  if (['cash', 'card'].includes(q.get('pay'))) $('#s-pay').value = q.get('pay');
+  if (['paper', 'digital'].includes(q.get('send'))) $('#s-send').value = q.get('send');
   document.addEventListener('input', render);
   document.addEventListener('change', render);
   render();
