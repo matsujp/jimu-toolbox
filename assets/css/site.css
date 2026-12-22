@@ -225,6 +225,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 @media (max-width:480px){.partner-item{grid-template-columns:1fr}.partner-go{grid-column:1;grid-row:auto}}
 .table-scroll{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
 .table-scroll table{margin:0}
+.table-nowrap td{white-space:nowrap}
 .table-scroll th{position:sticky;top:0}
 
 /* 姉妹サイトの案内（_includes/sister-box.html） */
