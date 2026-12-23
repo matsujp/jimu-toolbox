@@ -3,7 +3,7 @@ image: /assets/og/gessha-excel.png
 title: 月謝の管理表をエクセルで作る｜個人教室の入金・未納・振替を1枚で
 description: ピアノ・英会話・学習塾・ヨガなど個人教室の先生向けに、月謝の入金と未納をエクセルやGoogleスプレッドシートで管理する表の作り方を解説。生徒名簿とコースの分け方、未納を赤くする条件付き書式、在籍している月だけを数える式、月の途中で入会したときの日割り、振替の記録まで。無料のテンプレートもあります。
 date: 2026-12-15
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-23
 tool: /tools/prorate/
 faq:
   - q: 月謝袋と管理表は両方必要ですか？
@@ -36,6 +36,10 @@ faq:
 | 月謝の入金 | 生徒×1月〜12月のマスに、受け取った金額 | 月謝を受け取るたび |
 
 **月謝の金額は生徒名簿に直接書かず、コースから引いてくる**のがコツです。料金改定のときにコースの1か所を直すだけで済みます。
+
+この3枚と、このあと紹介する式を入れたファイルを、無料で配布しています（生徒20人まで・登録不要）。中身を見ながら読み進めると、式の場所がわかりやすくなります。
+
+<p class="cta-line"><a class="btn btn-primary" href="{{ '/templates/gessha/' | relative_url }}" data-goatcounter-click="to-templates-gessha-excel-top">できあがりの表を見る（無料版あり）</a></p>
 
 ## 生徒名簿：コースから月謝を自動で入れる
 
@@ -111,6 +115,8 @@ C列には「データの入力規則」（Googleスプレッドシートでは�
 
 ここで紹介したシートと式（コース・生徒名簿・月謝の入金・未納の色分け）を入れたテンプレートを、Excel形式で無料で配布しています（生徒20人まで）。Googleスプレッドシートでもそのまま使えます。生徒200人まで入り、振替・欠席の記録、月ごとの在籍人数と入金・未納の集計（グラフつき）、生徒別の年間集計まで入った完全版もあります。
 
-- [個人教室の月謝・生徒台帳（無料版をダウンロード）](../../templates/gessha/)
+{% if site.templates.gessha_note_url and site.templates.gessha_note_url != "" %}<p class="tpl-box-actions"><a class="btn btn-primary" href="{{ '/templates/gessha/' | relative_url }}" data-goatcounter-click="to-templates-gessha-excel">無料版を見る</a> <a class="btn btn-navy btn-sm" href="{{ site.templates.gessha_note_url }}" rel="noopener" data-goatcounter-click="buy-note-gessha-excel">noteで完全版を見る（{{ site.templates.gessha_price }}円）</a></p>{% else %}
+[個人教室の月謝・生徒台帳（無料版をダウンロード）]({{ '/templates/gessha/' | relative_url }})
+{% endif %}
 
 月謝を現金で受け取って領収書を求められたときは、[月謝の領収書の書き方](../gessha-receipt/)もどうぞ。
