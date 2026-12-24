@@ -96,6 +96,9 @@ faq:
       {%- elsif tp.daicho_note_url and tp.daicho_note_url != "" -%}
         <a class="btn btn-primary" href="{{ tp.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho">noteで購入する（{{ tp.daicho_price }}円）</a>
         <p class="tpl-buy-note">お支払いと受け取りは note で行います。購入するとすぐ、記事の中で Excel ファイル（zip）をダウンロードできます。</p>
+        {%- if tp.set_note_url and tp.set_note_url != "" -%}
+        <p class="tpl-buy-note">メールや見積の文面づくりに使う「プロンプト50」（単品980円）とのセットは{{ tp.set_price }}円です。<a href="{{ tp.set_note_url }}" rel="noopener" data-goatcounter-click="buy-note-set-templates">noteでセットを見る</a></p>
+        {%- endif -%}
       {%- else -%}
         <span class="btn btn-ghost is-disabled" aria-disabled="true">準備中（近日販売）</span>
         <p class="tpl-buy-note">販売開始までは、無料版をお使いください。</p>
