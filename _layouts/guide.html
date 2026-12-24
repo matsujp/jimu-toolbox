@@ -11,7 +11,7 @@ layout: default
     {% for f in page.faq %}<details class="faq-item"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
     {% endfor %}
   </section>{% endif %}
-  {% if page.tool %}<p class="cta-line"><a class="btn btn-primary" href="{{ page.tool | relative_url }}">ツールを開く</a></p>{% endif %}
+  {% if page.tool %}<p class="cta-line"><a class="btn btn-primary" href="{{ page.tool | relative_url }}">{{ page.tool_label | default: 'ツールを開く' }}</a></p>{% endif %}
   {% if page.sister %}{% include sister-box.html %}{% endif %}
   {% if page.partner %}{% include partner-box.html group=page.partner %}{% endif %}
   {% if page.template %}{% include template-box.html %}{% endif %}

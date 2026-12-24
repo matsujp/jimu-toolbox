@@ -55,6 +55,9 @@ templates:
   daicho_url: ""
   # note の記事URL（時短ラボ ops/note/）。自サイトの決済（daicho_url）が始まるまでの間、購入ボタンの行き先になる。決済・受け取り・特商法の開示請求の窓口は note
   daicho_note_url: "https://note.com/jitanlab/n/n05c2240107b8"
+  # 有料マガジン「ひとり事業の時短セット（プロンプト50＋事務台帳）」。単品合計は 980＋1,480＝2,460円。単品の価格を変えたら見直す
+  set_note_url: "https://note.com/jitanlab/m/mcec0d7123382"
+  set_price: "1,980"
   tokushoho_url: ""
   # 購入完了ページ（templates/thanks.html）のダウンロード先。販売開始時に入れ、thanks.html を published: true にする。
   daicho_download_url: ""
