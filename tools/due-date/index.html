@@ -1,11 +1,11 @@
 ---
 image: /assets/og/due-date.png
 layout: tool
-title: 支払期日の計算ツール（締め日・支払サイト・土日祝対応）
+title: 支払期日の計算ツール｜月末締め翌月末払い・20日締め翌月10日払いの入金日
 short: 支払期日の計算
 h1: 支払期日を計算する
 lead: 「月末締め翌月末払い」「20日締め翌月10日払い」などの条件から、支払期日を出します。土日・祝日のときの前倒し・後ろ倒しにも対応しています。
-description: 締め日と支払日から支払期日を計算するツール。月末締め翌月末払い・20日締め翌月10日払いなどに対応し、土日祝日の前倒し・後ろ倒しも自動。納品日から60日以内かどうか（取適法・フリーランス法の目安）も表示します。
+description: 締め日と支払日を選ぶだけで入金日が分かる無料ツール。12月分を月末締め翌月末払いにすると2027年1月31日（日）で、前倒しなら1月29日（金）、後ろ倒しなら2月1日（月）。土日祝日の調整は自動。納品日から60日以内かどうか（取適法・フリーランス法の目安）も表示します。
 script: /assets/js/due-date.js
 faq:
   - q: 「月末締め翌月末払い」とは何ですか？
@@ -22,7 +22,7 @@ faq:
     a: 祝日法の規定（ハッピーマンデー、春分・秋分の日、振替休日、国民の休日）にもとづいてブラウザ内で計算しています。年末年始など金融機関独自の休業日は、「休業日を追加」に入れてください。
 sister: true
 template: true
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
 ---
 <div class="calc-grid">
   <div class="panel">
@@ -65,6 +65,9 @@ last_modified_at: 2026-12-22
   </table></div>
   <p class="cta-line"><a class="btn btn-navy btn-sm" href="?date=2026-12-22&amp;close=end&amp;month=1&amp;pay=end&amp;hol=prev">12/22の取引・月末締めで計算</a> <a class="btn btn-navy btn-sm" href="?date=2026-12-22&amp;close=20&amp;month=1&amp;pay=10&amp;hol=prev">12/22の取引・20日締めで計算</a></p>
   <p>12月31日は祝日ではありませんが、銀行は12月31日〜1月3日が休みのため、振込は12月30日（水）までか、年明けの1月4日（月）になることがあります。このツールで12月31日を休みとして扱うときは、休業日の欄に「12/31」を加えてください。前倒しか後ろ倒しかは契約や取引先の決まりによるので、請求書の支払期日の欄に書いておくと行き違いを防げます。</p>
+  {% if site.templates.daicho_note_url and site.templates.daicho_note_url != "" %}<h2>計算した期日を忘れないために</h2>
+  <p>期日は、請求書を出したときに請求額と一緒に1行で控えておくと、入金の確認もれを防げます。「事務台帳」は、支払期日・入金状況・経費・月次集計を1つのExcelにまとめたテンプレートです。</p>
+  <p class="tpl-box-actions"><a class="btn btn-primary" href="{{ site.templates.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-due-date">noteで事務台帳を見る（{{ site.templates.daicho_price }}円）</a> <a class="btn btn-navy btn-sm" href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-due-date-body">無料版・中身を見る</a></p>{% endif %}
   <h2>60日ルール</h2>
   <p>2026年1月に下請法が改正されて「取適法」になり、フリーランス法（2024年11月施行）とあわせて、発注者は給付を受け取った日から60日以内に支払期日を決める必要があります。月末締め翌々月末払いのように60日を超える条件は見直しの対象になりやすいので、計算結果の「受領から何日」を確認しておくと安心です。</p>
   <p>支払条件の意味や数え方は<a href="{{ '/guides/payment-terms/' | relative_url }}">「月末締め翌月末払い」とは？</a>で、納期などを営業日で数えるときは<a href="{{ '/tools/business-days/' | relative_url }}">営業日の計算</a>をお使いください。</p>

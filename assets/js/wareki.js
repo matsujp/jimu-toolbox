@@ -23,11 +23,12 @@
     return out.reverse();
   }
   const now = new Date();
+  const ageText = y => (y > now.getFullYear() ? 'これから迎える年' : `${now.getFullYear() - y}歳（誕生日後）`);
   $('#w-date').value = isoDate(now);
   $('#t-year').textContent = `${now.getFullYear()}年`;
   // 早見表
-  let rows = '<tr><th>西暦</th><th>和暦</th><th>年齢</th><th>干支</th></tr>';
-  for (let y = now.getFullYear(); y >= 1926; y--) rows += `<tr><td>${y}年</td><td>${erasOfYear(y).join('／')}</td><td>${now.getFullYear() - y}歳</td><td>${eto(y)}</td></tr>`;
+  let rows = '<tr><th>西暦</th><th>和暦</th><th>年齢（何年前）</th><th>干支</th></tr>';
+  for (let y = now.getFullYear() + 1; y >= 1926; y--) rows += `<tr><td>${y}年</td><td>${erasOfYear(y).join('／')}</td><td>${y > now.getFullYear() ? '来年' : `${now.getFullYear() - y}歳`}</td><td>${eto(y)}</td></tr>`;
   $('#w-table').innerHTML = rows;
   function render() {
     const dir = ($('input[name="dir"]:checked') || {}).value;
@@ -41,7 +42,7 @@
       const y = d.getFullYear(), wy = y - e.off;
       $('#r-main').textContent = `${e.n}${yn(wy)}年`;
       const all = erasOfYear(y);
-      $('#r-table').innerHTML = `<tr><th>西暦</th><td>${fmtDate(d)}</td></tr><tr><th>和暦</th><td>${e.n}${yn(wy)}年${d.getMonth() + 1}月${d.getDate()}日</td></tr><tr><th>${y}年の和暦</th><td>${all.join('／')}</td></tr><tr><th>干支</th><td>${eto(y)}</td></tr><tr><th>今年の満年齢</th><td>${Math.max(0, now.getFullYear() - y)}歳（誕生日後）</td></tr>`;
+      $('#r-table').innerHTML = `<tr><th>西暦</th><td>${fmtDate(d)}</td></tr><tr><th>和暦</th><td>${e.n}${yn(wy)}年${d.getMonth() + 1}月${d.getDate()}日</td></tr><tr><th>${y}年の和暦</th><td>${all.join('／')}</td></tr><tr><th>干支</th><td>${eto(y)}</td></tr><tr><th>今年の満年齢</th><td>${ageText(y)}</td></tr>`;
       $('#r-formula').textContent = `${y} − ${e.off} ＝ ${wy}${all.length > 1 ? `。${y}年は改元の年なので、${fmtDate(ERAS.find(x => x.start.getFullYear() === y).start)}より前は${all[0]}です。` : ''}`;
     } else {
       const e = ERAS.find(x => x.k === $('#w-era').value), wy = Math.floor(num($('#w-year').value));
@@ -51,12 +52,20 @@
       if (wy < 1 || wy > maxY) { $('#r-main').textContent = '—'; $('#r-table').innerHTML = ''; $('#r-formula').textContent = `${e.n}は${maxY === 999 ? '' : `${maxY}年まで`}です。年を確認してください。`; return; }
       const y = wy + e.off;
       $('#r-main').innerHTML = `${y}<small>年</small>`;
-      $('#r-table').innerHTML = `<tr><th>和暦</th><td>${e.n}${yn(wy)}年</td></tr><tr><th>西暦</th><td>${y}年</td></tr><tr><th>干支</th><td>${eto(y)}</td></tr><tr><th>今年の満年齢</th><td>${Math.max(0, now.getFullYear() - y)}歳（誕生日後）</td></tr>`;
+      $('#r-table').innerHTML = `<tr><th>和暦</th><td>${e.n}${yn(wy)}年</td></tr><tr><th>西暦</th><td>${y}年</td></tr><tr><th>干支</th><td>${eto(y)}</td></tr><tr><th>今年の満年齢</th><td>${ageText(y)}</td></tr>`;
       const notes = [];
       if (wy === 1 && e.start.getMonth() + e.start.getDate() > 1) notes.push(`${e.n}元年は${fmtDate(e.start)}から`);
       if (next && wy === maxY) { const last = new Date(next.start.getFullYear(), next.start.getMonth(), next.start.getDate() - 1); notes.push(`${e.n}${wy}年は${last.getMonth() + 1}月${last.getDate()}日まで（翌日から${next.n}元年）`); }
       $('#r-formula').textContent = `${wy} ＋ ${e.off} ＝ ${y}` + (notes.length ? '。' + notes.join('、') + '。' : '');
     }
+  }
+  // URL で条件を渡せる（例：?year=1999 ＝西暦→和暦、?era=R&n=9 ＝和暦→西暦。era は R・H・S・T・M）
+  const q = new URLSearchParams(location.search);
+  const qYear = q.get('year') || '', qEra = q.get('era') || '', qN = q.get('n') || '';
+  if (/^(18[6-9]\d|19\d\d|20\d\d)$/.test(qYear)) $('#w-date').value = `${qYear}-12-31`;
+  else if (ERAS.some(e => e.k === qEra) && /^[1-9]\d?$/.test(qN)) {
+    $('input[name="dir"][value="w2s"]').checked = true;
+    $('#w-era').value = qEra; $('#w-year').value = qN;
   }
   document.addEventListener('input', render);
   document.addEventListener('change', render);

@@ -1,11 +1,11 @@
 ---
 image: /assets/og/wareki.png
 layout: tool
-title: 和暦・西暦の変換と早見表（2027年は令和9年／年齢・干支つき）
+title: 令和9年は西暦2027年｜和暦・西暦の変換と早見表（平成・昭和・年齢・干支）
 short: 和暦・西暦の変換
 h1: 和暦と西暦を変換する
-lead: 「2027年は令和何年？」「1989年は平成何年？」をすぐに変換します。日付まで入れると、改元の境目（平成31年4月30日／令和元年5月1日など）も正しく判定します。年齢と干支つきの早見表も。
-description: 和暦と西暦の変換ツール。2027年は令和9年、2026年は令和8年。令和・平成・昭和・大正・明治に対応し、改元日の境目も日付で正しく判定。今年の満年齢と干支がわかる早見表つき。書類の記入や請求書の日付確認に。
+lead: 令和9年は西暦2027年、平成27年は2015年、1999年は平成11年。ほかの年もすぐに変換できます。日付まで入れると、改元の境目（平成31年4月30日／令和元年5月1日など）も正しく判定します。年齢と干支つきの早見表も。
+description: 令和9年は西暦2027年、令和8年は2026年、平成27年は2015年、1999年は平成11年、1997年は平成9年。和暦と西暦を変換する無料ツールと、年齢（何年前か）・干支つきの早見表。改元日の境目も日付で判定します。
 script: /assets/js/wareki.js
 sister: true
 sister_box:
@@ -16,6 +16,8 @@ sister_box:
   secondary_label: 無料のプロンプト一覧
   secondary_url: https://matsujp.github.io/jitan-lab/prompts/
 faq:
+  - q: 令和9年は西暦何年ですか？
+    a: 2027年です（9 ＋ 2018 ＝ 2027）。和暦から西暦にするときは、令和は2018、平成は1988、昭和は1925を足します。平成27年なら 27 ＋ 1988 ＝ 2015年です。
   - q: 2027年は令和何年ですか？
     a: 令和9年です（2027 − 2018 ＝ 9）。2027年1月1日から12月31日までが令和9年で、2026年は令和8年、2028年は令和10年です。
   - q: 令和は西暦から何を引けばいいですか？
@@ -26,7 +28,7 @@ faq:
     a: 元号が変わった最初の年のことで、「1年」と同じ意味です。令和元年は2019年、平成元年は1989年（1月8日から）です。
   - q: 年齢はどの時点で計算していますか？
     a: 早見表の年齢は、今年の誕生日を迎えたあとの満年齢です。誕生日の前なら1歳引いてください。
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-25
 ---
 <div class="calc-grid">
   <div class="panel">
@@ -53,6 +55,9 @@ last_modified_at: 2026-12-13
 </div>
 
 <section class="wrap narrow prose prose-after no-print">
+  <h2>よく調べられる年</h2>
+  <p>年を押すと、改元の境目・干支・満年齢まで表示します。</p>
+  <p class="cta-line"><a class="btn btn-navy btn-sm" href="?era=R&amp;n=9">令和9年は西暦？</a> <a class="btn btn-navy btn-sm" href="?era=H&amp;n=27">平成27年は西暦？</a> <a class="btn btn-navy btn-sm" href="?year=1999">1999年は和暦？</a> <a class="btn btn-navy btn-sm" href="?year=1989">1989年は和暦？</a></p>
   <h2>2026年・2027年は令和何年？</h2>
   <table>
     <tr><th>西暦</th><th>和暦</th></tr>
@@ -62,6 +67,8 @@ last_modified_at: 2026-12-13
     <tr><td>2028年</td><td>令和10年</td></tr>
   </table>
   <p>2027年1月1日からは令和9年です。年明けに出す請求書・見積書・領収書や契約書の日付を和暦で書くときは、前年の書類をコピーして使うと「令和8年」のまま残りやすいので、送る前に年を確かめてください。</p>
+  {% if site.templates.daicho_note_url and site.templates.daicho_note_url != "" %}<p>年が変わると、請求・入金・経費の表も新しい年の分に切り替わります。1つのExcelで続けて管理したい方には、月次集計つきの「事務台帳」があります。</p>
+  <p class="tpl-box-actions"><a class="btn btn-primary" href="{{ site.templates.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-wareki">noteで事務台帳を見る（{{ site.templates.daicho_price }}円）</a> <a class="btn btn-navy btn-sm" href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-wareki-body">無料版・中身を見る</a></p>{% endif %}
   <h2>元号の始まりと計算式</h2>
   <table class="first-nowrap last-nowrap">
     <tr><th>元号</th><th>始まりの日</th><th>西暦 → 和暦</th></tr>
@@ -72,6 +79,13 @@ last_modified_at: 2026-12-13
     <tr><td>明治</td><td>1868年（明治元年）</td><td>西暦 − 1867</td></tr>
   </table>
   <h2 id="hayami">早見表（<span id="t-year">今年</span>の満年齢・干支）</h2>
-  <div class="table-scroll table-nowrap"><table id="w-table"><tr><th>西暦</th><th>和暦</th><th>年齢</th><th>干支</th></tr></table></div>
-  <p>年齢は今年の誕生日を迎えたあとの満年齢です。請求書や見積書の日付を和暦で書くときは、<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>で日付を入れたあとに表記を確かめてください。</p>
+  <div class="table-scroll table-nowrap"><table id="w-table"><tr><th>西暦</th><th>和暦</th><th>年齢（何年前）</th><th>干支</th></tr>
+  {%- comment -%} JSが動く前・検索エンジン向けに同じ表を出しておく（assets/js/wareki.js が今日の年で書き直す） {%- endcomment -%}
+  {%- assign ty = site.time | date: "%Y" | plus: 0 -%}{%- assign eto = "申,酉,戌,亥,子,丑,寅,卯,辰,巳,午,未" | split: "," -%}
+  {%- assign top = ty | plus: 1 -%}{%- assign cnt = top | minus: 1926 -%}
+  {%- for i in (0..cnt) -%}{%- assign y = top | minus: i -%}{%- assign ei = y | modulo: 12 -%}{%- assign age = ty | minus: y -%}
+  <tr><td>{{ y }}年</td><td>{% if y > 2019 %}令和{{ y | minus: 2018 }}年{% elsif y == 2019 %}平成31年／令和元年{% elsif y > 1989 %}平成{{ y | minus: 1988 }}年{% elsif y == 1989 %}昭和64年／平成元年{% elsif y > 1926 %}昭和{{ y | minus: 1925 }}年{% else %}大正15年／昭和元年{% endif %}</td><td>{% if age < 0 %}来年{% else %}{{ age }}歳{% endif %}</td><td>{{ eto[ei] }}</td></tr>
+  {%- endfor -%}
+  </table></div>
+  <p>年齢は今年の誕生日を迎えたあとの満年齢です。「27歳」の行は「27年前」の年にあたります。請求書や見積書の日付を和暦で書くときは、<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>で日付を入れたあとに表記を確かめてください。</p>
 </section>
