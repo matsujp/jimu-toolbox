@@ -153,9 +153,12 @@
     docType: 'receipt', no: '', date: today(), due: '', to: '山田 花子', honor: '様', priceMode: 'incl', round: 'floor', wh: false, notes: '',
     from: '〇〇ピアノ教室　鈴木 春子', reg: '', addr: '東京都〇〇区〇〇 0-0-0', tel: '', mail: ''
   };
+  // 見本の月は開いた月、1年分は12月ならその年・それ以外は前の年（年明けに前年分を頼まれることが多いため）
+  const now = new Date(); const thisM = now.getMonth() + 1; const sampleY = thisM === 12 ? now.getFullYear() : now.getFullYear() - 1;
   const LINK_SAMPLES = {
-    'gessha': Object.assign({}, GESSHA, { subject: '山田 太郎さん 12月分 ピアノレッスン月謝として', items: [{ name: '12月分 月謝', qty: 1, unit: 'か月', price: 8000, rate: 10 }] }),
-    'gessha-year': Object.assign({}, GESSHA, { subject: '山田 太郎さん 2026年1月〜12月分 ピアノレッスン月謝として', notes: '2026年1月〜12月に、上記の金額を受領しました。', items: [{ name: '月謝（2026年1月〜12月分）', qty: 12, unit: 'か月', price: 8000, rate: 10 }] })
+    'lesson': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${thisM}月${now.getDate()}日 ピアノレッスン代（1回分）として`, items: [{ name: 'ピアノレッスン代', qty: 1, unit: '回', price: 3000, rate: 10 }] }),
+    'gessha': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${thisM}月分 ピアノレッスン月謝として`, items: [{ name: `${thisM}月分 月謝`, qty: 1, unit: 'か月', price: 8000, rate: 10 }] }),
+    'gessha-year': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${sampleY}年1月〜12月分 ピアノレッスン月謝として`, notes: `${sampleY}年1月〜12月に、上記の金額を受領しました。`, items: [{ name: `月謝（${sampleY}年1月〜12月分）`, qty: 12, unit: 'か月', price: 8000, rate: 10 }] })
   };
   let keep = true; // 見本を開いただけのときは、保存済みの入力を上書きしない（書き換えたら保存する）
   const startKeep = () => { keep = true; };
