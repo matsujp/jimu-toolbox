@@ -3,7 +3,7 @@ image: /assets/og/uriage-keijo.png
 title: 年をまたぐ売上はいつ計上する？｜個人事業主の12月納品・1月入金の早見表
 description: 12月に納品して1月に入金された売上は、原則として12月の年の売上です。個人事業主・フリーランス向けに、納品日・請求日・入金日の組み合わせごとの早見表と、前払い・月額報酬・検収がある仕事の例、未入金の売上の記録のしかたをまとめました。
 date: 2026-12-15
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 tool: /tools/invoice/
 partner: billing
 template: true
@@ -32,6 +32,10 @@ faq:
 | 1/8 | 1/8 | 2/26 | **2027年** |
 
 見るのは左端の「納品・作業の完了」の列だけです。請求書や入金の日が年をまたいでも、売上にする年は変わりません。
+
+12月31日の時点で未入金の請求を一覧にしておくと、入れ忘れを防げます。請求と入金を1行ずつ記録するExcelなら、まだ入金されていない請求がひと目で分かります。
+
+{% if site.templates.daicho_note_url and site.templates.daicho_note_url != "" %}<p class="tpl-box-actions"><a class="btn btn-primary" href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-uriage-keijo-top">無料の請求台帳を見る</a> <a class="btn btn-navy btn-sm" href="{{ site.templates.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-uriage-keijo-top">事務台帳の完全版（note・{{ site.templates.daicho_price }}円）</a></p>{% endif %}
 
 ## この記事でわかること
 
