@@ -1,12 +1,12 @@
 ---
 image: /assets/og/prorate.png
 layout: tool
-title: 日割り計算ツール（家賃・報酬・月額料金／計算式と1日あたりの早見表）
+title: 日割り計算ツール｜家賃・報酬・月額料金を日数から自動計算（計算式・早見表）
 short: 日割り計算
 h1: 日割り計算をする
-lead: 月額の家賃・報酬・利用料を、使った日数で按分します。その月の日数で割るか、1年365日で割るかを選べます。
-description: 家賃・業務委託の報酬・サブスクなど月額料金の日割り計算ツール。開始日と終了日を選ぶだけで、その月の日数または365日で割った日割り額を計算。月をまたぐ期間にも対応。計算式、月額10万円の1日あたりの早見表、入居・退去や業務委託の報酬の計算例つき。
-last_modified_at: 2026-12-23
+lead: 月額の家賃・報酬・利用料を、使った日数で按分します。その月の日数・365日・30日の3つの割り方から選べます。
+description: 開始日と終了日を選ぶだけの日割り計算ツール。月額10万円を15日から使うと、31日の月は17日分で54,838円、365日割りは55,890円、30日割りは56,666円。3つの割り方に対応し、計算式、1日あたりと開始日ごとの早見表、家賃・業務委託の計算例つき。無料・登録不要。
+last_modified_at: 2026-12-27
 script: /assets/js/prorate.js
 sister: true
 faq:
@@ -23,7 +23,7 @@ faq:
   - q: 業務委託の報酬を、稼働日（営業日）で日割りできますか？
     a: 契約で「その月の稼働日数で割る」と決めている場合は、月額 ÷ その月の営業日数 × 稼働した日数で計算します。営業日数は営業日の計算ツールで数えられます。どの方法で割るかは契約書の定めに従ってください。
   - q: 30日で割る契約の場合は？
-    a: 月額 ÷ 30 × 日数で計算します。このツールの「その月の日数で割る」を使い、30日の月（4・6・9・11月）を選んだときと同じ1日あたりの金額になります。
+    a: 月額 ÷ 30 × 日数で計算します。上のツールで「30日で割る」を選ぶと、31日の月や2月でも30日で割った金額が出ます。月額10万円なら1日あたり3,333円です（切り捨て）。1日から月末まで丸1か月使った月は、日数にかかわらず月額のまま計算します。
 ---
 <div class="calc-grid">
   <div class="panel">
@@ -33,7 +33,7 @@ faq:
       <div class="field"><label for="p-end">終了日</label><input type="date" id="p-end"></div>
     </div>
     <div class="field"><span class="label">1日あたりの計算</span>
-      <div class="seg"><label><input type="radio" name="basis" value="month" checked> その月の日数で割る</label><label><input type="radio" name="basis" value="year"> 365日で割る</label></div>
+      <div class="seg"><label><input type="radio" name="basis" value="month" checked> その月の日数で割る</label><label><input type="radio" name="basis" value="year"> 365日で割る</label><label><input type="radio" name="basis" value="30"> 30日で割る</label></div>
     </div>
     <div class="field"><label for="p-round">端数</label><select id="p-round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
   </div>
@@ -55,6 +55,7 @@ faq:
     <tr><td>営業日で割る</td><td>月額 ÷ その月の営業日数 × 稼働日数</td><td>業務委託の報酬（契約で定めた場合）</td></tr>
   </table>
   <p>どの方法で割るかに法律の決まりはなく、契約書の定めによります。迷ったら、契約書の「日割り」「月の途中」の条項を確認してください。</p>
+  <p class="cta-line"><a class="btn btn-primary" href="{{ '/tools/invoice/' | relative_url }}" data-goatcounter-click="to-tools-invoice-prorate">日割りした金額で請求書を作る</a></p>
   <h2>月額10万円の1日あたりの金額（早見表）</h2>
   <table class="last-nowrap">
     <tr><th>割る日数</th><th>1日あたり</th></tr>
@@ -65,6 +66,18 @@ faq:
     <tr><td>365日基準（月額×12÷365）</td><td>3,287.67円</td></tr>
   </table>
   <p>月額が5万円なら半分、20万円なら2倍です。1日あたりの金額に日数をかけてから、最後に1回だけ端数を処理すると誤差が出にくくなります。</p>
+  <h2 id="start-day">月の途中から始めたときの早見表（月額10万円・31日の月）</h2>
+  <p>1月・3月・5月などの31日の月に、途中から始めて月末まで使った場合の金額です（開始日を含む・切り捨て）。</p>
+  <div class="table-scroll"><table class="table-nowrap">
+    <tr><th>開始日</th><th>日数</th><th>月の日数</th><th>365日</th><th>30日</th></tr>
+    <tr><td>5日</td><td>27日</td><td>87,096円</td><td>88,767円</td><td>90,000円</td></tr>
+    <tr><td>10日</td><td>22日</td><td>70,967円</td><td>72,328円</td><td>73,333円</td></tr>
+    <tr><td>15日</td><td>17日</td><td>54,838円</td><td>55,890円</td><td>56,666円</td></tr>
+    <tr><td>16日</td><td>16日</td><td>51,612円</td><td>52,602円</td><td>53,333円</td></tr>
+    <tr><td>20日</td><td>12日</td><td>38,709円</td><td>39,452円</td><td>40,000円</td></tr>
+    <tr><td>25日</td><td>7日</td><td>22,580円</td><td>23,013円</td><td>23,333円</td></tr>
+  </table></div>
+  <p>31日の月は、その月の日数で割る方法がいちばん低く、30日で割る方法がいちばん高くなります。どれで計算するかを、始める前に取引先や貸主と確認しておくと行き違いを防げます。</p>
   <h2>計算例</h2>
   <p><b>家賃（月の途中で入居）：</b>月額80,000円の部屋に2027年1月15日に入居した場合、1月は31日なので15日〜31日の17日分。80,000 ÷ 31 × 17 ＝ 43,870円（切り捨て）です。365日で割る契約なら 80,000 × 12 ÷ 365 × 17 ＝ 44,712円になります。</p>
   <p><b>報酬（月の途中から業務委託）：</b>12月（31日）に月額80,000円の業務を10日から始めた場合、10日〜31日の22日分で 80,000 ÷ 31 × 22 ＝ 56,774円（切り捨て）。365日で割ると 80,000 × 12 ÷ 365 × 22 ＝ 57,863円です。稼働日で割る契約なら、<a href="{{ '/tools/business-days/' | relative_url }}">営業日の計算</a>でその月の営業日数を数えてください。</p>
@@ -73,4 +86,6 @@ faq:
   <p><b>月謝（月の途中で入会）：</b>月謝8,000円の教室に11月（30日）の16日から入会した場合、16日〜30日の15日分で 8,000 ÷ 30 × 15 ＝ 4,000円です。レッスン回数で割る教室なら「月謝 ÷ 月の回数 × 受けた回数」で出します。生徒ごとの入金と未納の管理は<a href="{{ '/guides/gessha-excel/' | relative_url }}">月謝の管理表をエクセルで作る</a>で解説しています。</p>
   <h2>日割りした金額を請求するとき</h2>
   <p>計算した金額は<a href="{{ '/tools/invoice/' | relative_url }}">請求書作成ツール</a>にそのまま入れられます。品目に「12月分（12/10〜12/31・22日分）」のように期間と日数を書いておくと、取引先が確認しやすくなります。消費税は日割り後の税抜金額にかけ、報酬から源泉徴収するときは<a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算</a>を使えます。</p>
+  {% if site.templates.daicho_note_url and site.templates.daicho_note_url != "" %}<p>日割りの月は請求額がいつもと変わるので、入金額との照らし合わせを忘れがちです。「事務台帳」は、請求額・支払期日・入金状況・経費を1つのExcelにまとめ、1年分を集計できるテンプレートです。</p>
+  <p class="tpl-box-actions"><a class="btn btn-primary" href="{{ site.templates.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-prorate">noteで事務台帳を見る（{{ site.templates.daicho_price }}円）</a> <a class="btn btn-navy btn-sm" href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-prorate">無料版・中身を見る</a></p>{% endif %}
 </section>
