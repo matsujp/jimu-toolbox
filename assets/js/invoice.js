@@ -156,6 +156,7 @@
   // 見本の月は開いた月、1年分は12月ならその年・それ以外は前の年（年明けに前年分を頼まれることが多いため）
   const now = new Date(); const thisM = now.getMonth() + 1; const sampleY = thisM === 12 ? now.getFullYear() : now.getFullYear() - 1;
   const LINK_SAMPLES = {
+    'cancel': Object.assign({}, GESSHA, { from: '〇〇サロン　鈴木 春子', subject: `${thisM}月${now.getDate()}日ご予約分 キャンセル料として`, items: [{ name: 'キャンセル料', qty: 1, unit: '回', price: 5000, rate: 0 }] }),
     'lesson': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${thisM}月${now.getDate()}日 ピアノレッスン代（1回分）として`, items: [{ name: 'ピアノレッスン代', qty: 1, unit: '回', price: 3000, rate: 10 }] }),
     'gessha': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${thisM}月分 ピアノレッスン月謝として`, items: [{ name: `${thisM}月分 月謝`, qty: 1, unit: 'か月', price: 8000, rate: 10 }] }),
     'gessha-year': Object.assign({}, GESSHA, { subject: `山田 太郎さん ${sampleY}年1月〜12月分 ピアノレッスン月謝として`, notes: `${sampleY}年1月〜12月に、上記の金額を受領しました。`, items: [{ name: `月謝（${sampleY}年1月〜12月分）`, qty: 12, unit: 'か月', price: 8000, rate: 10 }] })
