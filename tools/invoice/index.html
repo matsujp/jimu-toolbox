@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-28
 image: /assets/og/invoice.png
 layout: tool
 title: 請求書・見積書の無料作成ツール｜インボイス対応・登録不要・PDF保存
@@ -40,6 +40,16 @@ template: true
       <button type="button" class="btn btn-ghost btn-sm" id="btn-sample">見本を入れる</button>
       <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">入力を消す</button>
     </div>
+    <aside class="tpl-box" id="next-gessha" hidden aria-label="月謝の記録のご案内">
+      <p class="tpl-box-h">受け取った月謝を、表にも記録</p>
+      <p class="tpl-box-text">生徒×12か月のマスに金額を入れると、未納の月と1年分の合計が出るExcelです（生徒20人まで無料）。</p>
+      <p class="tpl-box-actions"><a class="btn btn-navy btn-sm" href="{{ '/templates/gessha/' | relative_url }}" data-goatcounter-click="to-templates-gessha-invoice-print">月謝・生徒台帳を見る</a></p>
+    </aside>
+    <aside class="tpl-box" id="next-ledger" hidden aria-label="請求と入金の記録のご案内">
+      <p class="tpl-box-h">作った書類を、台帳にも1行</p>
+      <p class="tpl-box-text">請求番号・金額・期日を入れておくと、未入金と1年分の合計が分かるExcelです（請求台帳は無料）。</p>
+      <p class="tpl-box-actions"><a class="btn btn-navy btn-sm" href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-invoice-print">請求台帳を見る</a></p>
+    </aside>
     <div class="panel">
       <h2>書類</h2>
       <div class="field"><span class="label">種類</span>
