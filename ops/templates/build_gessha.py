@@ -11,7 +11,7 @@ from openpyxl.utils import get_column_letter as L
 
 OUT = sys.argv[1]
 FREE = len(sys.argv) > 2 and sys.argv[2] == "free"
-YEAR = 2026
+YEAR = int(sys.argv[3]) if len(sys.argv) > 3 else 2026   # サンプルの入金は2026年分。3つ目の引数は検算用
 # 時短ラボのブランド色（ティール・アンバー）。変数名の NAVY は旧ブランドの名残。SHU（赤）は未納の強調だけに使う
 NAVY, NAVY_D, NAVY_L, NAVY_M = "0F766E", "115E59", "ECFDF9", "B7E4DC"
 SHU, SHU_L = "E8553D", "FDEEEA"
@@ -70,7 +70,7 @@ ws.merge_cells("B3:C3"); ws["B3"] = "生徒名簿・月謝の入金・未納・�
 ws["B3"].font = F(size=11, color="4B5563")
 ws["B4"].fill = fill(ACC); ws["C4"].fill = fill(ACC); ws.row_dimensions[4].height = 4
 steps = [
-    ("1. 設定", "「設定」シートで、年度（西暦）・教室名・月謝の納入期限（毎月何日までに当月分を払ってもらうか）を入れます。"),
+    ("1. 設定", "「設定」シートで、年度（西暦）・教室名・月謝の納入期限（毎月何日までに当月分を払ってもらうか）を入れます。サンプルは2026年分です。2027年の月謝を付けるときは、年度を2027に変えてからサンプルを消してください。"),
     ("2. コース", "「コース」シートに、コース名と月謝を登録します（例：個人レッスン30分 8,000円）。"),
     ("3. 生徒名簿", "生徒ごとに1行。コースを選ぶと月謝が自動で入ります。兄弟割などで金額が違う生徒は「月謝の個別設定」に金額を入れます。入会日・退会日を入れると、在籍している月だけが集計の対象になります。月の途中の入会・退会で日割りにするときは、右端の「入会月の月謝」「退会月の月謝」にその月の金額を入れます。"),
     ("4. 月謝の入金", "受け取った月謝の金額を、生徒×月のマスに入れます。期限を過ぎても足りない月は赤、受け取り済みは緑、在籍していない月は灰色になります。表の上に未納の合計と件数が出ます。"),
@@ -116,7 +116,7 @@ for k, v in rows:
 # ---------- 設定 ----------
 s = wb.create_sheet("設定"); title(s, "設定", "年度・教室名・納入期限を入れます。", 3)
 s.column_dimensions["A"].width = 26; s.column_dimensions["B"].width = 34; s.column_dimensions["C"].width = 44
-items = [("年度（西暦）", YEAR, "例：2026。月謝の入金・月次集計の1月〜12月がこの年になります。"),
+items = [("年度（西暦）", YEAR, "例：2027。月謝の入金・月次集計の1月〜12月がこの年になります。"),
          ("教室名", "（ここに教室名）", ""),
          ("納入期限（毎月の日）", 10, "当月分の月謝を毎月何日までに受け取るか。31＝月末。")]
 for i, (k, v, note) in enumerate(items, 4):
@@ -197,6 +197,11 @@ for i, c in enumerate(MC, 1):
         m.cell(row=rr, column=c).number_format = "m/d"; m.cell(row=rr, column=c).font = F(size=9, color="6B7280")
         m.cell(row=rr, column=c).alignment = Alignment(horizontal="center")
 m.row_dimensions[6].hidden = True
+# 設定の年度が今年と違うときの案内（年明けに年度を変え忘れると、今年の入金が前の年のマスに入るため）
+m.merge_cells("A4:Q4")
+m["A4"] = f'=IF({YR}=YEAR(TODAY()),"","※ この表は"&{YR}&"年分です。"&YEAR(TODAY())&"年の月謝を付けるときは、「設定」の年度を変えてください。")'
+m["A4"].font = F(bold=True, size=10, color="C8402B"); m["A4"].alignment = Alignment(vertical="center", indent=1)
+m.row_dimensions[4].height = 20
 header(m, HR, ["生徒名", "コース", "月謝", "入会日", "退会日"] + [None] * 12 + ["年間の\n月謝", "入金\n合計", "未納\n（期限超過）", "未納の\n月数", "入会月の\n差引", "退会月の\n差引"],
        [16, 27, 10, 11, 11] + [9.5] * 12 + [11, 11, 12, 8, 10, 10])
 # V・W：日割りの月に、いつもの月謝から引く額（計算用。非表示）
