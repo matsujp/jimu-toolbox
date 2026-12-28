@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 image: /assets/og/invoice.png
 layout: tool
 title: 請求書・見積書の無料作成ツール｜インボイス対応・登録不要・PDF保存
@@ -29,6 +29,8 @@ faq:
     a: 「PDFで保存・印刷」を押すと印刷画面が開きます。送信先（プリンター）で「PDFに保存」を選ぶと、A4のPDFになります。スマートフォンでは共有メニューからPDFとして保存できます。
   - q: 源泉徴収が必要な請求書も作れますか？
     a: 「源泉徴収をする」にチェックを入れると、税抜の報酬額から源泉徴収税額（100万円以下の部分は10.21%、超える部分は20.42%）を計算し、差し引いた請求金額を表示します。
+  - q: 同じ内容で続けて作れますか？
+    a: 作れます。1枚目を「PDFで保存・印刷」した後に出る「この内容で次の1枚を作る」を押すと、番号が1つ進み、日付が今日になります。「2026-012」のように年が入った番号は、年が変わると「2027-001」に戻ります。発行者・明細・振込先は残るので、宛先と件名（領収書は但し書き）を直してください。
 partner: billing
 sister: true
 template: true
@@ -39,6 +41,10 @@ template: true
       <button type="button" class="btn btn-primary" id="btn-print">PDFで保存・印刷</button>
       <button type="button" class="btn btn-ghost btn-sm" id="btn-sample">見本を入れる</button>
       <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">入力を消す</button>
+    </div>
+    <div class="next-doc" id="next-doc" hidden>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-next" data-goatcounter-click="invoice-next-doc">この内容で次の1枚を作る</button>
+      <p class="hint" id="next-hint" role="status">番号を1つ進め、日付を今日にします。発行者・明細・振込先はそのまま残ります。</p>
     </div>
     <aside class="tpl-box" id="next-gessha" hidden aria-label="月謝の記録のご案内">
       <p class="tpl-box-h">受け取った月謝を、表にも記録</p>
@@ -61,7 +67,7 @@ template: true
         </div>
       </div>
       <div class="row">
-        <div class="field"><label for="f-no">番号</label><input type="text" id="f-no" name="no" placeholder="2026-001"></div>
+        <div class="field"><label for="f-no">番号</label><input type="text" id="f-no" name="no" placeholder="2027-001"></div>
         <div class="field"><label for="f-date" id="l-date">請求日</label><input type="date" id="f-date" name="date"></div>
       </div>
       <div class="field" id="w-due"><label for="f-due" id="l-due">お支払期限</label><input type="date" id="f-due" name="due"></div>
