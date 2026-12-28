@@ -177,7 +177,13 @@
     try { localStorage.removeItem(KEY); } catch (e) {}
     render();
   });
-  $('#btn-print').addEventListener('click', () => { render(); const old = document.title; const v = read(); document.title = `${(LABELS[v.docType] || LABELS.invoice).title.replace(/\s/g, '')}_${v.to || ''}_${v.date || ''}`; window.print(); setTimeout(() => (document.title = old), 500); });
+  // 書類を作り終えた（印刷画面を開いた）あとに、記録用の台帳を1つだけ案内する。月謝・レッスン代の領収書は月謝台帳、それ以外は請求台帳
+  const showNext = v => {
+    const lesson = v.docType === 'receipt' && /月謝|レッスン|授業料|受講料/.test([v.subject].concat((v.items || []).map(i => i.name)).join(' '));
+    $('#next-gessha').hidden = !lesson;
+    $('#next-ledger').hidden = lesson;
+  };
+  $('#btn-print').addEventListener('click', () => { render(); const old = document.title; const v = read(); document.title = `${(LABELS[v.docType] || LABELS.invoice).title.replace(/\s/g, '')}_${v.to || ''}_${v.date || ''}`; window.print(); setTimeout(() => (document.title = old), 500); showNext(v); });
   $('#f-stamp').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => { stamp = r.result; render(); }; r.readAsDataURL(f);
