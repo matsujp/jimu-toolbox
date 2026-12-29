@@ -142,7 +142,7 @@
   }
 
   const SAMPLE = {
-    docType: 'invoice', no: '2026-012', date: today(), due: endOfNextMonth(), subject: 'ウェブサイト更新作業（12月分）', to: '株式会社サンプル商事', honor: '御中',
+    docType: 'invoice', no: `${new Date().getFullYear()}-012`, date: today(), due: endOfNextMonth(), subject: `ウェブサイト更新作業（${new Date().getMonth() + 1}月分）`, to: '株式会社サンプル商事', honor: '御中',
     from: 'やまだデザイン室　山田 花子', reg: 'T1234567890123', addr: '〒100-0000\n東京都千代田区丸の内 0-0-0', tel: '03-0000-0000', mail: 'hello@example.com',
     priceMode: 'excl', round: 'floor', wh: false, bank: '〇〇銀行 本店営業部 普通 1234567\nヤマダ ハナコ', notes: 'お振込手数料はご負担いただけますと幸いです。',
     items: [{ name: 'トップページ更新', qty: 1, unit: '式', price: 50000, rate: 10 }, { name: 'バナー制作', qty: 3, unit: '点', price: 8000, rate: 10 }, { name: '打ち合わせ用お菓子（立替）', qty: 1, unit: '箱', price: 1080, rate: 8 }]
@@ -179,11 +179,45 @@
   });
   // 書類を作り終えた（印刷画面を開いた）あとに、記録用の台帳を1つだけ案内する。月謝・レッスン代の領収書は月謝台帳、それ以外は請求台帳
   const showNext = v => {
+    $('#next-doc').hidden = false;
     const lesson = v.docType === 'receipt' && /月謝|レッスン|授業料|受講料/.test([v.subject].concat((v.items || []).map(i => i.name)).join(' '));
     $('#next-gessha').hidden = !lesson;
     $('#next-ledger').hidden = lesson;
   };
   $('#btn-print').addEventListener('click', () => { render(); const old = document.title; const v = read(); document.title = `${(LABELS[v.docType] || LABELS.invoice).title.replace(/\s/g, '')}_${v.to || ''}_${v.date || ''}`; window.print(); setTimeout(() => (document.title = old), 500); showNext(v); });
+  // 次の1枚：番号を1つ進め、日付を今日にする。期限は前の書類と同じ間隔（月末払いは月末のまま、見積書は日数）でずらす
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const nextNo = (no, prevDate) => {
+    const m = String(no || '').match(/^(.*?)(\d+)(\D*)$/);
+    if (!m) return no || '';
+    const now8 = today().replace(/-/g, ''), old8 = String(prevDate || '').replace(/-/g, '');
+    // 番号の前半が前の書類の年・年月・年月日なら、変わったときに新しくして1番から
+    for (const n of [8, 6, 4]) {
+      const head = m[1].match(new RegExp(`^(|.*\\D)${old8.slice(0, n) || 'x'}(\\D+)$`));
+      if (head && now8 > old8 && old8.slice(0, n) !== now8.slice(0, n)) return head[1] + now8.slice(0, n) + head[2] + '1'.padStart(m[2].length, '0') + m[3];
+    }
+    return m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0') + m[3];
+  };
+  const nextDue = v => {
+    const a = parseDate(v.date), b = parseDate(v.due), n = new Date();
+    if (!a || !b || b < a) return v.due ? endOfNextMonth() : '';
+    if (v.docType === 'estimate') return iso(new Date(n.getFullYear(), n.getMonth(), n.getDate() + Math.round((b - a) / 86400000)));
+    const months = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
+    const last = d => new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    const to = new Date(n.getFullYear(), n.getMonth() + months, 1);
+    const day = b.getDate() === last(b) ? last(to) : Math.min(b.getDate(), last(to));
+    const due = new Date(to.getFullYear(), to.getMonth(), day);
+    return iso(due < n ? new Date(to.getFullYear(), to.getMonth() + 1, Math.min(day, last(new Date(to.getFullYear(), to.getMonth() + 1, 1)))) : due);
+  };
+  $('#btn-next').addEventListener('click', () => {
+    keep = true;
+    const v = read(); const label = (LABELS[v.docType] || LABELS.invoice);
+    v.no = nextNo(v.no, v.date); v.due = nextDue(v); v.date = today();
+    write(v); render();
+    $('#next-gessha').hidden = true; $('#next-ledger').hidden = true;
+    $('#next-hint').textContent = `${v.no ? `番号を「${v.no}」、` : ''}${label.date}を今日にしました。宛先と${label.subject}${label.showDue ? `、${label.due}` : ''}を確かめてください。`;
+    $('#f-to').focus(); $('#f-to').select();
+  });
   $('#f-stamp').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => { stamp = r.result; render(); }; r.readAsDataURL(f);
@@ -192,7 +226,7 @@
 
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  if (saved) write(saved);
+  if (saved) { write(saved); if (saved.date && saved.date !== today()) $('#next-doc').hidden = false; } // 前に作った書類が残っているとき
   else { write({ docType: 'invoice', date: today(), due: endOfNextMonth(), honor: '御中', priceMode: 'excl', round: 'floor', items: [] }); }
   // ?type=estimate などで書類の種類を選んだ状態で開く（解説記事からのリンク用）
   const qs = new URLSearchParams(location.search);

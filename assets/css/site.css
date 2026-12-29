@@ -162,6 +162,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .item-head{display:flex;gap:8px;align-items:center}
 .item-head input{flex:1}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.next-doc{margin:0 0 14px}
+.next-doc .hint{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0 0}
 .preview-wrap{position:sticky;top:80px}
 .preview-scroll{overflow:auto;background:#dfe5ee;border-radius:var(--radius);padding:16px}
 .sheet{background:#fff;width:794px;min-height:1123px;margin:0 auto;padding:56px 60px;box-shadow:0 4px 20px rgba(0,0,0,.12);color:#111;font-size:13px;line-height:1.6;transform-origin:top left}
@@ -292,3 +294,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 @media (max-width:600px){.tpl-compare{font-size:13px}.tpl-compare thead th:not(:first-child),.tpl-compare td{width:24%}.tpl-compare td{word-break:keep-all}.tpl-compare th,.tpl-compare td{padding:10px 8px}.tpl-compare thead th{font-size:13px}.tpl-compare td{white-space:nowrap}}
 .tpl-box-h{word-break:auto-phrase}
 [id]{scroll-margin-top:76px}
+/* テンプレートの販売ページ：スマホでは横長の画面写真の文字が読めないため、抜き出した表を先に見せる */
+.tpl-mini{display:none}
+.tpl-buy-name span{display:inline-block}
+.tpl-next{margin-top:24px;max-width:760px}
+.tpl-next p{margin:0 0 14px}
+.tpl-next-btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.tpl-next .muted{font-size:14px;margin:0}
+@media (max-width:600px){
+.tpl-mini{display:block;margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.tpl-mini table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tpl-mini caption{text-align:left;font-size:13px;font-weight:700;color:var(--navy);padding-bottom:8px}
+.tpl-mini th,.tpl-mini td{border:1px solid var(--line);padding:8px 4px;text-align:right;white-space:nowrap}
+.tpl-mini thead th{background:var(--navy);color:#fff;text-align:center;font-weight:700}
+.tpl-mini tbody th{text-align:left;font-weight:500}
+.tpl-mini .is-paid{background:#e3f3e9;color:#166534}
+.tpl-mini .is-due{background:#fde8e4;color:#b42318;font-weight:700}
+.tpl-mini .is-off{background:#e5e7eb;color:#4b5563;text-align:center}
+.tpl-mini .is-sum{color:#b42318;font-weight:700}
+.tpl-mini p{font-size:13px;color:var(--muted);margin:8px 0 0}
+}
