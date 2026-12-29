@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-29
 layout: default
 title: 個人教室の月謝・生徒台帳｜Excelテンプレート（無料版あり）
 description: ピアノ・英会話・学習塾・ヨガなど個人教室の先生向けの月謝管理表。生徒名簿・月謝の入金・未納の色分け・振替と欠席・月次集計をExcelとGoogleスプレッドシートで。生徒20人までの無料版をダウンロードできます。
@@ -31,7 +31,7 @@ faq:
     <p>受け取った月謝をマスに入れるだけ。納入期限を過ぎて足りない月は赤、受け取り済みは緑、在籍していない月は灰色になります。未納の合計と件数は表の上にいつも出ています。ピアノ・英会話・学習塾・書道・ヨガなど、月謝制の個人教室に。</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{ '/assets/files/gessha-daicho-free.xlsx' | relative_url }}" download data-goatcounter-click="to-templates-gessha-free-dl">無料版をダウンロード</a>
-      <a class="btn btn-ghost" href="#full">完全版を見る</a>
+      <a class="btn btn-ghost" href="#full" data-goatcounter-click="to-templates-gessha-full-hero">完全版を見る（{{ tp.gessha_price }}円）</a>
     </div>
   </div>
 </section>
@@ -40,6 +40,20 @@ faq:
   <div class="wrap">
     <h2 class="section-h">月謝の入金：生徒×12か月のマスに入れるだけ</h2>
     <p class="muted tpl-lead">「設定」で年度と納入期限（例：毎月10日）を決め、生徒名簿にコースと入会日を入れると、生徒ごとの1年分の月謝が並びます。受け取った金額を入れるたびに、年間の月謝・入金合計・期限を過ぎた未納が自動で更新されます。</p>
+    <div class="tpl-mini">
+      <table>
+        <caption>9〜12月を抜き出した見本</caption>
+        <thead><tr><th scope="col">生徒</th><th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th><th scope="col">未納</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">花子</th><td class="is-paid">8,000</td><td class="is-paid">8,000</td><td class="is-paid">8,000</td><td class="is-due">未納</td><td class="is-sum">8,000</td></tr>
+        <tr><th scope="row">太郎</th><td class="is-paid">11,000</td><td class="is-paid">11,000</td><td class="is-paid">11,000</td><td class="is-due">未納</td><td class="is-sum">11,000</td></tr>
+        <tr><th scope="row">次郎</th><td class="is-paid">7,000</td><td class="is-paid">7,000</td><td class="is-due">未納</td><td class="is-due">未納</td><td class="is-sum">14,000</td></tr>
+        <tr><th scope="row">由美</th><td class="is-off">−</td><td class="is-off">−</td><td class="is-off">−</td><td class="is-off">−</td><td>−</td></tr>
+        <tr><th scope="row">健</th><td class="is-off">−</td><td class="is-paid">6,000</td><td class="is-due">3,000</td><td class="is-due">未納</td><td class="is-sum">9,000</td></tr>
+        </tbody>
+      </table>
+      <p>緑＝受け取り済み、赤＝期限を過ぎて足りない月、灰色＝在籍していない月。実際の表では、入金のない月は空のマスが赤くなります。</p>
+    </div>
     <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/gessha-payment.webp' | relative_url }}" alt="月謝の入金の画面。期限を過ぎた未納の合計と件数、生徒ごとの1月〜12月の入金額。足りない月は赤、受け取り済みは緑、在籍していない月は灰色" width="1495" height="290" loading="lazy"></div>
       <figcaption>月謝の入金（無料版・完全版の両方に入っています）。表示の名前と金額はサンプルです。</figcaption></figure>
     <h3 class="tpl-sub">生徒名簿：コースを選ぶと月謝が入る</h3>
@@ -66,6 +80,16 @@ faq:
       </tbody>
     </table>
     </div>
+    <div class="tpl-next">
+      <p>生徒が20人までで、入金と未納だけ分かればよいなら無料版で足ります。振替の残りや月ごとの集計も1つのファイルで見たいときは、完全版をどうぞ。</p>
+      <div class="tpl-next-btns">
+        <a class="btn btn-primary" href="{{ '/assets/files/gessha-daicho-free.xlsx' | relative_url }}" download data-goatcounter-click="to-templates-gessha-free-dl-compare">無料版をダウンロード</a>
+        {%- if tp.gessha_note_url and tp.gessha_note_url != "" %}
+        <a class="btn btn-ghost" href="{{ tp.gessha_note_url }}" rel="noopener" data-goatcounter-click="buy-note-gessha-compare">noteで完全版を見る（{{ tp.gessha_price }}円）</a>
+        {%- endif %}
+      </div>
+      <p class="muted">2027年の分から使い始めるときは、最初に「設定」の年度を2027に変えてください。</p>
+    </div>
   </div>
 </section>
 
@@ -82,7 +106,7 @@ faq:
 
     <div class="tpl-buy">
       <div>
-        <p class="tpl-buy-name">個人教室の月謝・生徒台帳（完全版）</p>
+        <p class="tpl-buy-name">個人教室の月謝・生徒台帳<span>（完全版）</span></p>
         <p class="tpl-buy-meta">Excel形式（.xlsx）・Googleスプレッドシート対応・シート8枚（使い方を含む）</p>
         <p class="tpl-price"><b>{{ tp.gessha_price }}円</b><span>（税込）</span></p>
       </div>
