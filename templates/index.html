@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-30
 layout: default
 title: 請求管理・経費帳のExcelテンプレート（無料版あり）
 description: 個人事業主・フリーランス向けの請求台帳と経費帳のExcelテンプレート。消費税・源泉徴収税・支払期日・入金状況を自動計算。Googleスプレッドシートでも使えます。請求台帳の無料版をダウンロードできます。
@@ -17,6 +17,8 @@ faq:
     a: '取引先の設定で源泉徴収を「あり」にした請求だけ、税抜金額が100万円以下の部分は10.21%、100万円を超える部分は20.42%で計算します（1円未満切り捨て）。請求書で消費税を分けて書いている場合の計算です。くわしくは<a href="/jimu-toolbox/guides/withholding-basics/">源泉徴収の解説</a>をご覧ください。'
   - q: '確定申告の帳簿として使えますか？'
     a: '売上と経費の記録・集計には使えますが、青色申告の65万円控除に必要な複式簿記の帳簿（仕訳帳・総勘定元帳）にはなりません。帳簿の付け方の判断は、税理士などの専門家にご確認ください。'
+  - q: '12月に納品して1月に請求書を出した分は、どの年に集計されますか？'
+    a: '月次集計・取引先別・決算書の転記は請求書の発行日で集計するので、1月の年に入ります。売上は原則として納品した年に入れるため、年をまたぐ分は手で足し引きしてください。無料版・完全版とも、請求台帳の右端の空いている列に納品日を足して集計する方法もあります。式は<a href="/jimu-toolbox/guides/invoice-ledger/#kakutei">請求台帳の作り方</a>で紹介しています。'
   - q: '請求書そのものも作れますか？'
     a: 'このテンプレートは記録と集計用です。請求書は<a href="/jimu-toolbox/tools/invoice/">請求書作成ツール</a>（無料・登録不要）で作れます。作った請求書の内容を台帳に1行入れる使い方がおすすめです。'
 ---
@@ -28,8 +30,8 @@ faq:
     <h1>請求と入金と経費を、<br><em>1つのファイルで。</em></h1>
     <p>請求書を出したら1行、経費を払ったら1行。消費税・源泉徴収税・支払期日・入金状況・月ごとの集計は、表が自動で計算します。会計ソフトを入れるほどではない、ひとり事業の事務に。</p>
     <div class="actions">
-      <a class="btn btn-primary" href="{{ '/assets/files/seikyu-daicho-free.xlsx' | relative_url }}" download>無料版をダウンロード</a>
-      <a class="btn btn-ghost" href="#full">完全版を見る</a>
+      <a class="btn btn-primary" href="{{ '/assets/files/seikyu-daicho-free.xlsx' | relative_url }}" download data-goatcounter-click="to-templates-daicho-free-dl">無料版をダウンロード</a>
+      <a class="btn btn-ghost" href="#full" data-goatcounter-click="to-templates-daicho-full-hero">完全版を見る（{{ tp.daicho_price }}円）</a>
     </div>
   </div>
 </section>
@@ -38,6 +40,19 @@ faq:
   <div class="wrap">
     <h2 class="section-h">請求台帳：白いセルに入れるだけ</h2>
     <p class="muted tpl-lead">発行日・取引先・件名・金額を入れると、請求番号、消費税（10%・8%）、源泉徴収税、振込予定額、支払期日が自動で出ます。期日を過ぎた未入金は赤く、入金済みは灰色になります。</p>
+    <div class="tpl-mini">
+      <table>
+        <caption>請求台帳から4つの列を抜き出した見本</caption>
+        <thead><tr><th scope="col">取引先</th><th scope="col">請求額</th><th scope="col">支払期日</th><th scope="col">状態</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">サンプル商事</th><td>165,000</td><td>11/30</td><td class="is-off">入金済</td></tr>
+        <tr><th scope="row">サンプル商事</th><td>165,000</td><td>12/31</td><td>未入金</td></tr>
+        <tr><th scope="row">サンプル出版</th><td>95,799</td><td>1/10</td><td>未入金</td></tr>
+        <tr><th scope="row">合同会社サンプル</th><td>93,400</td><td>12/31</td><td>未入金</td></tr>
+        </tbody>
+      </table>
+      <p>請求額は、消費税を足して源泉徴収税を引いた振込予定額です。支払期日を過ぎても入金がない行は、赤い「期日超過」に変わります。</p>
+    </div>
     <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-invoice.webp' | relative_url }}" alt="請求台帳の画面。請求番号・発行日・取引先・件名・税抜金額・消費税・源泉徴収税・請求額・支払期日・入金日・状態の列が並ぶ" width="1430" height="225" loading="lazy"></div>
       <figcaption>請求台帳（無料版・完全版の両方に入っています）。表示の金額はサンプルです。</figcaption></figure>
   </div>
@@ -63,6 +78,15 @@ faq:
       </tbody>
     </table>
     </div>
+    <div class="tpl-next">
+      <p>請求と入金の確認だけなら、無料版で足ります。経費も同じファイルに付けて、確定申告の前に1年分をまとめて集計したいときは、完全版をどうぞ。</p>
+      <div class="tpl-next-btns">
+        <a class="btn btn-primary" href="{{ '/assets/files/seikyu-daicho-free.xlsx' | relative_url }}" download data-goatcounter-click="to-templates-daicho-free-dl-compare">無料版をダウンロード</a>
+        {%- if tp.daicho_note_url and tp.daicho_note_url != "" %}
+        <a class="btn btn-ghost" href="{{ tp.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-compare">noteで完全版を見る（{{ tp.daicho_price }}円）</a>
+        {%- endif %}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -70,16 +94,58 @@ faq:
   <div class="wrap">
     <h2 class="section-h">完全版：月ごとの数字まで自動で</h2>
     <p class="muted tpl-lead">請求台帳と経費帳から、月ごとの売上・経費・差引と、まだ入金されていない金額を集計します。年度を変えれば翌年もそのまま使えます。確定申告の前に、勘定科目ごとの1年分の経費もすぐに確認できます。</p>
+    <div class="tpl-mini">
+      <table>
+        <caption>月次集計から10〜12月を抜き出した見本</caption>
+        <thead><tr><th scope="col">月</th><th scope="col">売上</th><th scope="col">経費</th><th scope="col">差引</th><th scope="col">未入金</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">10月</th><td>150,000</td><td>−</td><td>150,000</td><td>−</td></tr>
+        <tr><th scope="row">11月</th><td>246,000</td><td>−</td><td>246,000</td><td>260,799</td></tr>
+        <tr><th scope="row">12月</th><td>85,000</td><td>9,090</td><td>75,910</td><td>93,400</td></tr>
+        <tr><th scope="row">年間</th><td>481,000</td><td>9,090</td><td>471,910</td><td>354,199</td></tr>
+        </tbody>
+      </table>
+      <p>売上は税抜、未入金は消費税と源泉徴収税を反映した振込予定額です。</p>
+    </div>
     <figure class="tpl-shot"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-monthly.webp' | relative_url }}" alt="月次集計の画面。1月から12月の売上・消費税・源泉徴収税・経費・差引・入金額・未入金と、勘定科目別の年間経費" width="1440" height="700" loading="lazy"></div>
       <figcaption>月次集計と勘定科目別の年間経費（完全版）。表示の金額はサンプルです。</figcaption></figure>
     <figure class="tpl-shot tpl-shot-sm"><img src="{{ '/assets/img/templates/daicho-chart.webp' | relative_url }}" alt="月別の売上と経費の棒グラフ" width="1110" height="400" loading="lazy">
       <figcaption>月別の売上と経費のグラフ（完全版）</figcaption></figure>
     <h3 class="tpl-sub">入金予定：いつ、いくら入るかが分かる</h3>
     <p class="muted tpl-lead">請求台帳の支払期日から、月ごとの入金予定・入金済・未入金をまとめます。期日を過ぎた未入金の合計と件数、今月と来月の入金予定は表の上に出るので、催促の漏れや資金繰りの確認に使えます。年末に出した請求の入金も見えるよう、翌年3月まで表示します。</p>
+    <div class="tpl-mini">
+      <table>
+        <caption>入金予定から3か月分を抜き出した見本</caption>
+        <thead><tr><th scope="col">期日の月</th><th scope="col">予定額</th><th scope="col">入金済</th><th scope="col">未入金</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">11月</th><td>165,000</td><td>165,000</td><td>−</td></tr>
+        <tr><th scope="row">12月</th><td>258,400</td><td>−</td><td>258,400</td></tr>
+        <tr><th scope="row">翌年1月</th><td>95,799</td><td>−</td><td>95,799</td></tr>
+        <tr><th scope="row">合計</th><td>519,199</td><td>165,000</td><td>354,199</td></tr>
+        </tbody>
+      </table>
+      <p>実際の表には「うち期日超過」の列もあり、期日を過ぎた未入金があると赤くなります。</p>
+    </div>
     <figure class="tpl-shot tpl-shot-md"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-payment.webp' | relative_url }}" alt="入金予定の画面。期日を過ぎた未入金・件数・今月と来月の入金予定と、支払期日の月ごとの入金予定額・入金済・未入金・期日超過・請求件数の表" width="1175" height="1001" loading="lazy"></div>
       <figcaption>入金予定（完全版）。表示の金額はサンプルです。</figcaption></figure>
     <h3 class="tpl-sub">決算書の転記：確定申告の準備を短く</h3>
-    <p class="muted tpl-lead">1年分の売上（税込・税抜）、源泉徴収税の合計、経費を、青色申告決算書・収支内訳書の科目の並びでまとめます。決算書を書くときは、上から順に写すだけ。経費帳の合計と一致するかも自動で確かめます。</p>
+    <p class="muted tpl-lead">1年分の売上（税込・税抜）、源泉徴収税の合計、経費を、青色申告決算書・収支内訳書の科目の並びでまとめます。経費帳の合計と一致するかも自動で確かめます。</p>
+    <p class="muted tpl-lead"><b>売上は請求書の発行日で集計します。</b>12月に納品して1月に請求書を出した仕事があると、納品した年の売上に入りません。決算書に書く前に、今年納品して翌年に請求した分を足し、前の年に納品して今年請求した分を引いてください。考え方は<a href="{{ '/guides/uriage-keijo/' | relative_url }}">年をまたぐ売上の解説</a>にあります。</p>
+    <div class="tpl-mini">
+      <table>
+        <caption>決算書の転記から抜き出した見本</caption>
+        <thead><tr><th scope="col">項目</th><th scope="col">年間の金額</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">売上（税込）</th><td>529,000</td></tr>
+        <tr><th scope="row">売上（税抜）</th><td>481,000</td></tr>
+        <tr><th scope="row">源泉徴収税額の合計</th><td>9,801</td></tr>
+        <tr><th scope="row">経費の合計</th><td>9,090</td></tr>
+        <tr><th scope="row">　うち旅費交通費</th><td>840</td></tr>
+        <tr><th scope="row">　うち通信費</th><td>5,280</td></tr>
+        </tbody>
+      </table>
+      <p>実際の表には、租税公課から雑費までの科目が決算書の順に並びます。</p>
+    </div>
     <figure class="tpl-shot tpl-shot-md"><div class="tpl-scroll"><img src="{{ '/assets/img/templates/daicho-kessan.webp' | relative_url }}" alt="決算書の転記の画面。売上（税込・税抜）、源泉徴収税額の合計、経費の合計と、租税公課から雑費までの決算書の科目ごとの年間の金額" width="1422" height="999" loading="lazy"></div>
       <figcaption>決算書の転記（完全版）。表示の金額はサンプルです。様式は年分によって変わることがあるため、記入の前に国税庁の手引きをご確認ください。</figcaption></figure>
 
