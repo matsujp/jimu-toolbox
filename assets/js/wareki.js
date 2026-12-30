@@ -25,6 +25,7 @@
   const now = new Date();
   const ageText = y => (y > now.getFullYear() ? 'これから迎える年' : `${now.getFullYear() - y}歳（誕生日後）`);
   $('#w-date').value = isoDate(now);
+  $('#w-year').value = now.getFullYear() - ERAS[0].off; // 和暦→西暦の最初の値は今年の令和
   $('#t-year').textContent = `${now.getFullYear()}年`;
   // 早見表
   let rows = '<tr><th>西暦</th><th>和暦</th><th>年齢（何年前）</th><th>干支</th></tr>';
