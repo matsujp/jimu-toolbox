@@ -2,7 +2,7 @@
 layout: default
 title: 請求書作成と税の計算が無料・登録不要の事務ツール集
 description: 請求書・見積書・領収書の作成（インボイス対応）、源泉徴収税・消費税・日割り・支払期日・営業日の計算、収入印紙の判定、和暦変換が、登録なし・無料でできる事務ツール集。入力内容はブラウザの外に送信しません。
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 ---
 <section class="hero">
   <div class="wrap">
@@ -30,7 +30,24 @@ last_modified_at: 2026-12-28
   </div>
 </section>
 
-{% assign ymd = site.time | date: '%Y%m%d' | plus: 0 %}{% if ymd < 20270116 %}
+{% assign ymd = site.time | date: '%Y%m%d' | plus: 0 %}{%- comment -%} 確定申告の時期（1/1〜3/15）だけ表示。切り替わるのはビルドのとき（main へのマージ。毎日の定時ビルドは未設定） {%- endcomment -%}
+{% if ymd >= 20270101 and ymd <= 20270315 %}
+<section class="section section-tight" id="kakutei">
+  <div class="wrap narrow">
+    <h2 class="section-h">確定申告の準備（2026年分）</h2>
+    <ul class="guide-list">
+      <li><a href="{{ '/guides/kakutei-junbi/#january' | relative_url }}" data-goatcounter-click="to-guides-kakutei-january-top">1月から始めるときの順番と、申告・納付の期限の早見表</a></li>
+      <li><a href="{{ '/guides/uriage-keijo/' | relative_url }}" data-goatcounter-click="to-guides-uriage-keijo-top">12月納品・1月入金の売上は、どちらの年？</a></li>
+      <li><a href="{{ '/guides/kakutei-junbi/#keihi-toshi' | relative_url }}" data-goatcounter-click="to-guides-keihi-toshi-top">12月に買って1月に払う経費は、どちらの年？</a></li>
+      <li><a href="{{ '/guides/invoice-ledger/#kakutei' | relative_url }}" data-goatcounter-click="to-guides-invoice-ledger-top">1年分の売上と源泉徴収税を集計するSUMIFSの式</a></li>
+      <li><a href="{{ '/guides/keihi-excel/' | relative_url }}" data-goatcounter-click="to-guides-keihi-excel-top">経費帳をエクセルで作る：決算書の順の科目一覧と集計の式</a></li>
+      <li><a href="{{ '/guides/shiharai-chosho/' | relative_url }}" data-goatcounter-click="to-guides-shiharai-chosho-top">支払調書が届かなくても申告できる：自分で合計する方法</a></li>
+      <li><a href="{{ '/templates/' | relative_url }}" data-goatcounter-click="to-templates-kakutei-top">請求と経費を1つの表で：請求台帳・事務台帳のExcel（無料版あり）</a></li>
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% if ymd < 20270116 %}
 <section class="section section-tight" id="nenmatsu">
   <div class="wrap narrow">
     <h2 class="section-h">年末年始の事務（2026〜2027年）</h2>
@@ -40,23 +57,6 @@ last_modified_at: 2026-12-28
       <li><a href="{{ '/tools/business-days/#holidays-2027' | relative_url }}">2027年の祝日と月ごとの営業日数（年間245日）</a></li>
       <li><a href="{{ '/tools/wareki/' | relative_url }}">2027年は令和9年：和暦・西暦の早見表</a></li>
       <li><a href="{{ '/guides/invoice-email/#nenmatsu' | relative_url }}">請求書のメールに添える、年末・年始のあいさつの一文</a></li>
-    </ul>
-  </div>
-</section>
-{% endif %}
-{%- comment -%} 確定申告の時期（1/1〜3/15）だけ表示。切り替わるのはビルドのとき（main へのマージ。毎日の定時ビルドは未設定） {%- endcomment -%}
-{% if ymd >= 20270101 and ymd <= 20270315 %}
-<section class="section section-tight" id="kakutei">
-  <div class="wrap narrow">
-    <h2 class="section-h">確定申告の準備（2026年分）</h2>
-    <ul class="guide-list">
-      <li><a href="{{ '/guides/kakutei-junbi/#january' | relative_url }}">1月から始めるときの順番と、申告・納付の期限の早見表</a></li>
-      <li><a href="{{ '/guides/invoice-ledger/#kakutei' | relative_url }}">1年分の売上と源泉徴収税を集計する：支払調書を待たずにできるSUMIFSの式</a></li>
-      <li><a href="{{ '/guides/withholding-basics/#kakutei' | relative_url }}">引かれた源泉徴収税は確定申告で精算する：還付になるときと支払調書の扱い</a></li>
-      <li><a href="{{ '/tools/withholding/' | relative_url }}">源泉徴収税の計算：報酬額から税額と手取りを確かめる</a></li>
-      <li><a href="{{ '/tools/consumption-tax/' | relative_url }}">消費税の計算：税込・税抜の早見表</a></li>
-      <li><a href="{{ '/tools/rate/#hayami' | relative_url }}">申告で1年の税金と経費が出たら、今年の単価を見直す：手取り別の時給・日単価の早見表</a></li>
-      <li><a href="{{ '/templates/' | relative_url }}">請求と経費を1つの表で：請求台帳・経費帳のExcelテンプレート（無料版あり）</a></li>
     </ul>
   </div>
 </section>
