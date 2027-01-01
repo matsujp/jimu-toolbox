@@ -11,7 +11,7 @@ from openpyxl.utils import get_column_letter as L
 
 OUT = sys.argv[1]
 FREE = len(sys.argv) > 2 and sys.argv[2] == "free"
-YEAR = 2026
+YEAR = int(sys.argv[3]) if len(sys.argv) > 3 else 2026   # サンプルの入金は2026年分。3つ目の引数は検算用
 # 時短ラボのブランド色（ティール・アンバー）。変数名の NAVY は旧ブランドの名残。SHU（赤）は未納の強調だけに使う
 NAVY, NAVY_D, NAVY_L, NAVY_M = "0F766E", "115E59", "ECFDF9", "B7E4DC"
 SHU, SHU_L = "E8553D", "FDEEEA"
@@ -70,9 +70,9 @@ ws.merge_cells("B3:C3"); ws["B3"] = "生徒名簿・月謝の入金・未納・�
 ws["B3"].font = F(size=11, color="4B5563")
 ws["B4"].fill = fill(ACC); ws["C4"].fill = fill(ACC); ws.row_dimensions[4].height = 4
 steps = [
-    ("1. 設定", "「設定」シートで、年度（西暦）・教室名・月謝の納入期限（毎月何日までに当月分を払ってもらうか）を入れます。"),
+    ("1. 設定", "「設定」シートで、年度（西暦）・教室名・月謝の納入期限（毎月何日までに当月分を払ってもらうか）を入れます。サンプルは2026年分です。2027年の月謝を付けるときは、年度を2027に変えてからサンプルを消してください。"),
     ("2. コース", "「コース」シートに、コース名と月謝を登録します（例：個人レッスン30分 8,000円）。"),
-    ("3. 生徒名簿", "生徒ごとに1行。コースを選ぶと月謝が自動で入ります。兄弟割などで金額が違う生徒は「月謝の個別設定」に金額を入れます。入会日・退会日を入れると、在籍している月だけが集計の対象になります。"),
+    ("3. 生徒名簿", "生徒ごとに1行。コースを選ぶと月謝が自動で入ります。兄弟割などで金額が違う生徒は「月謝の個別設定」に金額を入れます。入会日・退会日を入れると、在籍している月だけが集計の対象になります。月の途中の入会・退会で日割りにするときは、右端の「入会月の月謝」「退会月の月謝」にその月の金額を入れます。"),
     ("4. 月謝の入金", "受け取った月謝の金額を、生徒×月のマスに入れます。期限を過ぎても足りない月は赤、受け取り済みは緑、在籍していない月は灰色になります。表の上に未納の合計と件数が出ます。"),
 ]
 if not FREE:
@@ -87,7 +87,8 @@ rows = [("使い方", None)] + steps + [
     ("灰色のセル", "計算式が入っています。上書きしないでください（消してしまったら、上の行をコピーすると戻ります）。"),
     ("計算のきまり", None),
     ("在籍している月", "入会日がその月の末日以前で、退会日が空欄かその月の1日以降なら「在籍」とみなします。入会日が空欄なら、年度の最初から在籍とみなします。"),
-    ("未納", "在籍している月で、納入期限（設定の日付）を過ぎても入金額が月謝に届かない分です。月の途中の入会で月謝を日割りにしたときは、その月だけ「月謝の入金」に受け取った額を入れ、差額は「メモ」に残してください。"),
+    ("未納", "在籍している月で、納入期限（設定の日付）を過ぎても入金額が月謝に届かない分です。生徒名簿の「入会月の月謝」「退会月の月謝」に金額を入れた生徒は、その月だけ、その金額に届いているかで判定します。"),
+    ("日割りの月", "「入会月の月謝」は入会日のある月、「退会月の月謝」は退会日のある月だけに使います。空欄ならいつもの月謝、0なら無料の月として計算します。同じ月に入会して退会したときは「入会月の月謝」を使います。"),
     ("年度の切り替え", None),
     ("年ごとにファイルを分ける", "月謝の入金のマスは1年分です。年が変わったら ① ファイルを複製して名前に年を入れる（例：月謝台帳_2027）② 新しいファイルの「設定」の年度を変える ③「月謝の入金」の白いマスの金額を消す（前の年の未納は、前の年のファイルで確認）。生徒名簿・コース・振替の記録はそのまま使えます。"),
     ("ご注意", None),
@@ -108,14 +109,14 @@ for k, v in rows:
         ws.cell(row=r, column=2, value=k).font = F(size=10, bold=True)
         c = ws.cell(row=r, column=3, value=v); c.font = F(size=10); c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.cell(row=r, column=2).alignment = Alignment(vertical="top")
-        ws.row_dimensions[r].height = 46 if len(v) > 80 else 30 if len(v) > 40 else 18
+        ws.row_dimensions[r].height = 62 if len(v) > 105 else 46 if len(v) > 80 else 30 if len(v) > 40 else 18
         if k == "灰色のセル": ws.cell(row=r, column=2).fill = CALC
     r += 1
 
 # ---------- 設定 ----------
 s = wb.create_sheet("設定"); title(s, "設定", "年度・教室名・納入期限を入れます。", 3)
 s.column_dimensions["A"].width = 26; s.column_dimensions["B"].width = 34; s.column_dimensions["C"].width = 44
-items = [("年度（西暦）", YEAR, "例：2026。月謝の入金・月次集計の1月〜12月がこの年になります。"),
+items = [("年度（西暦）", YEAR, "例：2027。月謝の入金・月次集計の1月〜12月がこの年になります。"),
          ("教室名", "（ここに教室名）", ""),
          ("納入期限（毎月の日）", 10, "当月分の月謝を毎月何日までに受け取るか。31＝月末。")]
 for i, (k, v, note) in enumerate(items, 4):
@@ -140,10 +141,10 @@ k.freeze_panes = "A5"
 # ---------- 生徒名簿 ----------
 S1, S2 = 5, 4 + NS
 g = wb.create_sheet("生徒名簿")
-title(g, "生徒名簿", "白いセルに入力します。月謝はコースから自動で入ります（金額が違う生徒は「月謝の個別設定」に入力）。状態は退会日から自動で表示します。", 12)
-header(g, 4, ["生徒名", "ふりがな", "コース", "月謝の\n個別設定", "月謝", "入会日", "退会日", "保護者名", "連絡先", "支払方法", "状態", "メモ"],
-       [16, 16, 26, 11, 11, 12, 12, 14, 18, 12, 8, 30])
-body(g, S1, S2, 12, {5, 11}, {4: YEN, 5: YEN0, 6: DATE, 7: DATE})
+title(g, "生徒名簿", "白いセルに入力します。月謝はコースから自動で入ります（金額が違う生徒は「月謝の個別設定」に入力）。状態は退会日から自動で表示します。日割りの月があるときだけ、右端の2列に金額を入れます。", 14)
+header(g, 4, ["生徒名", "ふりがな", "コース", "月謝の\n個別設定", "月謝", "入会日", "退会日", "保護者名", "連絡先", "支払方法", "状態", "メモ", "入会月の\n月謝（日割り）", "退会月の\n月謝（日割り）"],
+       [16, 16, 26, 11, 11, 12, 12, 14, 18, 12, 8, 30, 14, 14])
+body(g, S1, S2, 14, {5, 11}, {4: YEN, 5: YEN0, 6: DATE, 7: DATE, 13: '#,##0', 14: '#,##0'})
 for r in range(S1, S2 + 1):
     g[f"E{r}"] = f'=IF(A{r}="",0,IF(D{r}<>"",D{r},IFERROR(VLOOKUP(C{r},コース!$A$5:$B$54,2,FALSE),0)))'
     g[f"K{r}"] = f'=IF(A{r}="","",IF(AND(G{r}<>"",G{r}<TODAY()),"退会","在籍"))'
@@ -159,8 +160,11 @@ for r, row in enumerate(sample, S1):
 g.cell(row=S1 + 2, column=12, value="兄弟割（サンプル）")
 dv = DataValidation(type="list", formula1="=コース!$A$5:$A$54", allow_blank=True); g.add_data_validation(dv); dv.add(f"C{S1}:C{S2}")
 dv = DataValidation(type="list", formula1='"口座振替,振込,現金,カード,その他"', allow_blank=True); g.add_data_validation(dv); dv.add(f"J{S1}:J{S2}")
-g.conditional_formatting.add(f"A{S1}:L{S2}", FormulaRule(formula=[f'$K{S1}="退会"'], font=Font(color="9CA3AF")))
-g.freeze_panes = "B5"; g.auto_filter.ref = f"A4:L{S2}"
+dv = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True,
+                    showErrorMessage=True, errorTitle="金額を入力", error="その月の月謝を数字で入れてください（例：4000）。日割りがなければ空欄のままにします。")
+g.add_data_validation(dv); dv.add(f"M{S1}:N{S2}")
+g.conditional_formatting.add(f"A{S1}:N{S2}", FormulaRule(formula=[f'$K{S1}="退会"'], font=Font(color="9CA3AF")))
+g.freeze_panes = "B5"; g.auto_filter.ref = f"A4:N{S2}"
 
 # ---------- 月謝の入金 ----------
 HR, R1 = 7, 8
@@ -193,12 +197,21 @@ for i, c in enumerate(MC, 1):
         m.cell(row=rr, column=c).number_format = "m/d"; m.cell(row=rr, column=c).font = F(size=9, color="6B7280")
         m.cell(row=rr, column=c).alignment = Alignment(horizontal="center")
 m.row_dimensions[6].hidden = True
-header(m, HR, ["生徒名", "コース", "月謝", "入会日", "退会日"] + [None] * 12 + ["年間の\n月謝", "入金\n合計", "未納\n（期限超過）", "未納の\n月数"],
-       [16, 27, 10, 11, 11] + [9.5] * 12 + [11, 11, 12, 8])
+# 設定の年度が今年と違うときの案内（年明けに年度を変え忘れると、今年の入金が前の年のマスに入るため）
+m.merge_cells("A4:Q4")
+m["A4"] = f'=IF({YR}=YEAR(TODAY()),"","※ この表は"&{YR}&"年分です。"&YEAR(TODAY())&"年の月謝を付けるときは、「設定」の年度を変えてください。")'
+m["A4"].font = F(bold=True, size=10, color="C8402B"); m["A4"].alignment = Alignment(vertical="center", indent=1)
+m.row_dimensions[4].height = 20
+header(m, HR, ["生徒名", "コース", "月謝", "入会日", "退会日"] + [None] * 12 + ["年間の\n月謝", "入金\n合計", "未納\n（期限超過）", "未納の\n月数", "入会月の\n差引", "退会月の\n差引"],
+       [16, 27, 10, 11, 11] + [9.5] * 12 + [11, 11, 12, 8, 10, 10])
+# V・W：日割りの月に、いつもの月謝から引く額（計算用。非表示）
+for c in "VW": m.column_dimensions[c].hidden = True
 for c in MC: m.cell(row=HR, column=c).number_format = 'm"月"'
-body(m, R1, R2, 21, {1, 2, 3, 4, 5, 18, 19, 20, 21}, {3: YEN0, 4: DATE, 5: DATE, **{c: YEN for c in MC}, 18: YEN0, 19: YEN0, 20: YEN0, 21: '0;-0;""'})
+body(m, R1, R2, 23, {1, 2, 3, 4, 5, 18, 19, 20, 21, 22, 23}, {3: YEN0, 4: DATE, 5: DATE, **{c: YEN for c in MC}, 18: YEN0, 19: YEN0, 20: YEN0, 21: '0;-0;""', 22: YEN0, 23: YEN0})
 rng = f"{first}$" + f"{HR}:{last}${HR}"
 ENR = lambda r: f"(($D{r}=\"\")+($D{r}<={first}$6:{last}$6)>0)*(($E{r}=\"\")+($E{r}>={first}${HR}:{last}${HR})>0)"
+# その月が入会月（D列）・退会月（E列）か。空欄は 0 になる
+INM = lambda c, r: f"(${c}{r}>={first}${HR}:{last}${HR})*(${c}{r}<={first}$6:{last}$6)"
 for i, r in enumerate(range(R1, R2 + 1)):
     gr = S1 + i
     m[f"A{r}"] = f'=IF(生徒名簿!A{gr}="","",生徒名簿!A{gr})'
@@ -207,16 +220,20 @@ for i, r in enumerate(range(R1, R2 + 1)):
     m[f"D{r}"] = f'=IF(生徒名簿!F{gr}="","",生徒名簿!F{gr})'
     m[f"E{r}"] = f'=IF(生徒名簿!G{gr}="","",生徒名簿!G{gr})'
     due = f"(TODAY()>{first}$5:{last}$5)"
-    short = f"($C{r}-{first}{r}:{last}{r})"
-    m[f"R{r}"] = f'=IF($A{r}="",0,$C{r}*SUMPRODUCT({ENR(r)}))'
+    short = f"($C{r}-$V{r}*{INM('D', r)}-$W{r}*{INM('E', r)}-{first}{r}:{last}{r})"
+    m[f"V{r}"] = f'=IF(OR($A{r}="",生徒名簿!F{gr}="",生徒名簿!M{gr}=""),0,$C{r}-生徒名簿!M{gr})'
+    m[f"W{r}"] = (f'=IF(OR($A{r}="",生徒名簿!G{gr}="",生徒名簿!N{gr}=""),0,IF(AND(生徒名簿!F{gr}<>"",生徒名簿!M{gr}<>"",'
+                  f'YEAR(生徒名簿!F{gr})*12+MONTH(生徒名簿!F{gr})=YEAR(生徒名簿!G{gr})*12+MONTH(生徒名簿!G{gr})),0,$C{r}-生徒名簿!N{gr}))')
+    m[f"R{r}"] = f'=IF($A{r}="",0,$C{r}*SUMPRODUCT({ENR(r)})-$V{r}*SUMPRODUCT({INM("D", r)})-$W{r}*SUMPRODUCT({INM("E", r)}))'
     m[f"S{r}"] = f"=SUM({first}{r}:{last}{r})"
     m[f"T{r}"] = f'=IF($A{r}="",0,SUMPRODUCT({ENR(r)}*{due}*({short}>0)*{short}))'
     m[f"U{r}"] = f'=IF($A{r}="",0,SUMPRODUCT({ENR(r)}*{due}*({short}>0)))'
 cell_enr = f'AND($A{R1}<>"",OR($D{R1}="",$D{R1}<={first}$6),OR($E{R1}="",$E{R1}>={first}${HR}))'
 area = f"{first}{R1}:{last}{R2}"
+fee = f"($C{R1}-$V{R1}*($D{R1}>={first}${HR})*($D{R1}<={first}$6)-$W{R1}*($E{R1}>={first}${HR})*($E{R1}<={first}$6))"
 m.conditional_formatting.add(area, FormulaRule(formula=[f'AND($A{R1}<>"",NOT({cell_enr}))'], fill=fill(GRAY), font=Font(color="9CA3AF")))
-m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},$C{R1}>0,N({first}{R1})>=$C{R1})'], fill=fill(OK_L), font=Font(color="1E7B45")))
-m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},TODAY()>{first}$5,N({first}{R1})<$C{R1})'], fill=fill(SHU_L), font=Font(color="C8402B", bold=True)))
+m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},$C{R1}>0,OR({fee}=0,N({first}{R1})>0),N({first}{R1})>={fee})'], fill=fill(OK_L), font=Font(color="1E7B45")))
+m.conditional_formatting.add(area, FormulaRule(formula=[f'AND({cell_enr},TODAY()>{first}$5,N({first}{R1})<{fee})'], fill=fill(SHU_L), font=Font(color="C8402B", bold=True)))
 m.conditional_formatting.add(f"T{R1}:U{R2}", FormulaRule(formula=[f"$T{R1}>0"], font=Font(color="C8402B", bold=True)))
 m.conditional_formatting.add(f"{first}{HR}:{last}{HR}", FormulaRule(formula=[f"AND(YEAR({first}{HR})=YEAR(TODAY()),MONTH({first}{HR})=MONTH(TODAY()))"], fill=fill(ACC)))
 dv = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True,
@@ -259,11 +276,12 @@ if not FREE:
         enr = f'({GA}<>"")*(({GF}="")+({GF}<={E_})>0)*(({GG}="")+({GG}>={S_})>0)'
         t[f"A{r}"] = f"=DATE({YR},{i+1},1)"
         t[f"B{r}"] = f"=SUMPRODUCT({enr})"
-        t[f"C{r}"] = f"=SUMPRODUCT({enr}*{GE})"
         t[f"D{r}"] = f"=SUM(月謝の入金!{col}{R1}:{col}{R2})"
         mrow = lambda x: f"月謝の入金!${x}${R1}:${x}${R2}"
+        cut = "".join(f"-{mrow(v)}*({mrow(d)}>={S_})*({mrow(d)}<={E_})" for v, d in (("V", "D"), ("W", "E")))   # 日割りの差引
+        t[f"C{r}"] = f"=SUMPRODUCT({enr}*{GE})+SUMPRODUCT({cut})"
         t[f"E{r}"] = (f'=SUMPRODUCT(({mrow("A")}<>"")*(({mrow("D")}="")+({mrow("D")}<={E_})>0)*(({mrow("E")}="")+({mrow("E")}>={S_})>0)'
-                      f"*(TODAY()>月謝の入金!{col}$5)*(({mrow('C')}-月謝の入金!{col}${R1}:{col}${R2})>0)*({mrow('C')}-月謝の入金!{col}${R1}:{col}${R2}))")
+                      f"*(TODAY()>月謝の入金!{col}$5)*(({mrow('C')}{cut}-月謝の入金!{col}${R1}:{col}${R2})>0)*({mrow('C')}{cut}-月謝の入金!{col}${R1}:{col}${R2}))")
         t[f"F{r}"] = f'=SUMPRODUCT(({GA}<>"")*({GF}>={S_})*({GF}<={E_}))'
         t[f"G{r}"] = f'=SUMPRODUCT(({GA}<>"")*({GG}>={S_})*({GG}<={E_}))'
         t[f"H{r}"] = f'=COUNTIFS({FRD},">="&{S_},{FRD},"<="&{E_})'
