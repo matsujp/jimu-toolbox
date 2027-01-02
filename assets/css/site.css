@@ -316,3 +316,5 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .tpl-mini .is-sum{color:#b42318;font-weight:700}
 .tpl-mini p{font-size:13px;color:var(--muted);margin:8px 0 0}
 }
+/* 長いコピー用の表：高さを抑えて中でスクロール */
+.pre-short pre{max-height:300px;overflow:auto}
